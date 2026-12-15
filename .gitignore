@@ -7,6 +7,7 @@ __pycache__/
 .venv/
 .venv*/
 .pkg/
+docs/
 fabric_spark_connect/
 jobs/tpch/data/sf*/
 .ipynb_checkpoints/

@@ -17,6 +17,6 @@ powershell -ExecutionPolicy Bypass -File platforms\fabric\install.ps1
 .venv-fabric/Scripts/python run.py fabric etl
 ```
 
-[spark_connect.ipynb](spark_connect.ipynb) runs 41 smaller checks on both endpoints. Results are in [findings/](findings/) ([lakesail.md](findings/lakesail.md), [fabric.md](findings/fabric.md)). Repo rules: [Agent.md](Agent.md).
+[spark_connect.ipynb](spark_connect.ipynb) runs 41 smaller checks on both endpoints. Results are in [findings/](findings/) ([lakesail.md](findings/lakesail.md), [fabric.md](findings/fabric.md)) and on the **[Live Test & Benchmark Dashboard](https://djouallah.github.io/spark-connect-demo/)**. Repo rules: [Agent.md](Agent.md).
 
 ![Local LakeSail tests + remote Fabric Spark execution with the same PySpark client](architecture.svg)
