@@ -1,4 +1,4 @@
-# 2026-12-15T01:10:12Z endpoint=sail format=iceberg schema=local_nb client=pyspark 3.5.6 engine=0.7.3 | 41 PASS of 41
+# 2026-12-15T01:10:12Z endpoint=sail format=delta schema=local_nb client=pyspark 3.5.6 engine=0.7.3 | 41 PASS of 41
 check,status,secs,detail
 CREATE SCHEMA IF NOT EXISTS,PASS,7.0,
 USE SCHEMA,PASS,0.6,

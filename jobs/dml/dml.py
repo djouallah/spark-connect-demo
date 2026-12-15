@@ -2,7 +2,7 @@
 
     --schema <catalog.schema>  [--tag default] [--only <substring of a check name>]
 
-Every check starts from a fresh 5-row Iceberg table, runs one operation, then compares the table's actual
+Every check starts from a fresh 5-row Delta table, runs one operation, then compares the table's actual
 contents with what Spark semantics say they must be. Outcomes:
   PASS   ran and the data is right
   WRONG  ran but the data is not what Spark would produce
@@ -32,7 +32,7 @@ ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first
 
 S = arg("--schema")
 TAG = arg("--tag", "default")
-FMT = arg("--format", "iceberg")
+FMT = arg("--format", "delta")
 ONLY = arg("--only", "")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {S}")
 D = dt.date(2026, 1, 1)
@@ -44,7 +44,7 @@ def fresh(t, rows=BASE):
     """Setup, not a check: a fresh table with the 5 base rows."""
     df = spark.createDataFrame(rows, COLS)
     if ENGINE == "sail":
-        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
         spark.sql(f"DROP TABLE IF EXISTS {t}")
         df.write.format(FMT).saveAsTable(t)
     else:
@@ -161,7 +161,7 @@ def create_table_partitioned_ddl(t):
     spark.sql(f"INSERT INTO {t} VALUES (1, 'a', 10.0, DATE'2026-01-02')")
     return state(t), [(1, 10.0)]
 
-def ctas_iceberg(t):
+def ctas_delta(t):
     view("src", BASE, COLS)
     spark.sql(f"CREATE OR REPLACE TABLE {t} USING {FMT} AS SELECT * FROM src WHERE id > 3")
     return state(t), [(4, 40.0), (5, 50.0)]
@@ -224,7 +224,7 @@ def snapshots_1part_after_use(t):
 
 def snapshots_read_format_load(t):
     _two_snapshots(t)
-    return spark.read.format("iceberg").load(f"{t}.snapshots").count() >= 2, True
+    return spark.read.format(FMT).load(f"{t}.snapshots").count() >= 2, True
 
 def history_metadata(t):
     _two_snapshots(t)
@@ -239,7 +239,7 @@ def time_travel_timestamp_as_of_sql(t):
 def time_travel_as_of_timestamp_option(t):
     epoch = _two_snapshots(t)
     log.info("TT|as-of-timestamp ms %d", int(epoch * 1000))
-    old = spark.read.option("as-of-timestamp", str(int(epoch * 1000))).format("iceberg").load(t)
+    old = spark.read.option("as-of-timestamp", str(int(epoch * 1000))).format(FMT).load(t)
     return sorted((r[0], r[1]) for r in old.select("id", "amount").collect()), FIVE
 
 def time_travel_version_as_of(t):
@@ -273,8 +273,8 @@ CHECKS = [
     ("writeTo.overwrite(condition)", writeTo_overwrite_condition),
     ("writeTo.overwritePartitions", writeTo_overwritePartitions),
     ("INSERT OVERWRITE dynamic partition", insert_overwrite_dynamic_partition),
-    ("CREATE TABLE USING iceberg PARTITIONED BY days()", create_table_partitioned_ddl),
-    ("CTAS USING iceberg", ctas_iceberg),
+    ("CREATE TABLE USING delta PARTITIONED BY days()", create_table_partitioned_ddl),
+    ("CTAS USING delta", ctas_delta),
     ("ALTER TABLE ADD COLUMNS", alter_add_column),
     ("ALTER TABLE RENAME COLUMN", alter_rename_column),
     ("ALTER TABLE DROP COLUMN", alter_drop_column),
@@ -285,7 +285,7 @@ CHECKS = [
     ("metadata spark.table(db.sch.t.snapshots)", snapshots_4part),
     ("metadata SELECT FROM db.sch.t.snapshots", snapshots_sql_select),
     ("metadata 1-part t.snapshots after USE", snapshots_1part_after_use),
-    ("metadata read.format(iceberg).load(t.snapshots)", snapshots_read_format_load),
+    ("metadata read.format(delta).load(t.snapshots)", snapshots_read_format_load),
     ("metadata .history", history_metadata),
     ("time travel TIMESTAMP AS OF (SQL)", time_travel_timestamp_as_of_sql),
     ("time travel as-of-timestamp read option", time_travel_as_of_timestamp_option),
@@ -315,7 +315,7 @@ for i, (name, fn) in enumerate(CHECKS):
     log.info("DML|%s|%s|%.1fs|%s", name, status, secs, detail[:300])
 
 res = spark.createDataFrame(results, "feature string, status string, seconds double, detail string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {S}.RESULTS_{TAG.upper()}")
     res.write.format(FMT).saveAsTable(f"{S}.RESULTS_{TAG.upper()}")
 else:

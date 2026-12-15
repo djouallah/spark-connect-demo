@@ -19,7 +19,7 @@ def arg(name, default=None):
 ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first()[0].split()[0]) else "sail"
 
 TABLE = arg("--table", "SIMPLE_DEMO")
-FMT = arg("--format", "iceberg")
+FMT = arg("--format", "delta")
 
 # Messy input: mixed-case column names, padded strings, a duplicate row
 raw = spark.createDataFrame(
@@ -77,7 +77,7 @@ result.printSchema()
 result.show()
 
 w = result.write.format(FMT)
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {TABLE}")
     w.saveAsTable(TABLE)
 else:

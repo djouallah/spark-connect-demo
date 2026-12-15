@@ -2,7 +2,7 @@
 
     spark, close, info = connect("sail")    # or "fabric", "sc://host:port"
 
-- sail: a Sail server started in-process (pysail), tables in OneLake through Sail's OneLake Iceberg catalog.
+- sail: a Sail server started in-process (pysail), Delta tables in OneLake through Sail's OneLake Delta catalog.
 - fabric: Fabric Spark Livy Connect (arshadali-dev/fabric-spark-livy-connect, run from .venv-fabric),
   plans run on a Fabric Lakehouse Livy session using Azure CLI sign-in.
 
@@ -59,7 +59,7 @@ def connect(endpoint, **options):
               "(no refresh: OneLake calls fail after that)")
         os.environ["SAIL_CATALOG__LIST"] = (
             f'[{{type="onelake", name="onelake", url="{os.environ["ONELAKE_WAREHOUSE"]}", '
-            f'api="iceberg", bearer_token="{token}", '
+            f'api="delta", bearer_token="{token}", '
             f'table_cache_type="session", table_cache_ttl_secs=300, '
             f'database_cache_type="session", database_cache_ttl_secs=300}}]'
         )

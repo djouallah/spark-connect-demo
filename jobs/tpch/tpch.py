@@ -1,7 +1,7 @@
 """TPC-H load + 22 queries, pure PySpark / Spark SQL (see Agent.md).
 
     --raw <dir with one parquet folder per table>  --sql <path to tpch.sql>  --schema <catalog.schema>
-    [--sf 1] [--format iceberg] [--force]
+    [--sf 1] [--format delta] [--force]
 
 0. CREATE SCHEMA + USE SCHEMA it. Tables already loaded with the right row count are skipped (idempotent;
    --force reloads everything).
@@ -35,7 +35,7 @@ ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first
 RAW = arg("--raw").rstrip("/")
 S = arg("--schema")
 SF = int(arg("--sf", "1"))
-FMT = arg("--format", "iceberg")
+FMT = arg("--format", "delta")
 FORCE = "--force" in sys.argv
 TABLES = ("lineitem", "orders", "partsupp", "part", "customer", "nation", "region", "supplier")
 # TPC-H cardinalities; lineitem varies slightly by SF (6,001,215 at SF1, 600,037,902 at SF100)
@@ -65,7 +65,7 @@ for t in TABLES:
 load_rows = []
 for t in todo:
     t0 = time.time()
-    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
         spark.sql(f"DROP TABLE IF EXISTS {S}.{t}")
         spark.read.parquet(f"{RAW}/{t}/").write.format(FMT).saveAsTable(f"{S}.{t}")
     else:
@@ -77,7 +77,7 @@ for t in todo:
 
 if load_rows:                                  # keep the previous LOAD_TIMINGS when nothing was reloaded
     lt = spark.createDataFrame(load_rows, "tbl string, row_count long, load_s double")
-    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
         spark.sql(f"DROP TABLE IF EXISTS {S}.LOAD_TIMINGS")
         lt.write.format(FMT).saveAsTable(f"{S}.LOAD_TIMINGS")
     else:
@@ -105,7 +105,7 @@ for i, q in enumerate(queries, 1):
     log.info("QUERY|%s|%s|%.2fs|rows=%d|%s", name, status, secs, rows, error)
 
 timings = spark.createDataFrame(results, "query string, status string, seconds double, row_count long, error string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {S}.TIMINGS")
     timings.write.format(FMT).saveAsTable(f"{S}.TIMINGS")
 else:

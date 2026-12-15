@@ -1,6 +1,6 @@
 # Josue Bogran's "Data Generator V2" (github.com/JosueBogran/coffeeshopdatageneratorv2), run as a
 # Spark job. Generation logic is untouched; every edit is marked "# CHANGED:".
-#   --raw <dir with Dim_Locations.csv, Dim_Products.csv>  --schema <catalog.schema>  [--format iceberg] [--orders N]
+#   --raw <dir with Dim_Locations.csv, Dim_Products.csv>  --schema <catalog.schema>  [--format delta] [--orders N]
 import logging, sys, time                                                       # CHANGED: logging/argv/timing
 from pyspark.sql import SparkSession, functions as F, types as T
 from datetime import datetime, timedelta
@@ -28,7 +28,7 @@ ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first
 # -------------------- Parameters --------------------
 schema_name        = arg("--schema")                                           # CHANGED: from --schema instead of sweetcoffeetree.<schema>
 db_name            = schema_name.split(".")[-1]                               # CHANGED: for the 2-part / 1-part naming probes
-fmt                = arg("--format", "iceberg")                               # CHANGED: table format from --format
+fmt                = arg("--format", "delta")                                 # CHANGED: table format from --format
 fact_table_name    = "FACT_SALES"
 from_date_str      = "2023-01-01"
 to_date_str        = "2024-12-31"
@@ -58,7 +58,7 @@ dim_products = (spark.read.option("header", True).csv(f"{DIMS}/Dim_Products.csv"
                 .withColumn("to_date", F.to_date("to_date")))
 
 # Naming probes: write 3-part, read 2-part, switch schema, read 1-part
-if ENGINE == "sail":                                                            # CHANGED: NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":                                                            # CHANGED: NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {schema_name}.DIM_LOCATIONS")
     spark.sql(f"DROP TABLE IF EXISTS {schema_name}.DIM_PRODUCTS")
 mode = "append" if ENGINE == "sail" else "overwrite"                            # CHANGED: see above
@@ -457,7 +457,7 @@ fact_sales = (
          F.col("f.product_id"),
      )
 )
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {schema_name}.{fact_table_name}")
     fact_sales.write.format(fmt).saveAsTable(f"{schema_name}.{fact_table_name}")
 else:

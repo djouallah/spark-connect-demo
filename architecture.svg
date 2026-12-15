@@ -84,7 +84,7 @@
   <line x1="789" y1="244" x2="981" y2="244" stroke="#fde68a" stroke-width="1.5"/>
   <text x="789" y="271" font-size="12.5" fill="#475569">Fabric writes · Sail appends</text>
   <text x="789" y="293" font-size="12.5" fill="#475569">Fabric updates · Sail reads</text>
-  <text x="789" y="317" font-size="11.5" font-weight="600" fill="#b45309">Delta &amp; Iceberg on Lakehouse</text>
+  <text x="789" y="317" font-size="11.5" font-weight="600" fill="#b45309">Delta Lake on Fabric Lakehouse</text>
 
   <!-- ARROWS: Client -> Servers (Spark Connect) -->
   <path d="M 275 192 C 328 192, 338 156, 391 156" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>

@@ -8,18 +8,18 @@ INFO QUERY|Q02|FAIL|2.10s|rows=-1||AnalysisException: Table not found: [TABLE_OR
 INFO QUERY|Q03|FAIL|2.12s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q04|FAIL|2.27s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q05|FAIL|7.16s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
-INFO CTAS|coffee.query06|spark.sql USING iceberg FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
+INFO CTAS|coffee.query06|spark.sql USING delta FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q06|FAIL|5.36s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q07|FAIL|2.00s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q08|FAIL|2.01s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q09|FAIL|2.01s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
-INFO CTAS|coffee.query10|spark.sql USING iceberg FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
+INFO CTAS|coffee.query10|spark.sql USING delta FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q10|FAIL|5.36s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q11|FAIL|2.09s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q12|FAIL|2.00s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q13|FAIL|2.10s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q14|FAIL|2.03s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
-INFO CTAS|coffee.query15|spark.sql USING iceberg FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
+INFO CTAS|coffee.query15|spark.sql USING delta FAIL|AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q15|FAIL|5.33s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q16|FAIL|2.03s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales
 INFO QUERY|Q17|FAIL|2.02s|rows=-1||AnalysisException: Table not found: [TABLE_OR_VIEW_NOT_FOUND] Table or view not found: coffee.fact_sales

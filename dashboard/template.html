@@ -328,7 +328,7 @@ document.getElementById("kstrip").innerHTML = `
   </div>
   <div class="kbox">
     <div class="kt"><h4>Spark Connect</h4><span class="kv">${nbFabPass}/41 · ${nbSailPass}/41</span></div>
-    <div class="ks">Fabric (Delta) &amp; LakeSail (Iceberg)</div>
+    <div class="ks">Fabric Spark &amp; LakeSail (Delta)</div>
   </div>
   <div class="kbox">
     <div class="kt"><h4>Coffee (14.4M)</h4><span class="kv" style="color:var(--k-ir)">${coffeeFabOk}/18</span></div>
@@ -409,7 +409,7 @@ document.getElementById("kstrip").innerHTML = `
         <div class="bar"><h2>Key Findings</h2><span class="sub">Use top links to switch views</span></div>
         <div class="note">
           <b>Fabric Spark (Remote Server):</b> 41/41 checks, 15/15 ETL, 18/18 Coffee queries PASS on 14.4M rows. TPC-H Q16 (18,314 rows) hits <code>max_result_rows</code>; <code>ALTER TABLE ADD COLUMNS</code> poisons remaining DML checks.<br>
-          <b>LakeSail (Local Server):</b> 41/41 checks, 15/15 ETL, 22/22 TPC-H (490s), and 29/35 DML (0 wrong) PASS. <code>CREATE OR REPLACE</code> not yet supported on OneLake Iceberg catalog.
+          <b>LakeSail (Local Server):</b> 41/41 checks, 15/15 ETL, 22/22 TPC-H (490s), and 29/35 DML (0 wrong) PASS. <code>CREATE OR REPLACE</code> not yet supported on OneLake catalog.
         </div>
       </div>
     </div>
@@ -532,7 +532,7 @@ document.getElementById("kstrip").innerHTML = `
           <thead><tr><th>Server</th><th>Format</th><th>Status</th><th class="n">Seconds</th><th class="n">Rows</th></tr></thead>
           <tbody>
             <tr><td><b style="color:var(--k-fab)">Fabric Spark 4.1</b></td><td>Delta</td><td>${chip(f.status)}</td><td class="n mono">${f.status==="OK"?f.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${f.rows>=0?fmtNum(f.rows):"—"}</td></tr>
-            <tr><td><b style="color:var(--k-sail)">LakeSail 0.7.3</b></td><td>Iceberg</td><td>${chip(s.status)}</td><td class="n mono">${s.status==="OK"?s.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${s.rows>=0?fmtNum(s.rows):"—"}</td></tr>
+            <tr><td><b style="color:var(--k-sail)">LakeSail 0.7.3</b></td><td>Delta</td><td>${chip(s.status)}</td><td class="n mono">${s.status==="OK"?s.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${s.rows>=0?fmtNum(s.rows):"—"}</td></tr>
           </tbody>
         </table>
       </div>
@@ -600,7 +600,7 @@ document.getElementById("kstrip").innerHTML = `
           <thead><tr><th>Server</th><th>Status</th><th class="n">Time</th></tr></thead>
           <tbody>
             <tr><td><b style="color:var(--k-fab)">Fabric Spark (Delta)</b></td><td>${chip(f.status)}</td><td class="n mono">${fmtSec(f.seconds)}</td></tr>
-            <tr><td><b style="color:var(--k-sail)">LakeSail (Iceberg)</b></td><td>${chip(s.status)}</td><td class="n mono">${fmtSec(s.seconds)}</td></tr>
+            <tr><td><b style="color:var(--k-sail)">LakeSail (Delta)</b></td><td>${chip(s.status)}</td><td class="n mono">${fmtSec(s.seconds)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -650,7 +650,7 @@ document.getElementById("kstrip").innerHTML = `
       ${grp("Spark SQL", byCat("Spark SQL"))}
     </div>
     <div class="col">${grp("DataFrame API", byCat("DataFrame API"))}</div>
-    <div class="col">${grp("Table Writes (Delta & Iceberg)", byCat("Table Writes"))}</div>
+    <div class="col">${grp("Table Writes (Delta)", byCat("Table Writes"))}</div>
   `;
 })();
 

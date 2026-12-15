@@ -1,6 +1,6 @@
 """Josue Bogran's 17 coffee-shop benchmark queries, run through Spark SQL.
 
-    --sql <path to queries.sql>  --schema <catalog.schema coffee_gen.py wrote>  [--format iceberg]
+    --sql <path to queries.sql>  --schema <catalog.schema coffee_gen.py wrote>  [--format delta]
 
 Method from the original README: warm-up `SELECT '1'`, then Query_01..17 one after another,
 full results (no row limit). Tables are named <schema>.<table>, like the original.
@@ -30,7 +30,7 @@ def arg(name, default=None):
 ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first()[0].split()[0]) else "sail"
 
 SCHEMA = arg("--schema")
-FMT = arg("--format", "iceberg")
+FMT = arg("--format", "delta")
 
 sql_text = spark.read.text(arg("--sql"), wholetext=True).first()[0]          # one row: line order is not guaranteed
 parts = re.split(r"^--Query (\d+)\s*$", sql_text, flags=re.M)
@@ -48,7 +48,7 @@ def run(q):
         return len(spark.sql(q).collect()), "select"
     table, select = m.groups()
     try:
-        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
             spark.sql(f"DROP TABLE IF EXISTS {table}").collect()
             spark.sql(f"CREATE TABLE {table} USING {FMT} AS {select}").collect()
         else:
@@ -56,7 +56,7 @@ def run(q):
         how = f"spark.sql CTAS USING {FMT}"
     except Exception as e:
         log.info("CTAS|%s|spark.sql USING %s FAIL|%s", table, FMT, " ".join(f"{type(e).__name__}: {e}".split())[:400])
-        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
             spark.sql(f"DROP TABLE IF EXISTS {table}")
             spark.sql(select).write.format(FMT).saveAsTable(table)
         else:
@@ -78,7 +78,7 @@ for name, q in queries.items():
     log.info("QUERY|%s|%s|%.2fs|rows=%d|%s|%s", name, status, secs, rows, how, err)
 
 timings = spark.createDataFrame(results, "query string, status string, seconds double, row_count long, how string, error string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql(f"DROP TABLE IF EXISTS {SCHEMA}.TIMINGS_SPARK")
     timings.write.format(FMT).saveAsTable(f"{SCHEMA}.TIMINGS_SPARK")
 else:

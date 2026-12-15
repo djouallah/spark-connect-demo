@@ -1,6 +1,6 @@
 """ETL: raw files -> cleaned, enriched tables.
 
-    --raw <dir with orders/ customers/ products/ fx/>  --schema <catalog.schema>  [--format iceberg]
+    --raw <dir with orders/ customers/ products/ fx/>  --schema <catalog.schema>  [--format delta]
 
 Progress goes through `log` (run.py prints it).
 """
@@ -30,7 +30,7 @@ ENGINE = "spark" if spark.version.startswith(spark.sql("SELECT version()").first
 
 RAW = arg("--raw")
 SCHEMA = arg("--schema")
-FMT = arg("--format", "iceberg")
+FMT = arg("--format", "delta")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA}")
 spark.sql(f"USE SCHEMA {SCHEMA}")
 DIAL = {"AU": "61", "NZ": "64", "US": "1"}
@@ -120,18 +120,18 @@ agg_daily_country = (fct_orders.groupBy("order_date", "country")
 
 # ---------------- load ----------------
 # V1 API
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql("DROP TABLE IF EXISTS ETL_DIM_CUSTOMER")
     dim_customer.write.format(FMT).saveAsTable("ETL_DIM_CUSTOMER")
 else:
     dim_customer.write.format(FMT).mode("overwrite").saveAsTable("ETL_DIM_CUSTOMER")
 v2 = fct_orders.writeTo("ETL_FCT_ORDERS").using(FMT).partitionedBy("order_date")  # V2 API; a plain column, which every table format supports
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql("DROP TABLE IF EXISTS ETL_FCT_ORDERS")
     v2.create()
 else:
     v2.createOrReplace()
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on the OneLake Iceberg catalog, so drop it and create it
+if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
     spark.sql("DROP TABLE IF EXISTS ETL_AGG_DAILY_COUNTRY")
     agg_daily_country.write.format(FMT).saveAsTable("ETL_AGG_DAILY_COUNTRY")
 else:
