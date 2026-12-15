@@ -8,13 +8,13 @@
       <stop offset="0%" stop-color="#1e293b"/>
       <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
-    <linearGradient id="card-sail" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#dbeafe"/>
-    </linearGradient>
     <linearGradient id="card-fabric" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ecfdf5"/>
       <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="card-sail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
     </linearGradient>
     <linearGradient id="card-onelake" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#fffbeb"/>
@@ -23,11 +23,11 @@
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
       <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08"/>
     </filter>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
-    </marker>
     <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
     </marker>
   </defs>
 
@@ -36,76 +36,76 @@
 
   <!-- Header -->
   <text x="520" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" letter-spacing="-0.3">
-    Same PySpark Code · Same Client · Same Delta Table
+    Spark Connect: Pure Python Client · Two Servers · Same Delta Table
   </text>
   <text x="520" y="70" text-anchor="middle" font-size="13.5" fill="#64748b">
-    Test locally with LakeSail (no JVM), execute remotely on Microsoft Fabric Spark — zero code changes
+    Write Spark SQL &amp; DataFrame API once in pure Python — run on Fabric Spark remotely or LakeSail locally
   </text>
 
-  <!-- LEFT: Same Client -->
+  <!-- LEFT: Pure Python Local Compute + Spark Connect Client -->
   <g filter="url(#shadow)">
-    <rect x="40" y="116" width="230" height="224" rx="16" fill="url(#card-client)"/>
+    <rect x="35" y="114" width="240" height="228" rx="16" fill="url(#card-client)"/>
   </g>
-  <rect x="64" y="140" width="98" height="22" rx="11" fill="#334155"/>
-  <text x="113" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0" letter-spacing="0.8">LAPTOP / CI</text>
-  <text x="64" y="198" font-size="20" font-weight="700" fill="#ffffff">PySpark Jobs</text>
-  <text x="64" y="224" font-size="13.5" fill="#cbd5e1">Pure DataFrame &amp; SQL</text>
-  <line x1="64" y1="248" x2="246" y2="248" stroke="#334155" stroke-width="1"/>
-  <text x="64" y="274" font-size="13" font-weight="600" fill="#93c5fd">pyspark-client 4.1.1</text>
-  <text x="64" y="296" font-size="12.5" fill="#94a3b8">One Python 3.13 venv</text>
-  <text x="64" y="316" font-size="12.5" fill="#94a3b8">No local JVM or Spark</text>
+  <rect x="57" y="138" width="118" height="22" rx="11" fill="#334155"/>
+  <text x="116" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0" letter-spacing="0.8">LOCAL COMPUTE</text>
+  <text x="57" y="194" font-size="19" font-weight="700" fill="#ffffff">Pure Python</text>
+  <text x="57" y="219" font-size="13.5" fill="#cbd5e1">Spark SQL &amp; DataFrame API</text>
+  <line x1="57" y1="244" x2="253" y2="244" stroke="#334155" stroke-width="1"/>
+  <text x="57" y="271" font-size="13.5" font-weight="700" fill="#6ee7b7">Spark Connect Client</text>
+  <text x="57" y="294" font-size="12.5" fill="#94a3b8">pyspark-client 4.1.1</text>
+  <text x="57" y="315" font-size="12.5" fill="#94a3b8">No local JVM or Spark</text>
 
-  <!-- MIDDLE TOP: LakeSail -->
+  <!-- MIDDLE TOP (FIRST): Fabric Spark (Remote Server) -->
   <g filter="url(#shadow)">
-    <rect x="385" y="100" width="265" height="112" rx="16" fill="url(#card-sail)" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="395" y="100" width="255" height="112" rx="16" fill="url(#card-fabric)" stroke="#6ee7b7" stroke-width="1.5"/>
   </g>
-  <rect x="407" y="118" width="106" height="20" rx="10" fill="#2563eb"/>
-  <text x="460" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="0.8">LOCAL TESTING</text>
-  <text x="407" y="165" font-size="20" font-weight="700" fill="#0f172a">LakeSail</text>
-  <text x="407" y="189" font-size="13" fill="#334155">In-process Rust engine (pysail)</text>
+  <rect x="417" y="118" width="126" height="20" rx="10" fill="#059669"/>
+  <text x="480" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="0.8">REMOTE SERVER</text>
+  <text x="417" y="165" font-size="20" font-weight="700" fill="#0f172a">Fabric Spark</text>
+  <text x="417" y="189" font-size="13" fill="#334155">Spark Connect on Fabric (Spark 4.1)</text>
 
-  <!-- MIDDLE BOTTOM: Fabric Spark -->
+  <!-- MIDDLE BOTTOM: LakeSail (Local Server) -->
   <g filter="url(#shadow)">
-    <rect x="385" y="244" width="265" height="112" rx="16" fill="url(#card-fabric)" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="395" y="244" width="255" height="112" rx="16" fill="url(#card-sail)" stroke="#93c5fd" stroke-width="1.5"/>
   </g>
-  <rect x="407" y="262" width="132" height="20" rx="10" fill="#059669"/>
-  <text x="473" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="0.8">REMOTE EXECUTION</text>
-  <text x="407" y="309" font-size="20" font-weight="700" fill="#0f172a">Fabric Spark</text>
-  <text x="407" y="333" font-size="13" fill="#334155">Runtime 2.0 (Spark 4.1) via Livy</text>
+  <rect x="417" y="262" width="114" height="20" rx="10" fill="#2563eb"/>
+  <text x="474" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="0.8">LOCAL SERVER</text>
+  <text x="417" y="309" font-size="20" font-weight="700" fill="#0f172a">LakeSail</text>
+  <text x="417" y="333" font-size="13" fill="#334155">In-process Rust engine (pysail)</text>
 
   <!-- RIGHT: OneLake Same Table -->
   <g filter="url(#shadow)">
-    <rect x="765" y="116" width="235" height="224" rx="16" fill="url(#card-onelake)" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="765" y="114" width="240" height="228" rx="16" fill="url(#card-onelake)" stroke="#fcd34d" stroke-width="1.5"/>
   </g>
-  <rect x="789" y="140" width="96" height="22" rx="11" fill="#d97706"/>
-  <text x="837" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.8">SHARED DATA</text>
-  <text x="789" y="198" font-size="21" font-weight="700" fill="#0f172a">OneLake</text>
-  <text x="789" y="224" font-size="14" font-weight="600" fill="#92400e">Same Delta Table</text>
-  <line x1="789" y1="248" x2="976" y2="248" stroke="#fde68a" stroke-width="1.5"/>
-  <text x="789" y="274" font-size="12.5" fill="#475569">Fabric writes · Sail appends</text>
-  <text x="789" y="295" font-size="12.5" fill="#475569">Fabric updates · Sail reads</text>
-  <text x="789" y="318" font-size="11.5" font-weight="600" fill="#b45309">Delta &amp; Iceberg on Lakehouse</text>
+  <rect x="789" y="138" width="96" height="22" rx="11" fill="#d97706"/>
+  <text x="837" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.8">SHARED DATA</text>
+  <text x="789" y="194" font-size="21" font-weight="700" fill="#0f172a">OneLake</text>
+  <text x="789" y="220" font-size="14" font-weight="600" fill="#92400e">Same Delta Table</text>
+  <line x1="789" y1="244" x2="981" y2="244" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="789" y="271" font-size="12.5" fill="#475569">Fabric writes · Sail appends</text>
+  <text x="789" y="293" font-size="12.5" fill="#475569">Fabric updates · Sail reads</text>
+  <text x="789" y="317" font-size="11.5" font-weight="600" fill="#b45309">Delta &amp; Iceberg on Lakehouse</text>
 
-  <!-- ARROWS: Client -> Engines -->
-  <path d="M 270 192 C 320 192, 330 156, 381 156" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
-  <rect x="284" y="142" width="84" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
-  <text x="326" y="157" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">run.py sail</text>
+  <!-- ARROWS: Client -> Servers (Spark Connect) -->
+  <path d="M 275 192 C 328 192, 338 156, 391 156" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="285" y="142" width="98" height="22" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="334" y="157" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">Spark Connect</text>
 
-  <path d="M 270 264 C 320 264, 330 300, 381 300" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
-  <rect x="278" y="290" width="96" height="22" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
-  <text x="326" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">run.py fabric</text>
+  <path d="M 275 264 C 328 264, 338 300, 391 300" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="285" y="290" width="98" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="334" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">Spark Connect</text>
 
-  <!-- ARROWS: Engines <-> OneLake (Bidirectional Read & Write) -->
-  <path d="M 654 156 C 706 156, 712 192, 761 192" fill="none" stroke="#2563eb" stroke-width="2.5" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
-  <rect x="666" y="142" width="84" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
-  <text x="708" y="157" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">Read / Write</text>
+  <!-- ARROWS: Servers <-> OneLake (Bidirectional Read & Write) -->
+  <path d="M 654 156 C 706 156, 712 192, 761 192" fill="none" stroke="#059669" stroke-width="2.5" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <rect x="666" y="142" width="84" height="22" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="708" y="157" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Read / Write</text>
 
-  <path d="M 654 300 C 706 300, 712 264, 761 264" fill="none" stroke="#059669" stroke-width="2.5" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
-  <rect x="666" y="290" width="84" height="22" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
-  <text x="708" y="305" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Read / Write</text>
+  <path d="M 654 300 C 706 300, 712 264, 761 264" fill="none" stroke="#2563eb" stroke-width="2.5" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <rect x="666" y="290" width="84" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="708" y="305" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">Read / Write</text>
 
   <!-- Footer -->
   <text x="520" y="394" text-anchor="middle" font-size="12" fill="#64748b">
-    Verified on every push via GitHub Actions OIDC against a live Fabric Lakehouse
+    Verified in GitHub Actions CI via OIDC — both servers read &amp; write the exact same Delta table
   </text>
 </svg>
