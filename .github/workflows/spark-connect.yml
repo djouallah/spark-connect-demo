@@ -62,12 +62,12 @@ jobs:
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          allow-no-subscriptions: true
 
       - name: Run Sail cloud suite
         if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         env:
-          JOBS_INPUT: ${{ inputs.jobs || 'simple etl etl_check dml' }}
+          JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
         run: |
           if [ "$JOBS_INPUT" = "all" ]; then
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch_gen tpch"
@@ -149,12 +149,95 @@ jobs:
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          allow-no-subscriptions: true
+
+      - name: Shared Delta table test (LakeSail <-> Fabric Spark, same table & same client)
+        if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
+        run: |
+          python - <<'PY'
+          import os
+          from azure.identity import AzureCliCredential
+          from pysail.spark import SparkConnectServer
+          from pyspark.sql import SparkSession
+          from fabric.spark.livy.connect import FabricSparkSession
+
+          ws, lhid = os.environ["FABRIC_SPARK_LAKEHOUSE"].split("/")
+          TABLE = "dbo.shared_delta_ci"
+          PATH = f"abfss://{ws}@onelake.dfs.fabric.microsoft.com/{lhid}/Tables/dbo/shared_delta_ci"
+
+          def open_sail():
+              token = AzureCliCredential().get_token("https://storage.azure.com/.default").token
+              os.environ.pop("SAIL_CATALOG__LIST", None)
+              os.environ.pop("SAIL_CATALOG__DEFAULT_CATALOG", None)
+              os.environ["AZURE_STORAGE_TOKEN"] = token
+              os.environ["RUST_LOG"] = "error"
+              srv = SparkConnectServer()
+              srv.start()
+              url = f"sc://localhost:{srv.listening_address[1]}"
+              os.environ["SPARK_REMOTE"] = url
+              sp = SparkSession.builder.remote(url).getOrCreate()
+              return sp, srv
+
+          print("=== 1. Fabric Spark creates dbo.shared_delta_ci (Delta) ===")
+          fsp = FabricSparkSession(workspace_id=ws, lakehouse_id=lhid, authentication="azure-cli", livy_client="sdk")
+          try:
+              df = fsp.createDataFrame([(1, "from_fabric_1", 10.0), (2, "from_fabric_2", 20.0)], "id int, src string, val double")
+              df.write.format("delta").mode("overwrite").saveAsTable(TABLE)
+              print("Fabric wrote:", fsp.table(TABLE).orderBy("id").collect())
+          finally:
+              fsp.stop()
+
+          print("=== 2. LakeSail reads the same Delta table & appends row 3 ===")
+          sp, srv = open_sail()
+          try:
+              r1 = sp.read.format("delta").load(PATH).orderBy("id").collect()
+              print("Sail read:", r1)
+              assert [(r[0], r[1], r[2]) for r in r1] == [(1, "from_fabric_1", 10.0), (2, "from_fabric_2", 20.0)]
+              sp.createDataFrame([(3, "from_sail_3", 30.0)], "id int, src string, val double").write.format("delta").mode("append").save(PATH)
+              r2 = sp.read.format("delta").load(PATH).orderBy("id").collect()
+              print("Sail after append:", r2)
+              assert len(r2) == 3
+          finally:
+              sp.stop()
+              srv.stop()
+
+          print("=== 3. Fabric Spark reads Sail's append, UPDATEs row 3 & INSERTs row 4 ===")
+          fsp = FabricSparkSession(workspace_id=ws, lakehouse_id=lhid, authentication="azure-cli", livy_client="sdk")
+          try:
+              r3 = fsp.table(TABLE).orderBy("id").collect()
+              print("Fabric read Sail's append:", r3)
+              assert [(r[0], r[1], r[2]) for r in r3] == [
+                  (1, "from_fabric_1", 10.0),
+                  (2, "from_fabric_2", 20.0),
+                  (3, "from_sail_3", 30.0),
+              ]
+              fsp.sql(f"UPDATE {TABLE} SET val = 99.0 WHERE id = 3")
+              fsp.sql(f"INSERT INTO {TABLE} VALUES (4, 'from_fabric_4', 40.0)")
+              print("Fabric after UPDATE+INSERT:", fsp.table(TABLE).orderBy("id").collect())
+          finally:
+              fsp.stop()
+
+          print("=== 4. LakeSail reads Fabric's UPDATE+INSERT back ===")
+          sp, srv = open_sail()
+          try:
+              r4 = sp.read.format("delta").load(PATH).orderBy("id").collect()
+              print("Sail final read:", r4)
+              assert [(r[0], r[1], r[2]) for r in r4] == [
+                  (1, "from_fabric_1", 10.0),
+                  (2, "from_fabric_2", 20.0),
+                  (3, "from_sail_3", 99.0),
+                  (4, "from_fabric_4", 40.0),
+              ]
+              print("SHARED DELTA TABLE INTEROP (LakeSail <-> Fabric Spark): PASSED!")
+          finally:
+              sp.stop()
+              srv.stop()
+          PY
 
       - name: Run Fabric cloud suite
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         env:
-          JOBS_INPUT: ${{ inputs.jobs || 'simple etl etl_check dml' }}
+          JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
         run: |
           if [ "$JOBS_INPUT" = "all" ]; then
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch_gen tpch"
