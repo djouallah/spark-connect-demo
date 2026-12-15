@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.claude/
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+.pkg/
+fabric_spark_connect/
+jobs/tpch/data/sf*/
+.ipynb_checkpoints/

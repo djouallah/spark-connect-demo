@@ -1,0 +1,63 @@
+sail: storage token valid until 02:09:13Z (no refresh: OneLake calls fail after that)
+2026-12-15T01:42:26Z sail: sc://localhost:55352 | client pyspark 4.2.0 | engine 0.7.3
+job tpch: --raw C:/git/spark_connect_demo/jobs/tpch/data/sf1 --schema tpch_sf1 --sql C:/git/spark_connect_demo/jobs/tpch/data/tpch_sql/tpch.sql
+INFO CHECK|lineitem|already loaded, 6,001,215 rows -> skip
+INFO CHECK|orders|already loaded, 1,500,000 rows -> skip
+INFO CHECK|partsupp|already loaded, 800,000 rows -> skip
+INFO CHECK|part|already loaded, 200,000 rows -> skip
+INFO CHECK|customer|already loaded, 150,000 rows -> skip
+INFO CHECK|nation|already loaded, 25 rows -> skip
+INFO CHECK|region|already loaded, 5 rows -> skip
+INFO CHECK|supplier|already loaded, 10,000 rows -> skip
+INFO QUERY|Q01|OK|11.96s|rows=4|
+INFO QUERY|Q02|OK|56.89s|rows=10|
+INFO QUERY|Q03|OK|19.04s|rows=10|
+INFO QUERY|Q04|OK|9.63s|rows=5|
+INFO QUERY|Q05|OK|33.49s|rows=5|
+INFO QUERY|Q06|OK|7.00s|rows=1|
+INFO QUERY|Q07|OK|32.25s|rows=9|
+INFO QUERY|Q08|OK|36.68s|rows=2|
+INFO QUERY|Q09|OK|29.45s|rows=175|
+INFO QUERY|Q10|OK|17.03s|rows=20|
+INFO QUERY|Q11|OK|35.47s|rows=1048|
+INFO QUERY|Q12|OK|11.75s|rows=2|
+INFO QUERY|Q13|OK|11.37s|rows=42|
+INFO QUERY|Q14|OK|10.05s|rows=1|
+INFO QUERY|Q15|OK|18.12s|rows=1|
+INFO QUERY|Q16|OK|13.92s|rows=18314|
+INFO QUERY|Q17|OK|21.59s|rows=1|
+INFO QUERY|Q18|OK|26.76s|rows=57|
+INFO QUERY|Q19|OK|13.21s|rows=1|
+INFO QUERY|Q20|OK|20.27s|rows=186|
+INFO QUERY|Q21|OK|37.07s|rows=100|
+INFO QUERY|Q22|OK|17.44s|rows=7|
+INFO DONE|sf=1|loaded 0 tables, skipped 8|22/22 ok|total query s=490.4
+
+job tpch: DONE in 549.2s
++-----+------+-------+---------+-----+
+|query|status|seconds|row_count|error|
++-----+------+-------+---------+-----+
+|Q01  |OK    |11.96  |4        |     |
+|Q02  |OK    |56.89  |10       |     |
+|Q03  |OK    |19.04  |10       |     |
+|Q04  |OK    |9.63   |5        |     |
+|Q05  |OK    |33.49  |5        |     |
+|Q06  |OK    |7.0    |1        |     |
+|Q07  |OK    |32.25  |9        |     |
+|Q08  |OK    |36.68  |2        |     |
+|Q09  |OK    |29.45  |175      |     |
+|Q10  |OK    |17.03  |20       |     |
+|Q11  |OK    |35.47  |1048     |     |
+|Q12  |OK    |11.75  |2        |     |
+|Q13  |OK    |11.37  |42       |     |
+|Q14  |OK    |10.05  |1        |     |
+|Q15  |OK    |18.12  |1        |     |
+|Q16  |OK    |13.92  |18314    |     |
+|Q17  |OK    |21.59  |1        |     |
+|Q18  |OK    |26.76  |57       |     |
+|Q19  |OK    |13.21  |1        |     |
+|Q20  |OK    |20.27  |186      |     |
+|Q21  |OK    |37.07  |100      |     |
+|Q22  |OK    |17.44  |7        |     |
++-----+------+-------+---------+-----+
+

@@ -1,0 +1,40 @@
+2026-12-15T01:46:00Z fabric: lakehouse 6165a06e-90fb-4cc2-a6cf-dbec1f69626e | client fabric-spark-livy-connect 1.0.1.dev1 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+job dml: --schema dml --tag fabric --format delta
+INFO DML|insert_values|PASS|44.1s|
+INFO DML|insert_select|PASS|38.5s|
+INFO DML|insert_overwrite|PASS|41.3s|
+INFO DML|delete_where|PASS|28.0s|
+INFO DML|update_where|PASS|27.1s|
+INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|44.6s|
+INFO DML|merge_conditional_delete|PASS|34.9s|
+INFO DML|merge_not_matched_by_source_delete|PASS|36.4s|
+INFO DML|merge_not_matched_by_source_update|PASS|49.0s|
+INFO DML|truncate|PASS|24.8s|
+INFO DML|df.write append saveAsTable|PASS|36.3s|
+INFO DML|df.write.insertInto|PASS|30.9s|
+INFO DML|df.write.insertInto overwrite|PASS|37.1s|
+INFO DML|writeTo.append|PASS|33.3s|
+INFO DML|writeTo.overwrite(condition)|PASS|34.0s|
+INFO DML|writeTo.overwritePartitions|PASS|50.2s|
+INFO DML|INSERT OVERWRITE dynamic partition|FAIL|27.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.UNIMPLEMENTED details = "Only allowlisted session SQL settings can be changed." debug_error_string = "UNIMPLEMENTED:Only allowlisted session SQL settings can be changed." >
+INFO DML|CREATE TABLE USING iceberg PARTITIONED BY days()|FAIL|2.7s|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.UNIMPLEMENTED details = "Unsupported SQL expression function: days." debug_error_string = "UNIMPLEMENTED:Unsupported SQL expression function: days." >
+INFO DML|CTAS USING iceberg|PASS|24.6s|
+INFO DML|ALTER TABLE ADD COLUMNS|FAIL|14.6s|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "The remote Spark write failed. The remote Spark preview failed (AnalysisException). Check names, types, and supported operations in the query. See the Fabric Spark driver logs fo
+INFO DML|ALTER TABLE RENAME COLUMN|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|ALTER TABLE DROP COLUMN|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|ALTER TABLE RENAME TO|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|append with mergeSchema|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|CREATE VIEW (persistent)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|DROP TABLE|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|metadata spark.table(db.sch.t.snapshots)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|metadata SELECT FROM db.sch.t.snapshots|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|metadata 1-part t.snapshots after USE|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|metadata read.format(iceberg).load(t.snapshots)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|metadata .history|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|time travel TIMESTAMP AS OF (SQL)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|time travel as-of-timestamp read option|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|time travel VERSION AS OF (needs .snapshots)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO DML|CALL system.rollback_to_snapshot (needs .snapshots)|FAIL|0.0s|SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+
+job dml: FAILED SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+  at dml.py:317: res = spark.createDataFrame(results, "feature string, status string, seconds double, detail string") in 679.8s

@@ -1,0 +1,21 @@
+sail: storage token valid until 02:09:13Z (no refresh: OneLake calls fail after that)
+2026-12-15T01:13:59Z sail: sc://localhost:65250 | client pyspark 4.2.0 | engine 0.7.3
+job etl_check: --expected C:/git/spark_connect_demo/jobs/etl/data/expected/expected.json --schema spark_demo
+INFO CHECK|PASS|fct_orders rows|got=2972 want=2972
+INFO CHECK|PASS|fct_orders distinct order_id|got=2972 want=2972
+INFO CHECK|PASS|dim_customer rows|got=300 want=300
+INFO CHECK|PASS|latest-version country per customer|got=300 want=300
+INFO CHECK|PASS|phone_e164 per customer (UDF)|got=300 want=300
+INFO CHECK|PASS|agg groups|got=['2026-09-01|AU', '2026-09-01|NZ', '2026-09-01|US', '2026-09-02|AU', '2026-09-02|NZ', '2026-09-02|US', '2026-09-03|AU', '2026-09-03|NZ', '2026-09-03|US'] want=['2026-09-01|AU', '2026-09-01|NZ', '2026-09-01|US', '2026-09-02|AU', '2026-09-02|NZ', '2026-09-02|US', '2026-09-03|AU', '2026-09-03|NZ', '2026-09-03|US']
+INFO CHECK|PASS|2026-09-01|AU|got=(483, 265787.87, 138) want=(483, 265787.87, 138)
+INFO CHECK|PASS|2026-09-01|NZ|got=(301, 165620.61, 83) want=(301, 165620.61, 83)
+INFO CHECK|PASS|2026-09-01|US|got=(210, 126631.85, 68) want=(210, 126631.85, 68)
+INFO CHECK|PASS|2026-09-02|AU|got=(471, 280042.91, 142) want=(471, 280042.91, 142)
+INFO CHECK|PASS|2026-09-02|NZ|got=(278, 171085.78, 82) want=(278, 171085.78, 82)
+INFO CHECK|PASS|2026-09-02|US|got=(235, 129637.42, 72) want=(235, 129637.42, 72)
+INFO CHECK|PASS|2026-09-03|AU|got=(470, 278126.85, 138) want=(470, 278126.85, 138)
+INFO CHECK|PASS|2026-09-03|NZ|got=(270, 152548.77, 80) want=(270, 152548.77, 80)
+INFO CHECK|PASS|2026-09-03|US|got=(254, 143208.97, 70) want=(254, 143208.97, 70)
+INFO DONE|ALL PASS
+
+job etl_check: DONE in 44.2s

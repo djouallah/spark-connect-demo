@@ -1,0 +1,22 @@
+upload jobs/etl/data -> Files/raw/etl: 0 file(s) sent
+2026-12-15T01:08:40Z fabric: lakehouse 6165a06e-90fb-4cc2-a6cf-dbec1f69626e | client fabric-spark-livy-connect 1.0.1.dev1 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+job etl: --raw abfss://450bf196-431f-463f-9316-2d1ce1da98db@onelake.dfs.fabric.microsoft.com/6165a06e-90fb-4cc2-a6cf-dbec1f69626e/Files/raw/etl --schema spark_demo --format delta
+INFO EXTRACT|orders_raw=3067 customers_raw=586 products=20 fx=3
+INFO CLEAN|orders=2972 rejects=28
+INFO LOAD|dim_customer=300 fct_orders=2972 agg_daily_country=9
+
+job etl: DONE in 148.3s
++----------+-------+------+-----------+---------+
+|order_date|country|orders|revenue_usd|customers|
++----------+-------+------+-----------+---------+
+|2026-09-01|AU     |483   |265787.87  |138      |
+|2026-09-01|NZ     |301   |165620.61  |83       |
+|2026-09-01|US     |210   |126631.85  |68       |
+|2026-09-02|AU     |471   |280042.91  |142      |
+|2026-09-02|NZ     |278   |171085.78  |82       |
+|2026-09-02|US     |235   |129637.42  |72       |
+|2026-09-03|AU     |470   |278126.85  |138      |
+|2026-09-03|NZ     |270   |152548.77  |80       |
+|2026-09-03|US     |254   |143208.97  |70       |
++----------+-------+------+-----------+---------+
+

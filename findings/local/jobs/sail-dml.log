@@ -1,0 +1,83 @@
+sail: storage token valid until 02:09:13Z (no refresh: OneLake calls fail after that)
+2026-12-15T01:24:53Z sail: sc://localhost:56642 | client pyspark 4.2.0 | engine 0.7.3
+job dml: --schema dml --tag sail
+INFO DML|insert_values|PASS|35.0s|
+INFO DML|insert_select|PASS|25.5s|
+INFO DML|insert_overwrite|PASS|24.2s|
+INFO DML|delete_where|PASS|33.7s|
+INFO DML|update_where|PASS|32.6s|
+INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|36.3s|
+INFO DML|merge_conditional_delete|PASS|36.6s|
+INFO DML|merge_not_matched_by_source_delete|PASS|32.6s|
+INFO DML|merge_not_matched_by_source_update|PASS|30.7s|
+INFO DML|truncate|PASS|29.8s|
+INFO DML|df.write append saveAsTable|PASS|28.6s|
+INFO DML|df.write.insertInto|PASS|25.3s|
+INFO DML|df.write.insertInto overwrite|PASS|24.4s|
+INFO DML|writeTo.append|PASS|25.7s|
+INFO DML|writeTo.overwrite(condition)|FAIL|19.3s|UnsupportedOperationException: Iceberg predicate overwrite supports only identity-partition columns; use DELETE ... WHERE followed by INSERT for 'id'
+INFO DML|writeTo.overwritePartitions|PASS|43.4s|
+INFO DML|INSERT OVERWRITE dynamic partition|PASS|42.6s|
+INFO DML|CREATE TABLE USING iceberg PARTITIONED BY days()|PASS|17.3s|
+INFO DML|CTAS USING iceberg|FAIL|3.2s|AnalysisException: not supported: Replace table is not supported yet
+INFO DML|ALTER TABLE ADD COLUMNS|PASS|29.4s|
+INFO DML|ALTER TABLE RENAME COLUMN|PASS|21.8s|
+INFO DML|ALTER TABLE DROP COLUMN|PASS|13.9s|
+INFO DML|ALTER TABLE RENAME TO|FAIL|10.2s|AnalysisException: not supported: RENAME TABLE for catalog onelake
+INFO DML|append with mergeSchema|PASS|27.1s|
+INFO DML|CREATE VIEW (persistent)|FAIL|12.5s|AnalysisException: external error: Failed to create view: unknown error: status code 404 Not Found
+INFO DML|DROP TABLE|PASS|14.9s|
+INFO DML|metadata spark.table(db.sch.t.snapshots)|PASS|39.1s|
+INFO DML|metadata SELECT FROM db.sch.t.snapshots|PASS|37.9s|
+INFO DML|metadata 1-part t.snapshots after USE|PASS|36.7s|
+INFO DML|metadata read.format(iceberg).load(t.snapshots)|FAIL|31.1s|AnalysisException: Iceberg table location must be an absolute path or URL: dml.T_SAIL_29.snapshots
+INFO DML|metadata .history|PASS|38.6s|
+INFO TT|sql literal 2026-12-15 01:39:29+00:00
+INFO DML|time travel TIMESTAMP AS OF (SQL)|PASS|36.6s|
+INFO TT|as-of-timestamp ms 1797298806430
+INFO DML|time travel as-of-timestamp read option|FAIL|31.3s|AnalysisException: Iceberg table location must be an absolute path or URL: dml.T_SAIL_32
+INFO DML|time travel VERSION AS OF (needs .snapshots)|PASS|41.9s|
+INFO DML|CALL system.rollback_to_snapshot (needs .snapshots)|PASS|57.8s|
+INFO DONE|sail|35 checks, 29 pass, 0 wrong, 6 fail
+
+job dml: DONE in 1041.3s
++---------------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+|feature                                            |status|seconds|detail                                                                                                                                               |
++---------------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+|insert_values                                      |PASS  |35.0   |                                                                                                                                                     |
+|insert_select                                      |PASS  |25.5   |                                                                                                                                                     |
+|insert_overwrite                                   |PASS  |24.2   |                                                                                                                                                     |
+|delete_where                                       |PASS  |33.7   |                                                                                                                                                     |
+|update_where                                       |PASS  |32.6   |                                                                                                                                                     |
+|merge_upsert (UPDATE SET * / INSERT *)             |PASS  |36.3   |                                                                                                                                                     |
+|merge_conditional_delete                           |PASS  |36.6   |                                                                                                                                                     |
+|merge_not_matched_by_source_delete                 |PASS  |32.6   |                                                                                                                                                     |
+|merge_not_matched_by_source_update                 |PASS  |30.7   |                                                                                                                                                     |
+|truncate                                           |PASS  |29.8   |                                                                                                                                                     |
+|df.write append saveAsTable                        |PASS  |28.6   |                                                                                                                                                     |
+|df.write.insertInto                                |PASS  |25.3   |                                                                                                                                                     |
+|df.write.insertInto overwrite                      |PASS  |24.4   |                                                                                                                                                     |
+|writeTo.append                                     |PASS  |25.7   |                                                                                                                                                     |
+|writeTo.overwrite(condition)                       |FAIL  |19.3   |UnsupportedOperationException: Iceberg predicate overwrite supports only identity-partition columns; use DELETE ... WHERE followed by INSERT for 'id'|
+|writeTo.overwritePartitions                        |PASS  |43.4   |                                                                                                                                                     |
+|INSERT OVERWRITE dynamic partition                 |PASS  |42.6   |                                                                                                                                                     |
+|CREATE TABLE USING iceberg PARTITIONED BY days()   |PASS  |17.3   |                                                                                                                                                     |
+|CTAS USING iceberg                                 |FAIL  |3.2    |AnalysisException: not supported: Replace table is not supported yet                                                                                 |
+|ALTER TABLE ADD COLUMNS                            |PASS  |29.4   |                                                                                                                                                     |
+|ALTER TABLE RENAME COLUMN                          |PASS  |21.8   |                                                                                                                                                     |
+|ALTER TABLE DROP COLUMN                            |PASS  |13.9   |                                                                                                                                                     |
+|ALTER TABLE RENAME TO                              |FAIL  |10.2   |AnalysisException: not supported: RENAME TABLE for catalog onelake                                                                                   |
+|append with mergeSchema                            |PASS  |27.1   |                                                                                                                                                     |
+|CREATE VIEW (persistent)                           |FAIL  |12.5   |AnalysisException: external error: Failed to create view: unknown error: status code 404 Not Found                                                   |
+|DROP TABLE                                         |PASS  |14.9   |                                                                                                                                                     |
+|metadata spark.table(db.sch.t.snapshots)           |PASS  |39.1   |                                                                                                                                                     |
+|metadata SELECT FROM db.sch.t.snapshots            |PASS  |37.9   |                                                                                                                                                     |
+|metadata 1-part t.snapshots after USE              |PASS  |36.7   |                                                                                                                                                     |
+|metadata read.format(iceberg).load(t.snapshots)    |FAIL  |31.1   |AnalysisException: Iceberg table location must be an absolute path or URL: dml.T_SAIL_29.snapshots                                                   |
+|metadata .history                                  |PASS  |38.6   |                                                                                                                                                     |
+|time travel TIMESTAMP AS OF (SQL)                  |PASS  |36.6   |                                                                                                                                                     |
+|time travel as-of-timestamp read option            |FAIL  |31.3   |AnalysisException: Iceberg table location must be an absolute path or URL: dml.T_SAIL_32                                                             |
+|time travel VERSION AS OF (needs .snapshots)       |PASS  |41.9   |                                                                                                                                                     |
+|CALL system.rollback_to_snapshot (needs .snapshots)|PASS  |57.8   |                                                                                                                                                     |
++---------------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+

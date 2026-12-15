@@ -1,0 +1,33 @@
+sail: storage token valid until 02:09:13Z (no refresh: OneLake calls fail after that)
+2026-12-15T01:12:10Z sail: sc://localhost:49780 | client pyspark 4.2.0 | engine 0.7.3
+job simple: --table dbo.simple_demo
+clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
+pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
+root
+ |-- country: string (nullable = true)
+ |-- product: string (nullable = true)
+ |-- qty_sum: long (nullable = true)
+ |-- revenue_sum: double (nullable = true)
+ |-- order_id_count: long (nullable = false)
+
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|     AU|  Gizmo|      4|       28.0|             1|
+|     AU| Widget|      3|       30.0|             1|
+|     NZ| Gadget|      1|       25.0|             1|
+|     US| Widget|      5|       47.5|             1|
++-------+-------+-------+-----------+--------------+
+
+rows written: 4
+
+job simple: DONE in 27.1s
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|AU     |Widget |3      |30.0       |1             |
+|NZ     |Gadget |1      |25.0       |1             |
+|US     |Widget |5      |47.5       |1             |
+|AU     |Gizmo  |4      |28.0       |1             |
++-------+-------+-------+-----------+--------------+
+
