@@ -2,7 +2,7 @@
 
     spark, close, info = connect("sail")    # or "fabric", "sc://host:port"
 
-- sail: a Sail server started in-process (pysail), Delta tables in OneLake through Sail's OneLake Delta catalog.
+- sail: a Sail server started in-process (pysail), Delta tables directly in OneLake `Tables/` via `abfss://`.
 - fabric: Fabric Spark Livy Connect (arshadali-dev/fabric-spark-livy-connect, run from .venv-fabric),
   plans run on a Fabric Lakehouse Livy session using Azure CLI sign-in.
 
@@ -50,20 +50,15 @@ def connect(endpoint, **options):
     server = None
     client = f"pyspark {pyspark.__version__}"
     if endpoint == "sail":
-        # One Entra token for https://storage.azure.com/ covers both the catalog and the files: bearer_token for the
-        # catalog, AZURE_STORAGE_TOKEN for storage (Sail has no credential vending). Read once, at server start.
+        # One Entra token for https://storage.azure.com/ covers direct abfss:// Delta reads and writes to OneLake.
         from azure.identity import AzureCliCredential
         access = AzureCliCredential().get_token("https://storage.azure.com/.default")
         token = access.token
         print(f"sail: storage token valid until {time.strftime('%H:%M:%SZ', time.gmtime(access.expires_on))} "
               "(no refresh: OneLake calls fail after that)")
-        os.environ["SAIL_CATALOG__LIST"] = (
-            f'[{{type="onelake", name="onelake", url="{os.environ["ONELAKE_WAREHOUSE"]}", '
-            f'api="delta", bearer_token="{token}", '
-            f'table_cache_type="session", table_cache_ttl_secs=300, '
-            f'database_cache_type="session", database_cache_ttl_secs=300}}]'
-        )
-        os.environ["SAIL_CATALOG__DEFAULT_CATALOG"] = "onelake"
+        ws, lh = os.environ["ONELAKE_WAREHOUSE"].split("/")
+        os.environ.pop("SAIL_CATALOG__LIST", None)
+        os.environ.pop("SAIL_CATALOG__DEFAULT_CATALOG", None)
         os.environ["AZURE_STORAGE_TOKEN"] = token
         os.environ.setdefault("RUST_LOG", "error")
         from pysail.spark import SparkConnectServer
@@ -77,7 +72,10 @@ def connect(endpoint, **options):
     spark = SparkSession.builder.remote(url).getOrCreate()
     spark.conf.set("spark.sql.session.timeZone", "UTC")
     if endpoint == "sail":
+        ws, lh = os.environ["ONELAKE_WAREHOUSE"].split("/")
         spark.conf.set("spark.sql.ansi.enabled", "false")      # Spark 3.5 semantics, as the jobs expect
+        spark.conf.set("spark.sql.warehouse.dir", f"abfss://{ws}@onelake.dfs.fabric.microsoft.com/{lh}/Tables")
+        spark.sql("CREATE SCHEMA IF NOT EXISTS dbo")
 
     def close():
         spark.stop()
