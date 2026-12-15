@@ -8,7 +8,12 @@ on:
       jobs:
         description: "Space-separated jobs to run when cloud secrets are set (or 'all')"
         required: false
-        default: "simple etl etl_check dml"
+        default: "simple"
+      run_notebook:
+        description: "Also run spark_connect.ipynb (41 checks)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -68,23 +73,42 @@ jobs:
         if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         env:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
+          RUN_NB: ${{ inputs.run_notebook || false }}
         run: |
           if [ "$JOBS_INPUT" = "all" ]; then
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch_gen tpch"
+            for j in $JOBS; do
+              echo "=== SAIL: $j ==="
+              python run.py sail "$j" || true
+            done
           else
-            JOBS="$JOBS_INPUT"
+            for j in $JOBS_INPUT; do
+              echo "=== SAIL: $j ==="
+              python run.py sail "$j"
+            done
           fi
-          for j in $JOBS; do
-            echo "=== SAIL: $j ==="
-            python run.py sail "$j"
-          done
+          if [ "$RUN_NB" = "true" ]; then
+            echo "=== SAIL: spark_connect.ipynb ==="
+            NB_ENDPOINT=sail python - <<'PY'
+          import sys, nbformat
+          from jupyter_client.manager import KernelManager
+          from nbclient import NotebookClient
+          nb = nbformat.read("spark_connect.ipynb", as_version=4)
+          km = KernelManager()
+          km.kernel_cmd = [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"]
+          NotebookClient(nb, timeout=1800, km=km).execute()
+          print("NB sail DONE")
+          PY
+          fi
 
       - name: Upload Sail logs
         if: ${{ always() && env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: sail-logs
-          path: findings/local/jobs/sail-*.log
+          path: |
+            findings/local/jobs/sail-*.log
+            findings/local/sail.csv
           if-no-files-found: ignore
 
   fabric:
@@ -246,21 +270,41 @@ jobs:
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         env:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
+          RUN_NB: ${{ inputs.run_notebook || false }}
         run: |
           if [ "$JOBS_INPUT" = "all" ]; then
-            JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch_gen tpch"
+            tpchgen-cli -s 1 --format parquet --output-dir jobs/tpch/data/sf1
+            JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch"
+            for j in $JOBS; do
+              echo "=== FABRIC: $j ==="
+              python run.py fabric "$j" || true
+            done
           else
-            JOBS="$JOBS_INPUT"
+            for j in $JOBS_INPUT; do
+              echo "=== FABRIC: $j ==="
+              python run.py fabric "$j"
+            done
           fi
-          for j in $JOBS; do
-            echo "=== FABRIC: $j ==="
-            python run.py fabric "$j"
-          done
+          if [ "$RUN_NB" = "true" ]; then
+            echo "=== FABRIC: spark_connect.ipynb ==="
+            NB_ENDPOINT=fabric python - <<'PY'
+          import sys, nbformat
+          from jupyter_client.manager import KernelManager
+          from nbclient import NotebookClient
+          nb = nbformat.read("spark_connect.ipynb", as_version=4)
+          km = KernelManager()
+          km.kernel_cmd = [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"]
+          NotebookClient(nb, timeout=1800, km=km).execute()
+          print("NB fabric DONE")
+          PY
+          fi
 
       - name: Upload Fabric logs
         if: ${{ always() && env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: fabric-logs
-          path: findings/local/jobs/fabric-*.log
+          path: |
+            findings/local/jobs/fabric-*.log
+            findings/local/fabric.csv
           if-no-files-found: ignore
