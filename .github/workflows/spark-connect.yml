@@ -155,13 +155,21 @@ jobs:
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         run: |
           python - <<'PY'
-          import os
+          import os, requests
           from azure.identity import AzureCliCredential
           from pysail.spark import SparkConnectServer
           from pyspark.sql import SparkSession
           from fabric.spark.livy.connect import FabricSparkSession
 
           ws, lhid = os.environ["FABRIC_SPARK_LAKEHOUSE"].split("/")
+          ftok = AzureCliCredential().get_token("https://api.fabric.microsoft.com/.default").token
+          for label, url in [
+              ("workspace", f"https://api.fabric.microsoft.com/v1/workspaces/{ws}"),
+              ("lakehouse", f"https://api.fabric.microsoft.com/v1/workspaces/{ws}/lakehouses/{lhid}"),
+              ("livy-sessions", f"https://api.fabric.microsoft.com/v1/workspaces/{ws}/lakehouses/{lhid}/livyApi/versions/2023-12-01/sessions"),
+          ]:
+              r = requests.get(url, headers={"Authorization": f"Bearer {ftok}"})
+              print(f"PROBE {label}: HTTP {r.status_code} | {r.text[:300]}")
           TABLE = "dbo.shared_delta_ci"
           PATH = f"abfss://{ws}@onelake.dfs.fabric.microsoft.com/{lhid}/Tables/dbo/shared_delta_ci"
 
