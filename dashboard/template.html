@@ -331,7 +331,7 @@ document.getElementById("kstrip").innerHTML = `
     <div class="ks">Fabric Spark &amp; LakeSail (Delta)</div>
   </div>
   <div class="kbox">
-    <div class="kt"><h4>Coffee (14.4M)</h4><span class="kv" style="color:var(--k-ir)">${coffeeFabOk}/18</span></div>
+    <div class="kt"><h4>Coffee (14.4M)</h4><span class="kv" style="color:var(--k-fab)">${coffeeFabOk}/18</span></div>
     <div class="ks">Fabric: ${coffeeFabSec.toFixed(1)}s total (3 CTAS)</div>
   </div>
   <div class="kbox">
@@ -437,11 +437,10 @@ document.getElementById("kstrip").innerHTML = `
 
   function draw() {
     document.getElementById("coffee-chart").innerHTML = qs.map(q => {
-      const ctas = q.how.toLowerCase().includes("ctas");
       const pct = Math.max(3, (q.seconds / maxSec) * 100);
       return `<div class="brow" aria-selected="${q.query === selected}" data-q="${q.query}">
         <span class="mono"><b>${q.query}</b></span>
-        <div class="btrk"><div class="bfill ${ctas ? "ctas" : "fab"}" style="width:${pct.toFixed(1)}%"></div></div>
+        <div class="btrk"><div class="bfill ${q.status === "OK" ? "fab" : "fail"}" style="width:${pct.toFixed(1)}%"></div></div>
         <span class="mono n muted">${q.seconds.toFixed(2)}s</span>
         <span class="mono n muted">${fmtNum(q.rows)} r</span>
       </div>`;
@@ -457,7 +456,7 @@ document.getElementById("kstrip").innerHTML = `
     document.getElementById("coffee-insp").innerHTML = `
       <div class="bar">
         <h2>Query Inspector — ${esc(cur.query)}</h2>
-        ${ctas ? '<span class="chip partial"><i>◆</i>CTAS USING delta</span>' : '<span class="chip info"><i>▸</i>SELECT</span>'}
+        <span class="colchip">${ctas ? "CTAS USING delta" : "SELECT"}</span>
       </div>
       <div class="meta-row">
         ${chip(cur.status)}
