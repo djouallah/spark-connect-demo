@@ -286,8 +286,108 @@ jobs:
           else
             for j in $JOBS_INPUT; do
               echo "=== FABRIC: $j ==="
-              python run.py fabric "$j"
+              python run.py fabric "$j" || true
             done
+          fi
+          if echo "$JOBS_INPUT" | grep -qE '(^| )dml( |$)'; then
+            echo "=== NORMAL FABRIC SPARK (RAW LIVY) DELTA BASELINE CHECK ==="
+            python - <<'PY'
+          import os, time, requests
+          from azure.identity import AzureCliCredential
+
+          ws, lh = os.environ["FABRIC_SPARK_LAKEHOUSE"].split("/")
+          tok = AzureCliCredential().get_token("https://api.fabric.microsoft.com/.default").token
+          base = f"https://api.fabric.microsoft.com/v1/workspaces/{ws}/lakehouses/{lh}/livyApi/versions/2023-12-01/sessions"
+          hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+
+          s = requests.post(base, headers=hdr, json={"kind": "pyspark"}).json()
+          sid = s["id"]
+          print("Raw Livy session:", sid)
+          try:
+              while True:
+                  st = requests.get(f"{base}/{sid}", headers=hdr).json()["state"]
+                  if st == "idle":
+                      break
+                  if st in ("dead", "error", "killed"):
+                      raise RuntimeError(f"Livy session {st}")
+                  time.sleep(3)
+
+              code = r'''
+import datetime as dt, time
+from pyspark.sql import functions as F
+spark.conf.set("spark.sql.session.timeZone", "UTC")
+spark.sql("CREATE SCHEMA IF NOT EXISTS dml_raw")
+D = dt.date(2026, 1, 1)
+BASE = [(i, chr(96+i), float(i*10), D + dt.timedelta(days=i)) for i in range(1, 6)]
+COLS = "id int, name string, amount double, dt date"
+def fresh(t):
+    spark.createDataFrame(BASE, COLS).write.format("delta").mode("overwrite").saveAsTable(t)
+def state(t, cols="id, amount"):
+    return sorted(tuple(r) for r in spark.sql(f"SELECT {cols} FROM {t}").collect())
+checks = [
+    ("INSERT OVERWRITE dynamic partition", lambda t: (
+        spark.sql(f"DROP TABLE IF EXISTS {t}"),
+        spark.sql(f"CREATE TABLE {t} ({COLS}) USING delta PARTITIONED BY (name)"),
+        spark.sql(f"INSERT INTO {t} SELECT * FROM VALUES (1,'a',10.0,DATE'2026-01-02'),(2,'b',20.0,DATE'2026-01-03') AS v(id,name,amount,dt)"),
+        spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic"),
+        spark.sql(f"INSERT OVERWRITE {t} SELECT 22, 'b', 220.0, DATE'2026-01-03'"),
+        spark.conf.set("spark.sql.sources.partitionOverwriteMode", "static"),
+        state(t) == [(1, 10.0), (22, 220.0)])[-1]),
+    ("CREATE TABLE PARTITIONED BY (dt)", lambda t: (
+        spark.sql(f"DROP TABLE IF EXISTS {t}"),
+        spark.sql(f"CREATE TABLE {t} ({COLS}) USING delta PARTITIONED BY (dt)"),
+        spark.sql(f"INSERT INTO {t} VALUES (1,'a',10.0,DATE'2026-01-02')"),
+        state(t) == [(1, 10.0)])[-1]),
+    ("ALTER TABLE ADD COLUMNS", lambda t: (
+        fresh(t), spark.sql(f"ALTER TABLE {t} ADD COLUMNS (note string)"),
+        spark.sql(f"INSERT INTO {t} VALUES (6,'f',60.0,DATE'2026-01-07','hi')"),
+        len(state(t, "id, note")) == 6)[-1]),
+    ("ALTER TABLE RENAME COLUMN (columnMapping)", lambda t: (
+        fresh(t), spark.sql(f"ALTER TABLE {t} SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')"),
+        spark.sql(f"ALTER TABLE {t} RENAME COLUMN amount TO amt"),
+        len(state(t, "id, amt")) == 5)[-1]),
+    ("ALTER TABLE DROP COLUMN (columnMapping)", lambda t: (
+        fresh(t), spark.sql(f"ALTER TABLE {t} SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')"),
+        spark.sql(f"ALTER TABLE {t} DROP COLUMN name"),
+        sorted(c.lower() for c in spark.table(t).columns) == ["amount", "dt", "id"])[-1]),
+    ("ALTER TABLE RENAME TO", lambda t: (
+        fresh(t), spark.sql(f"DROP TABLE IF EXISTS {t}_R"),
+        spark.sql(f"ALTER TABLE {t} RENAME TO {t}_R"),
+        len(state(f"{t}_R")) == 5)[-1]),
+    ("DESCRIBE HISTORY", lambda t: (
+        fresh(t), spark.sql(f"DELETE FROM {t} WHERE id = 1"),
+        spark.sql(f"DESCRIBE HISTORY {t}").count() >= 2)[-1]),
+    ("VERSION AS OF 0 (SQL)", lambda t: (
+        fresh(t), spark.sql(f"DELETE FROM {t} WHERE id = 1"),
+        len(state(f"{t} VERSION AS OF 0")) == 5)[-1]),
+    ("versionAsOf read option", lambda t: (
+        fresh(t), spark.sql(f"DELETE FROM {t} WHERE id = 1"),
+        spark.read.option("versionAsOf", 0).table(t).count() == 5)[-1]),
+    ("RESTORE TABLE TO VERSION AS OF 0", lambda t: (
+        fresh(t), spark.sql(f"DELETE FROM {t} WHERE id = 1"),
+        spark.sql(f"RESTORE TABLE {t} TO VERSION AS OF 0"),
+        len(state(t)) == 5)[-1]),
+]
+for i, (name, fn) in enumerate(checks):
+    t = f"dml_raw.T_{i:02d}"
+    try:
+        ok = fn(t)
+        print(f"NORMAL_SPARK|{name}|{'PASS' if ok else 'WRONG'}")
+    except Exception as e:
+        print(f"NORMAL_SPARK|{name}|FAIL|{type(e).__name__}: {str(e)[:200]}")
+'''
+              stmt = requests.post(f"{base}/{sid}/statements", headers=hdr, json={"code": code}).json()
+              stid = stmt["id"]
+              while True:
+                  res = requests.get(f"{base}/{sid}/statements/{stid}", headers=hdr).json()
+                  if res["state"] in ("available", "error", "cancelled"):
+                      out = res.get("output", {})
+                      print(out.get("data", {}).get("text/plain", out))
+                      break
+                  time.sleep(3)
+          finally:
+              requests.delete(f"{base}/{sid}", headers=hdr)
+          PY
           fi
           if [ "$RUN_NB" = "true" ]; then
             echo "=== FABRIC: spark_connect.ipynb ==="

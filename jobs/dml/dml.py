@@ -157,7 +157,7 @@ def insert_overwrite_dynamic_partition(t):
 
 def create_table_partitioned_ddl(t):
     spark.sql(f"DROP TABLE IF EXISTS {t}")
-    spark.sql(f"CREATE TABLE {t} ({COLS}) USING {FMT} PARTITIONED BY (days(dt))")
+    spark.sql(f"CREATE TABLE {t} ({COLS}) USING {FMT} PARTITIONED BY (dt)")
     spark.sql(f"INSERT INTO {t} VALUES (1, 'a', 10.0, DATE'2026-01-02')")
     return state(t), [(1, 10.0)]
 
@@ -172,10 +172,12 @@ def alter_add_column(t):
     return state(t, "id, note"), [(1, None), (2, None), (3, None), (4, None), (5, None), (6, "hi")]
 
 def alter_rename_column(t):
+    spark.sql(f"ALTER TABLE {t} SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')")
     spark.sql(f"ALTER TABLE {t} RENAME COLUMN amount TO amt")
     return state(t, "id, amt"), [(i, i * 10.0) for i in range(1, 6)]
 
 def alter_drop_column(t):
+    spark.sql(f"ALTER TABLE {t} SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')")
     spark.sql(f"ALTER TABLE {t} DROP COLUMN name")
     return sorted(c.lower() for c in spark.table(t).columns), ["amount", "dt", "id"]
 
@@ -209,26 +211,9 @@ def _two_snapshots(t):
 
 FIVE = [(i, i * 10.0) for i in range(1, 6)]
 
-def snapshots_4part(t):
+def describe_history(t):
     _two_snapshots(t)
-    return spark.table(f"{t}.snapshots").count() >= 2, True
-
-def snapshots_sql_select(t):
-    _two_snapshots(t)
-    return spark.sql(f"SELECT count(*) AS n FROM {t}.snapshots").first()["n"] >= 2, True
-
-def snapshots_1part_after_use(t):
-    _two_snapshots(t)
-    spark.sql(f"USE SCHEMA {S}")
-    return spark.table(f"{t.split('.')[-1]}.snapshots").count() >= 2, True
-
-def snapshots_read_format_load(t):
-    _two_snapshots(t)
-    return spark.read.format(FMT).load(f"{t}.snapshots").count() >= 2, True
-
-def history_metadata(t):
-    _two_snapshots(t)
-    return spark.table(f"{t}.history").count() >= 2, True
+    return spark.sql(f"DESCRIBE HISTORY {t}").count() >= 2, True
 
 def time_travel_timestamp_as_of_sql(t):
     epoch = _two_snapshots(t)
@@ -236,22 +221,18 @@ def time_travel_timestamp_as_of_sql(t):
     log.info("TT|sql literal %s", iso)
     return state(f"{t} TIMESTAMP AS OF '{iso}'"), FIVE
 
-def time_travel_as_of_timestamp_option(t):
-    epoch = _two_snapshots(t)
-    log.info("TT|as-of-timestamp ms %d", int(epoch * 1000))
-    old = spark.read.option("as-of-timestamp", str(int(epoch * 1000))).format(FMT).load(t)
+def time_travel_version_as_of_sql(t):
+    _two_snapshots(t)
+    return state(f"{t} VERSION AS OF 0"), FIVE
+
+def time_travel_version_as_of_option(t):
+    _two_snapshots(t)
+    old = spark.read.option("versionAsOf", 0).table(t)
     return sorted((r[0], r[1]) for r in old.select("id", "amount").collect()), FIVE
 
-def time_travel_version_as_of(t):
+def restore_table_to_version(t):
     _two_snapshots(t)
-    first = spark.table(f"{t}.snapshots").orderBy("committed_at").select("snapshot_id").first()[0]
-    return state(f"{t} VERSION AS OF {first}"), FIVE
-
-def call_rollback_to_snapshot(t):
-    _two_snapshots(t)
-    first = spark.table(f"{t}.snapshots").orderBy("committed_at").select("snapshot_id").first()[0]
-    sch, tbl = t.split(".")[-2:]
-    spark.sql(f"CALL system.rollback_to_snapshot('{sch}.{tbl}', {first})")
+    spark.sql(f"RESTORE TABLE {t} TO VERSION AS OF 0")
     return state(t), FIVE
 
 
@@ -273,24 +254,20 @@ CHECKS = [
     ("writeTo.overwrite(condition)", writeTo_overwrite_condition),
     ("writeTo.overwritePartitions", writeTo_overwritePartitions),
     ("INSERT OVERWRITE dynamic partition", insert_overwrite_dynamic_partition),
-    ("CREATE TABLE USING delta PARTITIONED BY days()", create_table_partitioned_ddl),
+    ("CREATE TABLE USING delta PARTITIONED BY (dt)", create_table_partitioned_ddl),
     ("CTAS USING delta", ctas_delta),
     ("ALTER TABLE ADD COLUMNS", alter_add_column),
-    ("ALTER TABLE RENAME COLUMN", alter_rename_column),
-    ("ALTER TABLE DROP COLUMN", alter_drop_column),
+    ("ALTER TABLE RENAME COLUMN (columnMapping)", alter_rename_column),
+    ("ALTER TABLE DROP COLUMN (columnMapping)", alter_drop_column),
     ("ALTER TABLE RENAME TO", alter_rename_table),
     ("append with mergeSchema", schema_evolution_mergeSchema),
     ("CREATE VIEW (persistent)", persistent_view),
     ("DROP TABLE", drop_table),
-    ("metadata spark.table(db.sch.t.snapshots)", snapshots_4part),
-    ("metadata SELECT FROM db.sch.t.snapshots", snapshots_sql_select),
-    ("metadata 1-part t.snapshots after USE", snapshots_1part_after_use),
-    ("metadata read.format(delta).load(t.snapshots)", snapshots_read_format_load),
-    ("metadata .history", history_metadata),
+    ("DESCRIBE HISTORY", describe_history),
     ("time travel TIMESTAMP AS OF (SQL)", time_travel_timestamp_as_of_sql),
-    ("time travel as-of-timestamp read option", time_travel_as_of_timestamp_option),
-    ("time travel VERSION AS OF (needs .snapshots)", time_travel_version_as_of),
-    ("CALL system.rollback_to_snapshot (needs .snapshots)", call_rollback_to_snapshot),
+    ("time travel VERSION AS OF 0 (SQL)", time_travel_version_as_of_sql),
+    ("time travel versionAsOf read option", time_travel_version_as_of_option),
+    ("RESTORE TABLE TO VERSION AS OF 0", restore_table_to_version),
 ]
 
 results = []
