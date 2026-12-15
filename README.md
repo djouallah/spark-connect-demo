@@ -19,6 +19,4 @@ powershell -ExecutionPolicy Bypass -File platforms\fabric\install.ps1
 
 [spark_connect.ipynb](spark_connect.ipynb) runs 41 smaller checks on both endpoints. Results are in [findings/](findings/) ([lakesail.md](findings/lakesail.md), [fabric.md](findings/fabric.md)). Repo rules: [Agent.md](Agent.md).
 
-![How the notebook and run.py reach Sail and Fabric](architecture.svg)
-
-Editable source: [architecture.excalidraw](architecture.excalidraw) (open it at [excalidraw.com](https://excalidraw.com) or with the Excalidraw VS Code extension).
+![Local LakeSail tests + remote Fabric Spark execution with the same PySpark client](architecture.svg)
