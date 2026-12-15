@@ -1,22 +1,22 @@
-sail: storage token valid until 02:09:13Z (no refresh: OneLake calls fail after that)
-2026-12-15T01:12:47Z sail: sc://localhost:60916 | client pyspark 4.2.0 | engine 0.7.3
-job etl: --raw C:/git/spark_connect_demo/jobs/etl/data --schema spark_demo
+sail: storage token valid until 12:42:58Z (no refresh: OneLake calls fail after that)
+2026-12-15T11:43:06Z sail: sc://localhost:46709 | client pyspark 4.3.0 | engine 0.8.0
+job etl: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/etl/data --schema spark_demo
 INFO EXTRACT|orders_raw=3067 customers_raw=586 products=20 fx=3
 INFO CLEAN|orders=2972 rejects=28
 INFO LOAD|dim_customer=300 fct_orders=2972 agg_daily_country=9
 
-job etl: DONE in 58.9s
+job etl: DONE in 9.4s
 +----------+-------+------+-----------+---------+
 |order_date|country|orders|revenue_usd|customers|
 +----------+-------+------+-----------+---------+
-|2026-09-02|NZ     |278   |171085.78  |82       |
+|2026-09-01|AU     |483   |265787.87  |138      |
+|2026-09-01|NZ     |301   |165620.61  |83       |
 |2026-09-01|US     |210   |126631.85  |68       |
+|2026-09-02|AU     |471   |280042.91  |142      |
+|2026-09-02|NZ     |278   |171085.78  |82       |
+|2026-09-02|US     |235   |129637.42  |72       |
 |2026-09-03|AU     |470   |278126.85  |138      |
 |2026-09-03|NZ     |270   |152548.77  |80       |
 |2026-09-03|US     |254   |143208.97  |70       |
-|2026-09-01|NZ     |301   |165620.61  |83       |
-|2026-09-02|AU     |471   |280042.91  |142      |
-|2026-09-01|AU     |483   |265787.87  |138      |
-|2026-09-02|US     |235   |129637.42  |72       |
 +----------+-------+------+-----------+---------+
 

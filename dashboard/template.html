@@ -400,7 +400,7 @@ document.getElementById("kstrip").innerHTML = `
         </div>
         <div class="tw">
           <table>
-            <thead><tr><th>Suite</th><th>Scope</th><th>Fabric Spark 4.1</th><th>LakeSail 0.7.3</th></tr></thead>
+            <thead><tr><th>Suite</th><th>Scope</th><th>Fabric Spark 4.1</th><th>LakeSail 0.8.0</th></tr></thead>
             <tbody>${sRows}</tbody>
           </table>
         </div>
@@ -409,7 +409,7 @@ document.getElementById("kstrip").innerHTML = `
         <div class="bar"><h2>Key Findings</h2><span class="sub">Use top links to switch views</span></div>
         <div class="note">
           <b>Fabric Spark (Remote Server):</b> 41/41 checks, 15/15 ETL, 18/18 Coffee queries PASS on 14.4M rows. TPC-H Q16 (18,314 rows) hits <code>max_result_rows</code>; <code>ALTER TABLE ADD COLUMNS</code> poisons remaining DML checks.<br>
-          <b>LakeSail (Local Server):</b> 41/41 checks, 15/15 ETL, 22/22 TPC-H (490s), and 29/35 DML (0 wrong) PASS. <code>CREATE OR REPLACE</code> not yet supported on OneLake catalog.
+          <b>LakeSail 0.8.0 (Local Server):</b> 41/41 checks, 15/15 ETL, 14.4M Coffee Gen (82s), 22/22 TPC-H (55s), and 24/35 DML (0 wrong — incl. CTAS, RENAME TABLE, CREATE VIEW, TIMESTAMP AS OF) PASS on Delta.
         </div>
       </div>
     </div>
@@ -532,7 +532,7 @@ document.getElementById("kstrip").innerHTML = `
           <thead><tr><th>Server</th><th>Format</th><th>Status</th><th class="n">Seconds</th><th class="n">Rows</th></tr></thead>
           <tbody>
             <tr><td><b style="color:var(--k-fab)">Fabric Spark 4.1</b></td><td>Delta</td><td>${chip(f.status)}</td><td class="n mono">${f.status==="OK"?f.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${f.rows>=0?fmtNum(f.rows):"—"}</td></tr>
-            <tr><td><b style="color:var(--k-sail)">LakeSail 0.7.3</b></td><td>Delta</td><td>${chip(s.status)}</td><td class="n mono">${s.status==="OK"?s.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${s.rows>=0?fmtNum(s.rows):"—"}</td></tr>
+            <tr><td><b style="color:var(--k-sail)">LakeSail 0.8.0</b></td><td>Delta</td><td>${chip(s.status)}</td><td class="n mono">${s.status==="OK"?s.seconds.toFixed(2)+"s":"—"}</td><td class="n mono">${s.rows>=0?fmtNum(s.rows):"—"}</td></tr>
           </tbody>
         </table>
       </div>

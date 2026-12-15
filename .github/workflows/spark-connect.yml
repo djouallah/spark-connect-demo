@@ -19,6 +19,10 @@ permissions:
   id-token: write
   contents: read
 
+concurrency:
+  group: spark-connect-demo-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sail:
     runs-on: ubuntu-latest
