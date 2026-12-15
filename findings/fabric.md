@@ -17,7 +17,7 @@ Run of 2026-12-15, `fabric-spark-livy-connect` `1.0.1.dev1`, `microsoft-fabric-l
 | `etl` → `etl_check` | ALL PASS (148.3 s + 70.0 s): Python UDF, pandas UDF (`allow_python_udfs=True`), windows, date-partitioned Delta table, 15/15 verification checks |
 | `coffee_gen` | PASS (356.6 s): 10M-order parameter, all naming checks pass (`USE SCHEMA`, `setCurrentDatabase`, `listTables`), `FACT_SALES` written as Delta |
 | `coffee_bench` | PASS (386.7 s): 18/18 queries OK, including 3 `CREATE OR REPLACE TABLE ... USING delta AS` |
-| `dml` (`--format delta`) | **17 PASS** across all 16 core DML checks + `CTAS` (`CREATE OR REPLACE TABLE ... USING delta AS`). Fails on `INSERT OVERWRITE dynamic partition` (session SQL setting allowlist), `PARTITIONED BY (days(dt))` (unsupported partition transform), and `ALTER TABLE ADD COLUMNS` (which poisons the client for the remaining 15 checks) |
+| `dml` (`--format delta`) | **28 of 31 PASS, 0 WRONG, 3 FAIL** across standard Spark Delta DML/DDL/time-travel (`INSERT`, `UPDATE`, `DELETE`, all 4 `MERGE` variants, `TRUNCATE`, `writeTo`, `CTAS`, `ALTER TABLE ADD/RENAME/DROP COLUMN`, `RENAME TO`, `mergeSchema`, `CREATE VIEW`, `TIMESTAMP AS OF`, `VERSION AS OF 0`, `versionAsOf`). The 3 failures are connector-level exclusions: `spark.sql.sources.partitionOverwriteMode` allowlist, `DESCRIBE HISTORY` unsupported DESCRIBE syntax, and `RESTORE TABLE` unsupported SQL command |
 | `tpch` (SF1, `--format delta`) | 8 tables verified in `tpch_sf1` (`lineitem` 6,001,215 rows). **Q01–Q15 OK** (7.3–20.1 s each). **Q16 FAIL** (`DATA_LOSS: The remote typed result exceeds max_result_rows; no rows were returned` — Q16 returns 18,314 rows), which poisons the client for Q17–Q22 and the final `TIMINGS` write |
 
 ## `spark_connect.ipynb`
@@ -26,6 +26,6 @@ Run of 2026-12-15, `fabric-spark-livy-connect` `1.0.1.dev1`, `microsoft-fabric-l
 ## Key findings & differences from local LakeSail
 - **Same client, zero job changes:** Every pure PySpark job (`simple`, `etl`, `etl_check`, `coffee_gen`, `coffee_bench`, `tpch`) runs unchanged on both LakeSail (local) and Fabric Spark (remote) using `pyspark-client` `4.1.1` and Delta tables (`--format delta`). Only data paths (local path vs `abfss://`) differ in `run.py`.
 - **`max_result_rows` limit on `collect()`:** TPC-H Q16 returns 18,314 rows and hits `DATA_LOSS: The remote typed result exceeds max_result_rows; no rows were returned.`
-- **Client poisoning after a remote failure:** After a `DATA_LOSS` (`tpch` Q16) or `INTERNAL` (`dml` `ALTER TABLE ADD COLUMNS`) error, subsequent operations on the same `FabricSparkSession` immediately fail with `INTERNAL: A prior operation failed; close this client.`
-- **Session SQL config allowlist:** Changing `spark.sql.sources.partitionOverwriteMode` is rejected with `UNIMPLEMENTED: Only allowlisted session SQL settings can be changed.`
+- **Client poisoning after a remote failure:** After a `DATA_LOSS` (`tpch` Q16) error, subsequent operations on the same `FabricSparkSession` immediately fail with `INTERNAL: A prior operation failed; close this client.`
+- **Connector SQL exclusions (work in standard Fabric Spark Delta):** Changing `spark.sql.sources.partitionOverwriteMode` is rejected by the session SQL allowlist; `DESCRIBE HISTORY` and `RESTORE TABLE` are rejected as unsupported SQL commands.
 - **Shared Delta interop (CI verified):** Both Fabric Spark and LakeSail read and write the exact same Delta table (`dbo.shared_delta_ci`) on OneLake using the same `pyspark-client` `4.1.1`.

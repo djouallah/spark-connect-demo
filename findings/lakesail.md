@@ -14,7 +14,7 @@ Run of 2026-12-15 on GitHub Actions (`#49531890534`), Sail `0.8.0`, `pyspark-cli
 | `simple` | PASS (**3.3 s**), same answers as Fabric Spark |
 | `etl` → `etl_check` | `etl` PASS (**9.4 s**): Python UDF, pandas UDF, windows, date-partitioned Delta table (`etl_check` 15/15 PASS) |
 | `coffee_gen` | PASS (**82.2 s**): 10M-order parameter, all 8 quarters + `FACT_SALES` (**14,419,492 Delta rows** written in 16.7 s) |
-| `dml` | **24 of 35** pass, **0 WRONG**, 11 fail (all core DML, CTAS, `writeTo.overwrite(cond)`, `ALTER TABLE RENAME TO`, persistent `CREATE VIEW`, `TIMESTAMP AS OF` PASS; remaining fails are `.snapshots`/`.history` metadata syntax and Delta column mapping) |
+| `dml` | **30 of 31 PASS, 0 WRONG, 1 FAIL** across standard Spark Delta DML/DDL/time-travel (`INSERT`, `UPDATE`, `DELETE`, all 4 `MERGE` variants, `TRUNCATE`, `writeTo`, dynamic partition overwrite, `CTAS`, `ALTER TABLE ADD/RENAME/DROP COLUMN`, `RENAME TO`, `mergeSchema`, `CREATE VIEW`, `DESCRIBE HISTORY`, `TIMESTAMP AS OF`, `VERSION AS OF 0`, `versionAsOf`). Only `RESTORE TABLE TO VERSION AS OF 0` fails (`RESTORE` not parsed yet) |
 | `tpch_gen` | `tpchgen-cli` 4.0.0, SF1 into local parquet (8 tables, **13.1 s**) |
 | `tpch` (SF1) | 8 Delta tables loaded into OneLake (`lineitem` 6,001,215 rows) + **22/22** queries OK in **55.0 s** total query time (79.0 s wall) |
 
