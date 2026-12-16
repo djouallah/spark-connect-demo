@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "Space-separated jobs when cloud secrets are set, 'all', or 'livy-dml' for isolated Fabric DML regressions"
+        description: "Space-separated jobs when cloud secrets are set, 'all', or 'livy-dml' for isolated Fabric connector regressions"
         required: false
         default: "simple"
       run_notebook:
@@ -286,6 +286,27 @@ jobs:
                 failed=1
               fi
             done
+            if ! python - <<'PY'
+          from pyspark.errors import PySparkException
+          from connect import connect
+
+          spark, close, _ = connect("fabric", max_result_rows=100)
+          try:
+              try:
+                  spark.range(101).collect()
+              except PySparkException as exc:
+                  if "max_result_rows" not in str(exc):
+                      raise
+              else:
+                  raise AssertionError("Expected the connector to reject the oversized result")
+              assert spark.range(2).count() == 2, "Session is unusable after result-limit rejection"
+              print("Fabric Livy result-limit recovery: PASS")
+          finally:
+              close()
+          PY
+            then
+              failed=1
+            fi
             if [ "$failed" -ne 0 ]; then
               exit 1
             fi
