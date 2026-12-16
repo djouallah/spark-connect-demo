@@ -1,0 +1,32 @@
+2026-12-16T12:56:23Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+job simple: --table dbo.simple_demo --format delta
+clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
+pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
+root
+ |-- country: string (nullable = true)
+ |-- product: string (nullable = true)
+ |-- qty_sum: long (nullable = true)
+ |-- revenue_sum: double (nullable = true)
+ |-- order_id_count: long (nullable = false)
+
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|     AU|  Gizmo|      4|       28.0|             1|
+|     AU| Widget|      3|       30.0|             1|
+|     NZ| Gadget|      1|       25.0|             1|
+|     US| Widget|      5|       47.5|             1|
++-------+-------+-------+-----------+--------------+
+
+rows written: 4
+
+job simple: DONE in 305.6s
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|AU     |Gizmo  |4      |28.0       |1             |
+|AU     |Widget |3      |30.0       |1             |
+|NZ     |Gadget |1      |25.0       |1             |
+|US     |Widget |5      |47.5       |1             |
++-------+-------+-------+-----------+--------------+
+
