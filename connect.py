@@ -2,7 +2,9 @@
 
     spark, close, info = connect("sail")    # or "fabric", "sc://host:port"
 
-- sail: a Sail server started in-process (pysail), Delta tables directly in OneLake `Tables/` via `abfss://`.
+- sail: a Sail server started in-process (pysail), Delta tables directly in OneLake `Tables/` via `abfss://`. The
+  Lakehouse is also attached read-only as catalog `onelake`; its existing Delta tables are registered in the session
+  catalog at startup, so every new session sees tables written by earlier jobs (Sail or Fabric).
 - fabric: Fabric Spark Livy Connect (arshadali-dev/fabric-spark-livy-connect, run from .venv-fabric),
   plans run on a Fabric Lakehouse Livy session using Azure CLI sign-in.
 
@@ -57,8 +59,13 @@ def connect(endpoint, **options):
         print(f"sail: storage token valid until {time.strftime('%H:%M:%SZ', time.gmtime(access.expires_on))} "
               "(no refresh: OneLake calls fail after that)")
         ws, lh = os.environ["ONELAKE_WAREHOUSE"].split("/")
-        os.environ.pop("SAIL_CATALOG__LIST", None)
-        os.environ.pop("SAIL_CATALOG__DEFAULT_CATALOG", None)
+        # OneLake's Delta (Unity) endpoint is read-only, so it is attached only to list existing tables; the
+        # default memory catalog holds them as external tables and takes writes under spark.sql.warehouse.dir.
+        os.environ["SAIL_CATALOG__LIST"] = (
+            f'[{{type="memory", name="sail", initial_database=["default"]}}, '
+            f'{{type="onelake", name="onelake", url="{ws}/{lh}", api="delta", bearer_token="{token}"}}]'
+        )
+        os.environ["SAIL_CATALOG__DEFAULT_CATALOG"] = "sail"
         os.environ["AZURE_STORAGE_TOKEN"] = token
         os.environ.setdefault("RUST_LOG", "error")
         from pysail.spark import SparkConnectServer
@@ -74,8 +81,20 @@ def connect(endpoint, **options):
     if endpoint == "sail":
         ws, lh = os.environ["ONELAKE_WAREHOUSE"].split("/")
         spark.conf.set("spark.sql.ansi.enabled", "false")      # Spark 3.5 semantics, as the jobs expect
-        spark.conf.set("spark.sql.warehouse.dir", f"abfss://{ws}@onelake.dfs.fabric.microsoft.com/{lh}/Tables")
+        root = f"abfss://{ws}@onelake.dfs.fabric.microsoft.com/{lh}/Tables"
+        spark.conf.set("spark.sql.warehouse.dir", root)
         spark.sql("CREATE SCHEMA IF NOT EXISTS dbo")
+        attached, skipped = 0, []
+        for (schema,) in spark.sql("SHOW DATABASES IN onelake").collect():
+            spark.sql(f"CREATE SCHEMA IF NOT EXISTS `{schema}`")
+            for t in spark.sql(f"SHOW TABLES IN onelake.`{schema}`").collect():
+                try:
+                    spark.sql(f"CREATE TABLE IF NOT EXISTS `{schema}`.`{t.tableName}` USING delta "
+                              f"LOCATION '{root}/{schema}/{t.tableName}'")
+                    attached += 1
+                except Exception as e:
+                    skipped.append(f"{schema}.{t.tableName} ({type(e).__name__})")
+        print(f"sail: attached {attached} OneLake Delta table(s)" + (f", skipped {', '.join(skipped)}" if skipped else ""))
 
     def close():
         spark.stop()
