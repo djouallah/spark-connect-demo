@@ -48,19 +48,11 @@ def run(q):
         return len(spark.sql(q).collect()), "select"
     table, select = m.groups()
     try:
-        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-            spark.sql(f"DROP TABLE IF EXISTS {table}").collect()
-            spark.sql(f"CREATE TABLE {table} USING {FMT} AS {select}").collect()
-        else:
-            spark.sql(f"CREATE OR REPLACE TABLE {table} USING {FMT} AS {select}").collect()
+        spark.sql(f"CREATE OR REPLACE TABLE {table} USING {FMT} AS {select}").collect()
         how = f"spark.sql CTAS USING {FMT}"
     except Exception as e:
         log.info("CTAS|%s|spark.sql USING %s FAIL|%s", table, FMT, " ".join(f"{type(e).__name__}: {e}".split())[:400])
-        if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-            spark.sql(f"DROP TABLE IF EXISTS {table}")
-            spark.sql(select).write.format(FMT).saveAsTable(table)
-        else:
-            spark.sql(select).write.format(FMT).mode("overwrite").saveAsTable(table)
+        spark.sql(select).write.format(FMT).mode("overwrite").saveAsTable(table)
         how = f"spark.sql(select).write.format({FMT})"
     return spark.table(table).count(), how
 
@@ -78,8 +70,4 @@ for name, q in queries.items():
     log.info("QUERY|%s|%s|%.2fs|rows=%d|%s|%s", name, status, secs, rows, how, err)
 
 timings = spark.createDataFrame(results, "query string, status string, seconds double, row_count long, how string, error string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {SCHEMA}.TIMINGS_SPARK")
-    timings.write.format(FMT).saveAsTable(f"{SCHEMA}.TIMINGS_SPARK")
-else:
-    timings.write.format(FMT).mode("overwrite").saveAsTable(f"{SCHEMA}.TIMINGS_SPARK")
+timings.write.format(FMT).mode("overwrite").saveAsTable(f"{SCHEMA}.TIMINGS_SPARK")

@@ -58,14 +58,10 @@ dim_products = (spark.read.option("header", True).csv(f"{DIMS}/Dim_Products.csv"
                 .withColumn("to_date", F.to_date("to_date")))
 
 # Naming probes: write 3-part, read 2-part, switch schema, read 1-part
-if ENGINE == "sail":                                                            # CHANGED: NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {schema_name}.DIM_LOCATIONS")
-    spark.sql(f"DROP TABLE IF EXISTS {schema_name}.DIM_PRODUCTS")
-mode = "append" if ENGINE == "sail" else "overwrite"                            # CHANGED: see above
 probe(f"write {schema_name}.DIM_LOCATIONS",
-      lambda: dim_locations.write.format(fmt).mode(mode).saveAsTable(f"{schema_name}.DIM_LOCATIONS"))
+      lambda: dim_locations.write.format(fmt).mode("overwrite").saveAsTable(f"{schema_name}.DIM_LOCATIONS"))
 probe(f"write {schema_name}.DIM_PRODUCTS",
-      lambda: dim_products.write.format(fmt).mode(mode).saveAsTable(f"{schema_name}.DIM_PRODUCTS"))
+      lambda: dim_products.write.format(fmt).mode("overwrite").saveAsTable(f"{schema_name}.DIM_PRODUCTS"))
 probe(f"read {schema_name}.DIM_LOCATIONS", lambda: spark.table(f"{schema_name}.DIM_LOCATIONS").count())
 probe(f"read {db_name}.DIM_LOCATIONS", lambda: spark.table(f"{db_name}.DIM_LOCATIONS").count())
 probe("read 1-part DIM_LOCATIONS before switching (expect FAIL: not the current schema yet)",
@@ -416,8 +412,6 @@ for qi, (chunk_start, chunk_end) in enumerate(quarter_ranges):                 #
     )
 
     # Persist this quarter’s factsbase in append mode
-    if qi == 0 and ENGINE == "sail":                                            # CHANGED: NON-STANDARD, Sail can't replace a table
-        spark.sql(f"DROP TABLE IF EXISTS {schema_name}.FACTSBASE")
     (
         final_line_items
         .select(
@@ -426,7 +420,7 @@ for qi, (chunk_start, chunk_end) in enumerate(quarter_ranges):                 #
         )
         .write
         .format(fmt)                                                            # CHANGED: delta -> --format
-        .mode("overwrite" if qi == 0 and ENGINE != "sail" else "append")        # CHANGED: first quarter overwrites (rerunnable); dropped overwriteSchema
+        .mode("overwrite" if qi == 0 else "append")                             # CHANGED: first quarter overwrites (rerunnable); dropped overwriteSchema
         .saveAsTable(f"{schema_name}.FACTSBASE")                             # CHANGED: name from --schema
     )
     log.info("QUARTER|%s..%s|%.1fs", chunk_start, chunk_end, time.time() - t0)
@@ -457,9 +451,5 @@ fact_sales = (
          F.col("f.product_id"),
      )
 )
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {schema_name}.{fact_table_name}")
-    fact_sales.write.format(fmt).saveAsTable(f"{schema_name}.{fact_table_name}")
-else:
-    fact_sales.write.format(fmt).mode("overwrite").saveAsTable(f"{schema_name}.{fact_table_name}")
+fact_sales.write.format(fmt).mode("overwrite").saveAsTable(f"{schema_name}.{fact_table_name}")
 log.info("FACT|%s rows=%d|%.1fs", fact_table_name, spark.table(f"{schema_name}.{fact_table_name}").count(), time.time() - t0)

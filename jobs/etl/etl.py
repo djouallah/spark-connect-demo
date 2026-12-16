@@ -120,22 +120,10 @@ agg_daily_country = (fct_orders.groupBy("order_date", "country")
 
 # ---------------- load ----------------
 # V1 API
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql("DROP TABLE IF EXISTS ETL_DIM_CUSTOMER")
-    dim_customer.write.format(FMT).saveAsTable("ETL_DIM_CUSTOMER")
-else:
-    dim_customer.write.format(FMT).mode("overwrite").saveAsTable("ETL_DIM_CUSTOMER")
-v2 = fct_orders.writeTo("ETL_FCT_ORDERS").using(FMT).partitionedBy("order_date")  # V2 API; a plain column, which every table format supports
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql("DROP TABLE IF EXISTS ETL_FCT_ORDERS")
-    v2.create()
-else:
-    v2.createOrReplace()
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql("DROP TABLE IF EXISTS ETL_AGG_DAILY_COUNTRY")
-    agg_daily_country.write.format(FMT).saveAsTable("ETL_AGG_DAILY_COUNTRY")
-else:
-    agg_daily_country.write.format(FMT).mode("overwrite").saveAsTable("ETL_AGG_DAILY_COUNTRY")
+dim_customer.write.format(FMT).mode("overwrite").saveAsTable("ETL_DIM_CUSTOMER")
+# V2 API; a plain column, which every table format supports
+fct_orders.writeTo("ETL_FCT_ORDERS").using(FMT).partitionedBy("order_date").createOrReplace()
+agg_daily_country.write.format(FMT).mode("overwrite").saveAsTable("ETL_AGG_DAILY_COUNTRY")
 
 log.info("LOAD|dim_customer=%d fct_orders=%d agg_daily_country=%d",
          spark.table("ETL_DIM_CUSTOMER").count(),

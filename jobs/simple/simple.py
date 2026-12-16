@@ -77,9 +77,5 @@ result.printSchema()
 result.show()
 
 w = result.write.format(FMT)
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {TABLE}")
-    w.saveAsTable(TABLE)
-else:
-    w.mode("overwrite").saveAsTable(TABLE)
+w.mode("overwrite").saveAsTable(TABLE)
 print("rows written:", spark.table(TABLE).count())

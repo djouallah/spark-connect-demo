@@ -79,10 +79,30 @@ jobs:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
           RUN_NB: ${{ inputs.run_notebook || false }}
         run: |
+          # dml.py reuses dml.T_SAIL_NN; Sail's DROP TABLE keeps the files, so clear them before each DML run.
+          reset_sail_dml() {
+            python - <<'PY'
+          import os, requests
+          from azure.identity import AzureCliCredential
+
+          ws, lh = os.environ["ONELAKE_WAREHOUSE"].split("/")
+          s = requests.Session()
+          s.headers.update({"Authorization": "Bearer " + AzureCliCredential().get_token("https://storage.azure.com/.default").token,
+                            "x-ms-version": "2023-11-03"})
+          base = f"https://onelake.dfs.fabric.microsoft.com/{ws}"
+          r = s.get(base, params={"resource": "filesystem", "directory": f"{lh}/Tables/dml", "recursive": "false"})
+          names = [p["name"] for p in r.json().get("paths", []) if r.ok and p.get("isDirectory") == "true"
+                   and p["name"].rsplit("/", 1)[-1].upper().startswith("T_SAIL_")]
+          for n in names:
+              s.delete(f"{base}/{n}", params={"recursive": "true"}).raise_for_status()
+          print(f"reset sail dml: deleted {len(names)} T_SAIL_* folder(s)")
+          PY
+          }
           if [ "$JOBS_INPUT" = "all" ]; then
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch_gen tpch"
             for j in $JOBS; do
               echo "=== SAIL: $j ==="
+              if [ "$j" = "dml" ]; then reset_sail_dml || true; fi
               python run.py sail "$j" || true
             done
           else
@@ -93,6 +113,7 @@ jobs:
                 python run.py sail tpch_gen
               fi
               echo "=== SAIL: $j ==="
+              if [ "$j" = "dml" ]; then reset_sail_dml; fi
               python run.py sail "$j"
             done
           fi

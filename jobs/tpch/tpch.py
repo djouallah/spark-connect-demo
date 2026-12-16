@@ -65,11 +65,7 @@ for t in TABLES:
 load_rows = []
 for t in todo:
     t0 = time.time()
-    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-        spark.sql(f"DROP TABLE IF EXISTS {S}.{t}")
-        spark.read.parquet(f"{RAW}/{t}/").write.format(FMT).saveAsTable(f"{S}.{t}")
-    else:
-        spark.read.parquet(f"{RAW}/{t}/").write.format(FMT).mode("overwrite").saveAsTable(f"{S}.{t}")
+    spark.read.parquet(f"{RAW}/{t}/").write.format(FMT).mode("overwrite").saveAsTable(f"{S}.{t}")
     n = spark.table(f"{S}.{t}").count()
     secs = round(time.time() - t0, 2)
     load_rows.append((t, n, secs))
@@ -77,11 +73,7 @@ for t in todo:
 
 if load_rows:                                  # keep the previous LOAD_TIMINGS when nothing was reloaded
     lt = spark.createDataFrame(load_rows, "tbl string, row_count long, load_s double")
-    if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-        spark.sql(f"DROP TABLE IF EXISTS {S}.LOAD_TIMINGS")
-        lt.write.format(FMT).saveAsTable(f"{S}.LOAD_TIMINGS")
-    else:
-        lt.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.LOAD_TIMINGS")
+    lt.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.LOAD_TIMINGS")
 
 # ---- 2. the 22 queries through Spark SQL; only the timings are saved ----
 raw = spark.read.text(arg("--sql"), wholetext=True).first()[0]           # one row: line order is not guaranteed
@@ -105,10 +97,6 @@ for i, q in enumerate(queries, 1):
     log.info("QUERY|%s|%s|%.2fs|rows=%d|%s", name, status, secs, rows, error)
 
 timings = spark.createDataFrame(results, "query string, status string, seconds double, row_count long, error string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {S}.TIMINGS")
-    timings.write.format(FMT).saveAsTable(f"{S}.TIMINGS")
-else:
-    timings.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.TIMINGS")
+timings.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.TIMINGS")
 log.info("DONE|sf=%d|loaded %d tables, skipped %d|%d/22 ok|total query s=%.1f", SF, len(todo), len(TABLES) - len(todo),
          sum(r[1] == "OK" for r in results), sum(r[2] for r in results))

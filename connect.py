@@ -118,6 +118,9 @@ def attach_onelake_delta(spark, ws, lh, token, warehouse):
             continue
         sail_schema(spark, warehouse, schema)
         for t in tables:
-            spark.sql(f"CREATE TABLE IF NOT EXISTS `{schema}`.`{t}` USING delta LOCATION '{warehouse}/{schema}/{t}'")
+            # Sail resolves table names case-sensitively (Spark does not): register the folder's name and its lower case.
+            for name in dict.fromkeys((t, t.lower())):
+                spark.sql(f"CREATE TABLE IF NOT EXISTS `{schema}`.`{name}` USING delta "
+                          f"LOCATION '{warehouse}/{schema}/{t}'")
             attached += 1
     print(f"sail: attached {attached} Delta table(s) from OneLake Tables/")

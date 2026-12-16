@@ -43,12 +43,7 @@ COLS = "id int, name string, amount double, dt date"
 def fresh(t, rows=BASE):
     """Setup, not a check: a fresh table with the 5 base rows."""
     df = spark.createDataFrame(rows, COLS)
-    if ENGINE == "sail":
-        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-        spark.sql(f"DROP TABLE IF EXISTS {t}")
-        df.write.format(FMT).saveAsTable(t)
-    else:
-        df.write.format(FMT).mode("overwrite").saveAsTable(t)
+    df.write.format(FMT).mode("overwrite").saveAsTable(t)
 
 
 def state(t, cols="id, amount"):
@@ -292,10 +287,6 @@ for i, (name, fn) in enumerate(CHECKS):
     log.info("DML|%s|%s|%.1fs|%s", name, status, secs, detail[:300])
 
 res = spark.createDataFrame(results, "feature string, status string, seconds double, detail string")
-if ENGINE == "sail":        # NON-STANDARD: Sail can't replace a table on this catalog, so drop it and create it
-    spark.sql(f"DROP TABLE IF EXISTS {S}.RESULTS_{TAG.upper()}")
-    res.write.format(FMT).saveAsTable(f"{S}.RESULTS_{TAG.upper()}")
-else:
-    res.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.RESULTS_{TAG.upper()}")
+res.write.format(FMT).mode("overwrite").saveAsTable(f"{S}.RESULTS_{TAG.upper()}")
 log.info("DONE|%s|" % TAG + "%d checks, %d pass, %d wrong, %d fail", len(results),
          sum(r[1] == "PASS" for r in results), sum(r[1] == "WRONG" for r in results), sum(r[1] == "FAIL" for r in results))
