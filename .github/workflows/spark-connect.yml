@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "Space-separated jobs when cloud secrets are set, 'all', or 'livy-dml' for isolated Fabric connector regressions"
+        description: "Space-separated jobs when cloud secrets are set, 'all', 'livy-dml' (connector regressions), or 'livy-overwrite' (overwrite diagnostic)"
         required: false
         default: "simple"
       run_notebook:
@@ -74,7 +74,7 @@ jobs:
           allow-no-subscriptions: true
 
       - name: Run Sail cloud suite
-        if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' && inputs.jobs != 'livy-dml' }}
+        if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' && !startsWith(inputs.jobs, 'livy-') }}
         env:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
           RUN_NB: ${{ inputs.run_notebook || false }}
@@ -276,7 +276,67 @@ jobs:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
           RUN_NB: ${{ inputs.run_notebook || false }}
         run: |
-          if [ "$JOBS_INPUT" = "livy-dml" ]; then
+          gen_tpch() {
+            tpchgen-cli parquet -s 1 --tables lineitem --parts 2 --output-dir jobs/tpch/data/sf1
+            tpchgen-cli parquet -s 1 --tables orders,partsupp,part,customer,nation,region,supplier --parts 1 --output-dir jobs/tpch/data/sf1
+            find jobs/tpch/data/sf1 -name '*.parquet' | sort
+          }
+          if [ "$JOBS_INPUT" = "livy-overwrite" ]; then
+            python - <<'PY'
+          import os, textwrap, time, requests
+          from azure.identity import AzureCliCredential
+          from connect import connect
+
+          T = f"dbo.zz_ci_overwrite_{os.environ['GITHUB_RUN_ID']}"
+          PROBE = textwrap.dedent(f"""
+              T = "{T}"
+              def step(label, fn):
+                  try:
+                      fn()
+                      print("OVERWRITE_PROBE|" + label + "|PASS")
+                  except Exception as e:
+                      print("OVERWRITE_PROBE|" + label + "|FAIL|" + type(e).__name__ + ": " + " ".join(str(e).split())[:700])
+                      raise
+              try:
+                  spark.sql("DROP TABLE IF EXISTS " + T)
+                  step("create 2 columns", lambda: spark.createDataFrame([(1, "a")], "id int, name string").write.format("delta").mode("overwrite").saveAsTable(T))
+                  step("ALTER TABLE ADD COLUMNS", lambda: spark.sql("ALTER TABLE " + T + " ADD COLUMNS (note string)"))
+                  step("overwrite saveAsTable with original 2 columns", lambda: spark.createDataFrame([(2, "b")], "id int, name string").write.format("delta").mode("overwrite").saveAsTable(T))
+                  print("OVERWRITE_PROBE|columns|" + ",".join(spark.table(T).columns))
+              except Exception:
+                  pass
+          """)
+          CLEANUP = f'spark.sql("DROP TABLE IF EXISTS {T}")'
+
+          print("=== connector 1.0.1.dev2 ===")
+          spark, close, info = connect("fabric")
+          print(info["client"])
+          try:
+              exec(PROBE, {"spark": spark})
+          finally:
+              close()
+
+          print("=== normal Fabric Spark (raw Livy) ===")
+          ws, lh = os.environ["FABRIC_SPARK_LAKEHOUSE"].split("/")
+          tok = AzureCliCredential().get_token("https://api.fabric.microsoft.com/.default").token
+          base = f"https://api.fabric.microsoft.com/v1/workspaces/{ws}/lakehouses/{lh}/livyApi/versions/2023-12-01/sessions"
+          hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+          sid = requests.post(base, headers=hdr, json={"kind": "pyspark"}).json()["id"]
+          try:
+              while (st := requests.get(f"{base}/{sid}", headers=hdr).json()["state"]) != "idle":
+                  if st in ("dead", "error", "killed"):
+                      raise RuntimeError(f"Livy session {st}")
+                  time.sleep(3)
+              for code in (PROBE, CLEANUP):
+                  stid = requests.post(f"{base}/{sid}/statements", headers=hdr, json={"code": code}).json()["id"]
+                  while (res := requests.get(f"{base}/{sid}/statements/{stid}", headers=hdr).json())["state"] not in ("available", "error", "cancelled"):
+                      time.sleep(3)
+                  out = res.get("output", {})
+                  print(out.get("data", {}).get("text/plain", out))
+          finally:
+              requests.delete(f"{base}/{sid}", headers=hdr)
+          PY
+          elif [ "$JOBS_INPUT" = "livy-dml" ]; then
             failed=0
             for check in "INSERT OVERWRITE dynamic partition" "DESCRIBE HISTORY" "RESTORE TABLE TO VERSION AS OF 0"; do
               echo "=== FABRIC DML: $check ==="
@@ -311,13 +371,14 @@ jobs:
               exit 1
             fi
           elif [ "$JOBS_INPUT" = "all" ]; then
-            tpchgen-cli -s 1 --format parquet --output-dir jobs/tpch/data/sf1
+            gen_tpch
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch"
             for j in $JOBS; do
               echo "=== FABRIC: $j ==="
               python run.py fabric "$j" || true
             done
           else
+            case " $JOBS_INPUT " in *" tpch "*) gen_tpch ;; esac
             for j in $JOBS_INPUT; do
               echo "=== FABRIC: $j ==="
               python run.py fabric "$j"
