@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "Space-separated jobs to run when cloud secrets are set (or 'all')"
+        description: "Space-separated jobs when cloud secrets are set, 'all', or 'livy-dml' for isolated Fabric DML regressions"
         required: false
         default: "simple"
       run_notebook:
@@ -74,7 +74,7 @@ jobs:
           allow-no-subscriptions: true
 
       - name: Run Sail cloud suite
-        if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
+        if: ${{ env.ONELAKE_WAREHOUSE != '' && env.AZURE_CLIENT_ID != '' && inputs.jobs != 'livy-dml' }}
         env:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
           RUN_NB: ${{ inputs.run_notebook || false }}
@@ -276,7 +276,20 @@ jobs:
           JOBS_INPUT: ${{ inputs.jobs || 'simple' }}
           RUN_NB: ${{ inputs.run_notebook || false }}
         run: |
-          if [ "$JOBS_INPUT" = "all" ]; then
+          if [ "$JOBS_INPUT" = "livy-dml" ]; then
+            failed=0
+            for check in "INSERT OVERWRITE dynamic partition" "DESCRIBE HISTORY" "RESTORE TABLE TO VERSION AS OF 0"; do
+              echo "=== FABRIC DML: $check ==="
+              if ! python run.py fabric dml --args --only "$check" ||
+                 ! grep -Fq "DML|$check|PASS|" findings/local/jobs/fabric-dml.log; then
+                echo "::error::Fabric DML regression failed: $check"
+                failed=1
+              fi
+            done
+            if [ "$failed" -ne 0 ]; then
+              exit 1
+            fi
+          elif [ "$JOBS_INPUT" = "all" ]; then
             tpchgen-cli -s 1 --format parquet --output-dir jobs/tpch/data/sf1
             JOBS="simple etl etl_check coffee_gen coffee_bench dml tpch"
             for j in $JOBS; do
