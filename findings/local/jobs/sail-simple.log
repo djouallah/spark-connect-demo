@@ -1,2 +1,34 @@
-sail: storage token valid until 15:36:28Z (no refresh: OneLake calls fail after that)
-setup FAILED IllegalArgumentException: invalid argument: found test at 30:34 expected '.', 'COMMENT', 'LOCATION', 'WITH', ';', or end of input
+sail: storage token valid until 15:42:00Z (no refresh: OneLake calls fail after that)
+sail: attached 0 OneLake Delta table(s)
+2026-12-16T14:42:21Z sail: sc://localhost:39237 | client pyspark 4.3.0 | engine 0.8.0
+job simple: --table dbo.simple_demo
+clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
+pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
+root
+ |-- country: string (nullable = true)
+ |-- product: string (nullable = true)
+ |-- qty_sum: long (nullable = true)
+ |-- revenue_sum: double (nullable = true)
+ |-- order_id_count: long (nullable = false)
+
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|     AU|  Gizmo|      4|       28.0|             1|
+|     AU| Widget|      3|       30.0|             1|
+|     NZ| Gadget|      1|       25.0|             1|
+|     US| Widget|      5|       47.5|             1|
++-------+-------+-------+-----------+--------------+
+
+rows written: 4
+
+job simple: DONE in 2.4s
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|AU     |Gizmo  |4      |28.0       |1             |
+|AU     |Widget |3      |30.0       |1             |
+|NZ     |Gadget |1      |25.0       |1             |
+|US     |Widget |5      |47.5       |1             |
++-------+-------+-------+-----------+--------------+
+
