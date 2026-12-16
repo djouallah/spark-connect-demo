@@ -92,6 +92,7 @@ def connect(endpoint, **options):
                        for db in spark.catalog.listDatabases()}
         finally:
             spark.catalog.setCurrentCatalog("sail")
+        print(f"sail: OneLake catalog schemas {[(s, len(t)) for s, t in listing.items()][:12]}")
         for schema, tables in listing.items():
             for table in tables:
                 try:
