@@ -88,7 +88,9 @@ JOBS = {
         "tpch":         dict(job="jobs/tpch/tpch.py", data="jobs/tpch/data",
                              args=["--raw", "{RAW}/tpch/sf1", "--schema", "tpch_sf1",
                                    "--sql", "{RAW}/tpch/tpch_sql/tpch.sql", "--format", "delta"],
-                             result="tpch_sf1.TIMINGS"),
+                             result="tpch_sf1.TIMINGS",
+                             # Q16 returns 18,314 rows; the connector default caps typed results at 10,000 rows / 1 MB.
+                             session=dict(max_result_rows=100_000, max_result_bytes=16 * 1024 * 1024)),
     },
 }
 

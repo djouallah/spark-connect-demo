@@ -6,7 +6,7 @@
 - **Tables:** Delta (`--format delta`) in a schema-enabled Fabric Lakehouse (`FABRIC_SPARK_LAKEHOUSE=<workspace id>/<lakehouse id>`).
 - **Inputs:** Local `jobs/<test>/data/` folders are uploaded once by `run.py` to OneLake `Files/raw/<test>/` over ADLS Gen2 DFS REST, then passed to the job as `abfss://` paths.
 - **Auth:** Azure CLI (`az login`) via `authentication="azure-cli"`, `livy_client="sdk"`.
-- **Session conf:** `spark.sql.session.timeZone=UTC`, `spark.sql.ansi.enabled=false` (jobs are Spark 3.5 code). Python UDF jobs (`etl`, `spark_connect.ipynb`) opt in via `allow_python_udfs=True`.
+- **Session conf:** `spark.sql.session.timeZone=UTC`, `spark.sql.ansi.enabled=false` (jobs are Spark 3.5 code). Python UDF jobs (`etl`, `spark_connect.ipynb`) opt in via `allow_python_udfs=True`. `tpch` raises the typed-result cap to `max_result_rows=100_000`, `max_result_bytes=16 MiB` (defaults 10,000 rows / 1 MB) so Q16's 18,314 rows can be collected.
 
 ## Job tests (`run.py fabric <job>`)
 Run of 2026-12-15, `fabric-spark-livy-connect` `1.0.1.dev1`, `microsoft-fabric-livy` `0.1.0.dev2`, `pyspark-client` `4.1.1`, Fabric Spark `4.1.1`. Per run: `findings/local/jobs/fabric-<job>.log`.
