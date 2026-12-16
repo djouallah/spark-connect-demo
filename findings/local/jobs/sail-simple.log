@@ -1,2 +1,2 @@
-sail: storage token valid until 15:24:07Z (no refresh: OneLake calls fail after that)
-setup FAILED ValueError: too many values to unpack (expected 1)
+sail: storage token valid until 15:36:28Z (no refresh: OneLake calls fail after that)
+setup FAILED IllegalArgumentException: invalid argument: found test at 30:34 expected '.', 'COMMENT', 'LOCATION', 'WITH', ';', or end of input
