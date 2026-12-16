@@ -130,18 +130,18 @@ jobs:
       - name: Download & verify public Fabric Spark Livy Connect wheels
         run: |
           mkdir -p .pkg
-          COMMIT="bc3b29f844935a58972e3e4abb6c0e0744308298"
+          COMMIT="34939be390e2820e8c186dd066058d05ebfb8171"
           BASE="https://raw.githubusercontent.com/arshadali-dev/fabric-spark-livy-connect/${COMMIT}/dist"
           curl -fsSL "$BASE/microsoft_fabric_livy-0.1.0.dev2-py3-none-any.whl" -o .pkg/microsoft_fabric_livy-0.1.0.dev2-py3-none-any.whl
-          curl -fsSL "$BASE/fabric_spark_livy_connect-1.0.1.dev1-py3-none-any.whl" -o .pkg/fabric_spark_livy_connect-1.0.1.dev1-py3-none-any.whl
+          curl -fsSL "$BASE/fabric_spark_livy_connect-1.0.1.dev2-py3-none-any.whl" -o .pkg/fabric_spark_livy_connect-1.0.1.dev2-py3-none-any.whl
           echo "dc5cafd1b12a0f83832e2bdd17754ad7eeabd4f4e059c2e3e2960b9114a5529d  .pkg/microsoft_fabric_livy-0.1.0.dev2-py3-none-any.whl" | sha256sum -c -
-          echo "7ac795228b0db6c1b44588be41e304d58249a13b38c3ee6e6908bd392f63bcaa  .pkg/fabric_spark_livy_connect-1.0.1.dev1-py3-none-any.whl" | sha256sum -c -
+          echo "2fb858e982733bae99779ff01e77b0d0b6587a269f6f54e6f9d17b3aa0d3f748  .pkg/fabric_spark_livy_connect-1.0.1.dev2-py3-none-any.whl" | sha256sum -c -
 
       - name: Install unified same-client stack (LakeSail + Fabric Spark Livy Connect)
         run: |
           python -m pip install --upgrade pip
           python -m pip install .pkg/microsoft_fabric_livy-0.1.0.dev2-py3-none-any.whl
-          python -m pip install .pkg/fabric_spark_livy_connect-1.0.1.dev1-py3-none-any.whl
+          python -m pip install .pkg/fabric_spark_livy_connect-1.0.1.dev2-py3-none-any.whl
           python -m pip install pysail tpchgen-cli pandas pyarrow requests azure-identity nbclient nbformat ipykernel
           python -m pip check
           python - <<'PY'
