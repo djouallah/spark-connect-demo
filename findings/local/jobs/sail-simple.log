@@ -1,6 +1,7 @@
-sail: storage token valid until 15:42:00Z (no refresh: OneLake calls fail after that)
+sail: storage token valid until 15:47:05Z (no refresh: OneLake calls fail after that)
+sail: OneLake catalog schemas [('`test.Lakehouse`.`DIM_LOCATIONS-3bd818f0-e41d-4447-a723-462af7c60e21`', 0), ('`test.Lakehouse`.`DIM_LOCATIONS-64ad4177-12bb-4577-9517-6e2f7b2b00bf`', 0), ('`test.Lakehouse`.`DIM_LOCATIONS-ae40d818-e904-4221-8d32-59d385f8fcca`', 0), ('`test.Lakehouse`.`DIM_PRODUCTS-3f812c72-5e57-484a-8fad-f8258b406022`', 0), ('`test.Lakehouse`.`DIM_PRODUCTS-a73cf81a-c9a6-4c24-a657-5ca1874b02af`', 0), ('`test.Lakehouse`.`DIM_PRODUCTS-bd13c1b3-24e0-4a91-8ee8-ab0e4f1ae06d`', 0), ('`test.Lakehouse`.`ETL_AGG_DAILY_COUNTRY-72ff2a80-1057-4c03-8ac2-315e4429cb5e`', 0), ('`test.Lakehouse`.`ETL_AGG_DAILY_COUNTRY-861d08ed-99e9-4f82-8948-2b15a1bf3de1`', 0), ('`test.Lakehouse`.`ETL_AGG_DAILY_COUNTRY-d5ac59d4-5df6-435d-a0b6-48411697dda4`', 0), ('`test.Lakehouse`.`ETL_DIM_CUSTOMER-13bbfefe-4149-43f5-9980-4f4a1132223a`', 0), ('`test.Lakehouse`.`ETL_DIM_CUSTOMER-8c3969cb-3add-4590-8288-b8d458e993d5`', 0), ('`test.Lakehouse`.`ETL_DIM_CUSTOMER-ea434fad-5d4f-4007-8321-2f10a43b5743`', 0)]
 sail: attached 0 OneLake Delta table(s)
-2026-12-16T14:42:21Z sail: sc://localhost:39237 | client pyspark 4.3.0 | engine 0.8.0
+2026-12-16T14:47:14Z sail: sc://localhost:39419 | client pyspark 4.3.0 | engine 0.8.0
 job simple: --table dbo.simple_demo
 clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
 pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
@@ -22,7 +23,7 @@ root
 
 rows written: 4
 
-job simple: DONE in 2.4s
+job simple: DONE in 0.8s
 +-------+-------+-------+-----------+--------------+
 |country|product|qty_sum|revenue_sum|order_id_count|
 +-------+-------+-------+-----------+--------------+
