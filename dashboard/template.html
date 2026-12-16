@@ -157,6 +157,11 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
 }
 .arch img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.why { flex: 1; min-height: 0; overflow: auto; max-width: 900px; padding: 8px 4px; display: flex; flex-direction: column; gap: 14px; }
+.why h2 { font-size: 22px; }
+.why ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.why b { color: var(--ink); }
+.why p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .note {
   background: var(--note-bg); border: 1px solid color-mix(in srgb, var(--k-sail) 28%, transparent);
   border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--ink-2);
@@ -353,15 +358,34 @@ document.getElementById("kstrip").innerHTML = `
 showView(location.hash.slice(1) || "overview");
 
 (function renderOverview() {
-  document.getElementById("overview").innerHTML = `
-    <div class="card">
-      <div class="bar">
-        <h2>Spark Connect Architecture</h2>
-        <span class="sub">Same <code>pyspark-client 4.1.1</code> · Pure Python · No local JVM · Updated ${esc(DATA.generated_at)}</span>
+  const el = document.getElementById("overview");
+  const why = `
+    <div class="why">
+      <h2>Spark Connect decouples the client from the server.</h2>
+      <ul>
+        <li><b>The client is thin.</b> Just <code>pyspark-client</code> in Python: no Java, no JVM, no local Spark.</li>
+        <li><b>The server upgrades on its own.</b> It can move to a new Spark version without you reinstalling anything, and the client can update without touching the server.</li>
+        <li><b>You can switch servers at will.</b> The same code runs against Fabric Spark or LakeSail; only the connection changes.</li>
+        <li><b>The server can be anything</b> that implements Spark Connect on the server side (Spark SQL and the DataFrame API). Fabric Spark is one; LakeSail (Rust, no JVM) is another.</li>
+      </ul>
+      <p>It's the old client/server database idea from the 80s, but with a real programming language on the client instead of SQL strings over ODBC.</p>
+    </div>`;
+  const draw = tab => {
+    el.innerHTML = `
+      <div class="card">
+        <div class="bar">
+          <div class="subtabs" role="tablist">
+            <button role="tab" data-t="arch" aria-selected="${tab === "arch"}">Architecture</button>
+            <button role="tab" data-t="why" aria-selected="${tab === "why"}">Why Spark Connect</button>
+          </div>
+          <span class="sub">Same <code>pyspark-client 4.1.1</code> · Pure Python · No local JVM · Updated ${esc(DATA.generated_at)}</span>
+        </div>
+        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : why}
       </div>
-      <div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>
-    </div>
-  `;
+    `;
+    el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(b.dataset.t)));
+  };
+  draw("arch");
 })();
 
 (function renderCoffee() {
