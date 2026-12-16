@@ -1,26 +1,73 @@
-2026-12-16T15:37:13Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+2026-12-16T16:08:31Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
 job dml: --schema dml --tag fabric --format delta
-INFO DML|insert_values|PASS|42.6s|
-INFO DML|insert_select|PASS|27.8s|
-INFO DML|insert_overwrite|PASS|30.2s|
-INFO DML|delete_where|PASS|32.7s|
-INFO DML|update_where|PASS|26.0s|
-INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|33.3s|
-INFO DML|merge_conditional_delete|PASS|33.7s|
-INFO DML|merge_not_matched_by_source_delete|PASS|26.2s|
-INFO DML|merge_not_matched_by_source_update|PASS|33.2s|
-INFO DML|truncate|PASS|18.3s|
-INFO DML|df.write append saveAsTable|PASS|26.9s|
-INFO DML|df.write.insertInto|PASS|24.1s|
-INFO DML|df.write.insertInto overwrite|PASS|24.2s|
-INFO DML|writeTo.append|PASS|22.8s|
-INFO DML|writeTo.overwrite(condition)|PASS|27.1s|
-INFO DML|writeTo.overwritePartitions|PASS|41.2s|
-INFO DML|INSERT OVERWRITE dynamic partition|PASS|40.2s|
-INFO DML|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS|16.7s|
-INFO DML|CTAS USING delta|PASS|14.4s|
-INFO DML|ALTER TABLE ADD COLUMNS|PASS|24.1s|
-INFO DML|ALTER TABLE RENAME COLUMN (columnMapping)|PASS|21.4s|
-INFO DML|ALTER TABLE DROP COLUMN (columnMapping)|PASS|19.4s|
-INFO DML|ALTER TABLE RENAME TO|PASS|22.9s|
-INFO DML|append with mergeSchema|PASS|22.0s|
+INFO DML|insert_values|PASS|38.5s|
+INFO DML|insert_select|PASS|25.3s|
+INFO DML|insert_overwrite|PASS|32.4s|
+INFO DML|delete_where|PASS|28.1s|
+INFO DML|update_where|PASS|22.0s|
+INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|31.9s|
+INFO DML|merge_conditional_delete|PASS|26.9s|
+INFO DML|merge_not_matched_by_source_delete|PASS|31.8s|
+INFO DML|merge_not_matched_by_source_update|PASS|36.8s|
+INFO DML|truncate|PASS|21.0s|
+INFO DML|df.write append saveAsTable|PASS|22.2s|
+INFO DML|df.write.insertInto|PASS|26.2s|
+INFO DML|df.write.insertInto overwrite|PASS|22.6s|
+INFO DML|writeTo.append|PASS|28.6s|
+INFO DML|writeTo.overwrite(condition)|PASS|26.3s|
+INFO DML|writeTo.overwritePartitions|PASS|34.1s|
+INFO DML|INSERT OVERWRITE dynamic partition|PASS|44.2s|
+INFO DML|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS|27.2s|
+INFO DML|CTAS USING delta|PASS|17.0s|
+INFO DML|ALTER TABLE ADD COLUMNS|PASS|23.2s|
+INFO DML|ALTER TABLE RENAME COLUMN (columnMapping)|PASS|26.3s|
+INFO DML|ALTER TABLE DROP COLUMN (columnMapping)|PASS|22.1s|
+INFO DML|ALTER TABLE RENAME TO|PASS|21.1s|
+INFO DML|append with mergeSchema|PASS|23.6s|
+INFO DML|CREATE VIEW (persistent)|PASS|18.7s|
+INFO DML|DROP TABLE|PASS|19.7s|
+INFO DML|DESCRIBE HISTORY|PASS|30.7s|
+INFO TT|sql literal 2026-12-16 16:21:04+00:00
+INFO DML|time travel TIMESTAMP AS OF (SQL)|PASS|24.3s|
+INFO DML|time travel VERSION AS OF 0 (SQL)|PASS|26.2s|
+INFO DML|time travel versionAsOf read option|PASS|26.9s|
+INFO DML|RESTORE TABLE TO VERSION AS OF 0|PASS|44.8s|
+INFO DONE|fabric|31 checks, 31 pass, 0 wrong, 0 fail
+
+job dml: DONE in 873.2s
++--------------------------------------------+------+-------+------+
+|feature                                     |status|seconds|detail|
++--------------------------------------------+------+-------+------+
+|time travel TIMESTAMP AS OF (SQL)           |PASS  |24.3   |      |
+|time travel VERSION AS OF 0 (SQL)           |PASS  |26.2   |      |
+|time travel versionAsOf read option         |PASS  |26.9   |      |
+|RESTORE TABLE TO VERSION AS OF 0            |PASS  |44.8   |      |
+|writeTo.overwritePartitions                 |PASS  |34.1   |      |
+|INSERT OVERWRITE dynamic partition          |PASS  |44.2   |      |
+|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS  |27.2   |      |
+|CTAS USING delta                            |PASS  |17.0   |      |
+|ALTER TABLE ADD COLUMNS                     |PASS  |23.2   |      |
+|ALTER TABLE RENAME COLUMN (columnMapping)   |PASS  |26.3   |      |
+|ALTER TABLE DROP COLUMN (columnMapping)     |PASS  |22.1   |      |
+|ALTER TABLE RENAME TO                       |PASS  |21.1   |      |
+|append with mergeSchema                     |PASS  |23.6   |      |
+|merge_conditional_delete                    |PASS  |26.9   |      |
+|merge_not_matched_by_source_delete          |PASS  |31.8   |      |
+|merge_not_matched_by_source_update          |PASS  |36.8   |      |
+|truncate                                    |PASS  |21.0   |      |
+|df.write append saveAsTable                 |PASS  |22.2   |      |
+|df.write.insertInto                         |PASS  |26.2   |      |
+|df.write.insertInto overwrite               |PASS  |22.6   |      |
+|writeTo.append                              |PASS  |28.6   |      |
+|writeTo.overwrite(condition)                |PASS  |26.3   |      |
+|CREATE VIEW (persistent)                    |PASS  |18.7   |      |
+|DROP TABLE                                  |PASS  |19.7   |      |
+|DESCRIBE HISTORY                            |PASS  |30.7   |      |
+|delete_where                                |PASS  |28.1   |      |
+|update_where                                |PASS  |22.0   |      |
+|merge_upsert (UPDATE SET * / INSERT *)      |PASS  |31.9   |      |
+|insert_values                               |PASS  |38.5   |      |
+|insert_select                               |PASS  |25.3   |      |
+|insert_overwrite                            |PASS  |32.4   |      |
++--------------------------------------------+------+-------+------+
+

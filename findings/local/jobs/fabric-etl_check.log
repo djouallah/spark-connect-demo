@@ -1,5 +1,5 @@
 upload jobs/etl/data -> Files/raw/etl: 0 file(s) sent
-2026-12-16T15:23:57Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+2026-12-16T15:55:11Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
 job etl_check: --expected abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/etl/expected/expected.json --schema spark_demo
 INFO CHECK|PASS|fct_orders rows|got=2972 want=2972
 INFO CHECK|PASS|fct_orders distinct order_id|got=2972 want=2972
@@ -18,4 +18,4 @@ INFO CHECK|PASS|2026-09-03|NZ|got=(270, 152548.77, 80) want=(270, 152548.77, 80)
 INFO CHECK|PASS|2026-09-03|US|got=(254, 143208.97, 70) want=(254, 143208.97, 70)
 INFO DONE|ALL PASS
 
-job etl_check: DONE in 49.3s
+job etl_check: DONE in 71.0s

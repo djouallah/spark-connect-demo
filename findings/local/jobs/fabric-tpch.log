@@ -1,5 +1,5 @@
 upload jobs/tpch/data -> Files/raw/tpch: 0 file(s) sent
-2026-12-16T14:09:42Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+2026-12-16T16:23:31Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
 job tpch: --raw abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/tpch/sf1 --schema tpch_sf1 --sql abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/tpch/tpch_sql/tpch.sql --format delta
 INFO CHECK|lineitem|already loaded, 6,001,215 rows -> skip
 INFO CHECK|orders|already loaded, 1,500,000 rows -> skip
@@ -9,55 +9,55 @@ INFO CHECK|customer|already loaded, 150,000 rows -> skip
 INFO CHECK|nation|already loaded, 25 rows -> skip
 INFO CHECK|region|already loaded, 5 rows -> skip
 INFO CHECK|supplier|already loaded, 10,000 rows -> skip
-INFO QUERY|Q01|OK|12.92s|rows=4|
-INFO QUERY|Q02|OK|10.33s|rows=10|
-INFO QUERY|Q03|OK|10.26s|rows=10|
-INFO QUERY|Q04|OK|10.57s|rows=5|
-INFO QUERY|Q05|OK|11.98s|rows=5|
-INFO QUERY|Q06|OK|7.96s|rows=1|
-INFO QUERY|Q07|OK|10.54s|rows=9|
-INFO QUERY|Q08|OK|10.53s|rows=2|
-INFO QUERY|Q09|OK|10.59s|rows=175|
-INFO QUERY|Q10|OK|8.39s|rows=20|
-INFO QUERY|Q11|OK|15.51s|rows=1048|
-INFO QUERY|Q12|OK|7.04s|rows=2|
-INFO QUERY|Q13|OK|5.41s|rows=42|
-INFO QUERY|Q14|OK|5.59s|rows=1|
-INFO QUERY|Q15|OK|8.18s|rows=1|
-INFO QUERY|Q16|OK|9.02s|rows=18314|
-INFO QUERY|Q17|OK|10.17s|rows=1|
-INFO QUERY|Q18|OK|6.32s|rows=57|
-INFO QUERY|Q19|OK|13.04s|rows=1|
-INFO QUERY|Q20|OK|7.96s|rows=186|
-INFO QUERY|Q21|OK|7.82s|rows=100|
-INFO QUERY|Q22|OK|10.08s|rows=7|
-INFO DONE|sf=1|loaded 0 tables, skipped 8|22/22 ok|total query s=210.2
+INFO QUERY|Q01|OK|10.85s|rows=4|
+INFO QUERY|Q02|OK|20.39s|rows=10|
+INFO QUERY|Q03|OK|7.91s|rows=10|
+INFO QUERY|Q04|OK|10.15s|rows=5|
+INFO QUERY|Q05|OK|10.11s|rows=5|
+INFO QUERY|Q06|OK|5.52s|rows=1|
+INFO QUERY|Q07|OK|5.41s|rows=9|
+INFO QUERY|Q08|OK|9.19s|rows=2|
+INFO QUERY|Q09|OK|10.85s|rows=175|
+INFO QUERY|Q10|OK|10.91s|rows=20|
+INFO QUERY|Q11|OK|10.16s|rows=1048|
+INFO QUERY|Q12|OK|10.11s|rows=2|
+INFO QUERY|Q13|OK|10.27s|rows=42|
+INFO QUERY|Q14|OK|7.92s|rows=1|
+INFO QUERY|Q15|OK|10.11s|rows=1|
+INFO QUERY|Q16|OK|10.68s|rows=18314|
+INFO QUERY|Q17|OK|11.10s|rows=1|
+INFO QUERY|Q18|OK|8.30s|rows=57|
+INFO QUERY|Q19|OK|5.34s|rows=1|
+INFO QUERY|Q20|OK|7.13s|rows=186|
+INFO QUERY|Q21|OK|19.23s|rows=100|
+INFO QUERY|Q22|OK|10.51s|rows=7|
+INFO DONE|sf=1|loaded 0 tables, skipped 8|22/22 ok|total query s=222.2
 
-job tpch: DONE in 296.5s
+job tpch: DONE in 310.9s
 +-----+------+-------+---------+-----+
 |query|status|seconds|row_count|error|
 +-----+------+-------+---------+-----+
-|Q19  |OK    |13.04  |1        |     |
-|Q20  |OK    |7.96   |186      |     |
-|Q21  |OK    |7.82   |100      |     |
-|Q22  |OK    |10.08  |7        |     |
-|Q05  |OK    |11.98  |5        |     |
-|Q06  |OK    |7.96   |1        |     |
-|Q07  |OK    |10.54  |9        |     |
-|Q08  |OK    |10.53  |2        |     |
-|Q13  |OK    |5.41   |42       |     |
-|Q14  |OK    |5.59   |1        |     |
-|Q15  |OK    |8.18   |1        |     |
-|Q16  |OK    |9.02   |18314    |     |
-|Q09  |OK    |10.59  |175      |     |
-|Q10  |OK    |8.39   |20       |     |
-|Q11  |OK    |15.51  |1048     |     |
-|Q12  |OK    |7.04   |2        |     |
-|Q01  |OK    |12.92  |4        |     |
-|Q02  |OK    |10.33  |10       |     |
-|Q03  |OK    |10.26  |10       |     |
-|Q04  |OK    |10.57  |5        |     |
-|Q17  |OK    |10.17  |1        |     |
-|Q18  |OK    |6.32   |57       |     |
+|Q19  |OK    |5.34   |1        |     |
+|Q20  |OK    |7.13   |186      |     |
+|Q21  |OK    |19.23  |100      |     |
+|Q22  |OK    |10.51  |7        |     |
+|Q05  |OK    |10.11  |5        |     |
+|Q06  |OK    |5.52   |1        |     |
+|Q07  |OK    |5.41   |9        |     |
+|Q08  |OK    |9.19   |2        |     |
+|Q13  |OK    |10.27  |42       |     |
+|Q14  |OK    |7.92   |1        |     |
+|Q15  |OK    |10.11  |1        |     |
+|Q16  |OK    |10.68  |18314    |     |
+|Q09  |OK    |10.85  |175      |     |
+|Q10  |OK    |10.91  |20       |     |
+|Q11  |OK    |10.16  |1048     |     |
+|Q12  |OK    |10.11  |2        |     |
+|Q01  |OK    |10.85  |4        |     |
+|Q02  |OK    |20.39  |10       |     |
+|Q03  |OK    |7.91   |10       |     |
+|Q04  |OK    |10.15  |5        |     |
+|Q17  |OK    |11.1   |1        |     |
+|Q18  |OK    |8.3    |57       |     |
 +-----+------+-------+---------+-----+
 

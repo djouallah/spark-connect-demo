@@ -1,51 +1,48 @@
-sail: storage token valid until 16:17:23Z (no refresh: OneLake calls fail after that)
-sail: attached 65 Delta table(s) from OneLake Tables/
-2026-12-16T15:20:31Z sail: sc://localhost:35887 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:49:29Z (no refresh: OneLake calls fail after that)
+sail: attached 94 Delta table(s) from OneLake Tables/
+2026-12-16T15:51:20Z sail: sc://localhost:39695 | client pyspark 4.3.0 | engine 0.8.0
 job coffee_bench: --sql /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/coffee/data/coffee_sql/queries.sql --schema coffee
 INFO PARSED|18 queries: Q00,Q01,Q02,Q03,Q04,Q05,Q06,Q07,Q08,Q09,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q17
 INFO QUERY|Q00|OK|0.00s|rows=1|select|
-INFO QUERY|Q01|OK|2.42s|rows=2924|select|
-INFO QUERY|Q02|OK|1.12s|rows=312|select|
-INFO QUERY|Q03|OK|0.98s|rows=12|select|
-INFO QUERY|Q04|OK|1.21s|rows=9503|select|
-INFO QUERY|Q05|OK|0.96s|rows=2924|select|
-INFO CTAS|coffee.query06|spark.sql USING delta FAIL|AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query06/
-INFO QUERY|Q06|FAIL|1.34s|rows=-1||AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query06/
-INFO QUERY|Q07|OK|1.07s|rows=4|select|
-INFO QUERY|Q08|OK|2.39s|rows=96|select|
-INFO QUERY|Q09|OK|0.96s|rows=2924|select|
-INFO CTAS|coffee.query10|spark.sql USING delta FAIL|AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query10/
-INFO QUERY|Q10|FAIL|1.34s|rows=-1||AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query10/
-INFO QUERY|Q11|OK|1.61s|rows=48|select|
-INFO QUERY|Q12|OK|1.92s|rows=24|select|
-INFO QUERY|Q13|OK|1.85s|rows=12|select|
-INFO QUERY|Q14|OK|2.42s|rows=48|select|
-INFO CTAS|coffee.query15|spark.sql USING delta FAIL|AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query15/
-INFO QUERY|Q15|FAIL|1.89s|rows=-1||AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query15/
-INFO QUERY|Q16|OK|3.60s|rows=36|select|
-INFO QUERY|Q17|OK|2.53s|rows=4|select|
+INFO QUERY|Q01|OK|2.09s|rows=2924|select|
+INFO QUERY|Q02|OK|1.40s|rows=312|select|
+INFO QUERY|Q03|OK|0.79s|rows=12|select|
+INFO QUERY|Q04|OK|1.06s|rows=9503|select|
+INFO QUERY|Q05|OK|0.65s|rows=2924|select|
+INFO QUERY|Q06|OK|2.46s|rows=96|spark.sql CTAS USING delta|
+INFO QUERY|Q07|OK|0.92s|rows=4|select|
+INFO QUERY|Q08|OK|2.53s|rows=96|select|
+INFO QUERY|Q09|OK|0.82s|rows=2924|select|
+INFO QUERY|Q10|OK|4.05s|rows=2924|spark.sql CTAS USING delta|
+INFO QUERY|Q11|OK|1.44s|rows=48|select|
+INFO QUERY|Q12|OK|2.01s|rows=24|select|
+INFO QUERY|Q13|OK|1.78s|rows=12|select|
+INFO QUERY|Q14|OK|2.59s|rows=48|select|
+INFO QUERY|Q15|OK|3.81s|rows=104000|spark.sql CTAS USING delta|
+INFO QUERY|Q16|OK|3.97s|rows=36|select|
+INFO QUERY|Q17|OK|1.85s|rows=4|select|
 
-job coffee_bench: DONE in 31.9s
-+-----+------+-------+---------+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|query|status|seconds|row_count|how   |error                                                                                                                                                                                           |
-+-----+------+-------+---------+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|Q00  |OK    |0.0    |1        |select|                                                                                                                                                                                                |
-|Q01  |OK    |2.42   |2924     |select|                                                                                                                                                                                                |
-|Q02  |OK    |1.12   |312      |select|                                                                                                                                                                                                |
-|Q03  |OK    |0.98   |12       |select|                                                                                                                                                                                                |
-|Q04  |OK    |1.21   |9503     |select|                                                                                                                                                                                                |
-|Q05  |OK    |0.96   |2924     |select|                                                                                                                                                                                                |
-|Q06  |FAIL  |1.34   |-1       |      |AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query06/|
-|Q07  |OK    |1.07   |4        |select|                                                                                                                                                                                                |
-|Q08  |OK    |2.39   |96       |select|                                                                                                                                                                                                |
-|Q09  |OK    |0.96   |2924     |select|                                                                                                                                                                                                |
-|Q10  |FAIL  |1.34   |-1       |      |AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query10/|
-|Q11  |OK    |1.61   |48       |select|                                                                                                                                                                                                |
-|Q12  |OK    |1.92   |24       |select|                                                                                                                                                                                                |
-|Q13  |OK    |1.85   |12       |select|                                                                                                                                                                                                |
-|Q14  |OK    |2.42   |48       |select|                                                                                                                                                                                                |
-|Q15  |FAIL  |1.89   |-1       |      |AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/coffee/query15/|
-|Q16  |OK    |3.6    |36       |select|                                                                                                                                                                                                |
-|Q17  |OK    |2.53   |4        |select|                                                                                                                                                                                                |
-+-----+------+-------+---------+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+job coffee_bench: DONE in 34.6s
++-----+------+-------+---------+--------------------------+-----+
+|query|status|seconds|row_count|how                       |error|
++-----+------+-------+---------+--------------------------+-----+
+|Q00  |OK    |0.0    |1        |select                    |     |
+|Q01  |OK    |2.09   |2924     |select                    |     |
+|Q02  |OK    |1.4    |312      |select                    |     |
+|Q03  |OK    |0.79   |12       |select                    |     |
+|Q04  |OK    |1.06   |9503     |select                    |     |
+|Q05  |OK    |0.65   |2924     |select                    |     |
+|Q06  |OK    |2.46   |96       |spark.sql CTAS USING delta|     |
+|Q07  |OK    |0.92   |4        |select                    |     |
+|Q08  |OK    |2.53   |96       |select                    |     |
+|Q09  |OK    |0.82   |2924     |select                    |     |
+|Q10  |OK    |4.05   |2924     |spark.sql CTAS USING delta|     |
+|Q11  |OK    |1.44   |48       |select                    |     |
+|Q12  |OK    |2.01   |24       |select                    |     |
+|Q13  |OK    |1.78   |12       |select                    |     |
+|Q14  |OK    |2.59   |48       |select                    |     |
+|Q15  |OK    |3.81   |104000   |spark.sql CTAS USING delta|     |
+|Q16  |OK    |3.97   |36       |select                    |     |
+|Q17  |OK    |1.85   |4        |select                    |     |
++-----+------+-------+---------+--------------------------+-----+
 

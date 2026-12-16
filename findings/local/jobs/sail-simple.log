@@ -1,6 +1,6 @@
-sail: storage token valid until 16:17:24Z (no refresh: OneLake calls fail after that)
-sail: attached 61 Delta table(s) from OneLake Tables/
-2026-12-16T15:17:52Z sail: sc://localhost:33503 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:49:30Z (no refresh: OneLake calls fail after that)
+sail: attached 94 Delta table(s) from OneLake Tables/
+2026-12-16T15:49:44Z sail: sc://localhost:43075 | client pyspark 4.3.0 | engine 0.8.0
 job simple: --table dbo.simple_demo
 clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
 pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
@@ -20,6 +20,15 @@ root
 |     US| Widget|      5|       47.5|             1|
 +-------+-------+-------+-----------+--------------+
 
+rows written: 4
 
-job simple: FAILED AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dbo/simple_demo/
-  at simple.py:82: w.saveAsTable(TABLE) in 0.3s
+job simple: DONE in 2.1s
++-------+-------+-------+-----------+--------------+
+|country|product|qty_sum|revenue_sum|order_id_count|
++-------+-------+-------+-----------+--------------+
+|AU     |Gizmo  |4      |28.0       |1             |
+|AU     |Widget |3      |30.0       |1             |
+|NZ     |Gadget |1      |25.0       |1             |
+|US     |Widget |5      |47.5       |1             |
++-------+-------+-------+-----------+--------------+
+
