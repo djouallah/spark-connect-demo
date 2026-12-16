@@ -251,11 +251,47 @@ def build_dataset() -> dict:
 
 
 TEMPLATE = Path(__file__).resolve().parent / "template.html"
+REPO_URL = "https://github.com/djouallah/spark-connect-demo/blob/main"
+
+
+def py_functions(path: Path, *names: str) -> str:
+    """The exact source of top-level functions, in the given order."""
+    import ast
+    src = path.read_text(encoding="utf-8")
+    funcs = {n.name: n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)}
+    return "\n\n\n".join(ast.get_source_segment(src, funcs[n]) for n in names)
+
+
+def readme_commands() -> str:
+    m = re.search(r"```powershell\n(.*?)```", read_text(ROOT / "README.md"), re.S)
+    return m.group(1).strip() if m else ""
+
+
+def build_howto() -> list[dict]:
+    """How-to steps for the dashboard, read from the repo so the code shown is the code that runs."""
+    return [
+        {"title": "1 · Install", "file": "platforms/fabric/install.ps1",
+         "desc": "One Python 3.13 environment holds both clients: the Fabric Spark Livy Connect wheels (checksum-pinned) and pysail.",
+         "code": read_text(ROOT / "platforms" / "fabric" / "install.ps1").strip()},
+        {"title": "2 · Connect", "file": "connect.py",
+         "desc": "One function opens a Spark Connect session on either engine: `fabric` (Lakehouse Livy session) or `sail` (in-process Sail server on OneLake).",
+         "code": py_functions(ROOT / "connect.py", "connect")},
+        {"title": "3 · Attach Delta (Sail)", "file": "connect.py",
+         "desc": "Sail's catalog is in memory: each schema lives at Tables/<schema>, and every new session re-attaches the existing Delta folders by name.",
+         "code": py_functions(ROOT / "connect.py", "sail_schema", "attach_onelake_delta")},
+        {"title": "4 · Write a job", "file": "jobs/simple/simple.py",
+         "desc": "Jobs are pure PySpark / Spark SQL and name no platform: paths, schema and format come in as arguments.",
+         "code": read_text(ROOT / "jobs" / "simple" / "simple.py").strip()},
+        {"title": "5 · Run", "file": "README.md",
+         "desc": "The same job, the same client, two engines.",
+         "code": readme_commands()},
+    ]
 
 
 def main() -> None:
     DOCS.mkdir(parents=True, exist_ok=True)
     data = build_dataset()
+    data["howto"] = {"repo": REPO_URL, "steps": build_howto()}
     html = TEMPLATE.read_text(encoding="utf-8").replace("__DATA_JSON__", json.dumps(data, indent=2))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     shutil.copy2(ROOT / "architecture.svg", DOCS / "architecture.svg")

@@ -92,7 +92,7 @@ main.wrap {
 
 /* compact summary strip */
 .kstrip {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; flex: none;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; flex: none;
 }
 .kbox {
   background: linear-gradient(180deg, var(--surface-2), var(--surface));
@@ -203,6 +203,10 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .sqlwrap { flex: 1; min-height: 0; display: flex; }
 .sqlwrap pre { width: 100%; height: 100%; }
 
+/* how to */
+#howto.view.on { grid-template-columns: 1fr; }
+#howto pre { flex: 1; min-height: 0; border-left: 3px solid color-mix(in srgb, var(--k-sail) 70%, transparent); }
+
 /* dml */
 #dml.view.on { grid-template-columns: 1.55fr 0.85fr; }
 .dgrid {
@@ -263,6 +267,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     <section id="dml" class="view"></section>
     <section id="checks" class="view"></section>
     <section id="etl" class="view"></section>
+    <section id="howto" class="view"></section>
   </div>
 </main>
 
@@ -290,7 +295,7 @@ themeBtn.addEventListener("click", () => {
 });
 syncThemeIcon();
 
-const VIEWS = ["overview", "coffee", "tpch", "dml", "checks", "etl"];
+const VIEWS = ["overview", "coffee", "tpch", "dml", "checks", "etl", "howto"];
 function showView(name) {
   const v = VIEWS.includes(name) ? name : "overview";
   VIEWS.forEach(id => document.getElementById(id).classList.toggle("on", id === v));
@@ -339,6 +344,10 @@ document.getElementById("kstrip").innerHTML = `
   <a class="kbox" href="#etl" data-v="etl">
     <div class="kt"><h4>ETL</h4><span class="kv">${etlFabPass}/15 · ${etlSailPass}/15</span></div>
     <div class="ks">Fabric · Sail · UDFs &amp; revenue checks</div>
+  </a>
+  <a class="kbox" href="#howto" data-v="howto">
+    <div class="kt"><h4>How to</h4><span class="kv">${DATA.howto.steps.length} steps</span></div>
+    <div class="ks">Install · connect · write · run</div>
   </a>
 `;
 showView(location.hash.slice(1) || "overview");
@@ -625,6 +634,28 @@ showView(location.hash.slice(1) || "overview");
       ${mk(fRows.slice(6))}
     </div>
   `;
+})();
+
+(function renderHowto() {
+  const steps = DATA.howto.steps;
+  const el = document.getElementById("howto");
+  const draw = i => {
+    const s = steps[i];
+    el.innerHTML = `
+      <div class="card">
+        <div class="bar">
+          <div class="subtabs" role="tablist">
+            ${steps.map((t, j) => `<button role="tab" data-i="${j}" aria-selected="${j === i}">${esc(t.title)}</button>`).join("")}
+          </div>
+          <a class="sub mono" href="${esc(DATA.howto.repo)}/${esc(s.file)}" target="_blank">${esc(s.file)} ↗</a>
+        </div>
+        <p class="sub">${esc(s.desc)}</p>
+        <pre><code>${esc(s.code)}</code></pre>
+      </div>
+    `;
+    el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(Number(b.dataset.i))));
+  };
+  draw(0);
 })();
 </script>
 </body>
