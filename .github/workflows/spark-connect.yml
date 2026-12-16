@@ -1,8 +1,15 @@
 name: Spark Connect Demo
 
 on:
+  # Engine tests run only when engine-facing code changes; dashboard-only changes never start Fabric or Sail.
   push:
     branches: [main]
+    paths:
+      - "connect.py"
+      - "run.py"
+      - "jobs/**"
+      - "examples/**"
+      - "spark_connect.ipynb"
   workflow_dispatch:
     inputs:
       jobs:
@@ -407,29 +414,18 @@ jobs:
             findings/local/fabric.csv
           if-no-files-found: ignore
 
-  dashboard:
+  # Commit this run's logs to findings/local/; the Publish Dashboard workflow builds and deploys from them.
+  results:
     needs: [sail, fabric]
     if: ${{ always() && (needs.sail.result == 'success' || needs.sail.result == 'failure' || needs.fabric.result == 'success' || needs.fabric.result == 'failure') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
 
       - name: Download this run's Sail and Fabric logs
         uses: actions/download-artifact@v4
@@ -438,7 +434,7 @@ jobs:
           path: ${{ runner.temp }}/logs
           merge-multiple: true
 
-      - name: Persist refreshed logs for the next partial run
+      - name: Persist refreshed logs
         env:
           LOGS: ${{ runner.temp }}/logs
         run: |
@@ -463,26 +459,3 @@ jobs:
           git commit -m "Refresh dashboard results from Spark Connect run ${GITHUB_RUN_ID}"
           git pull --rebase origin main
           git push origin HEAD:main
-
-      - name: Build static dashboard
-        run: python dashboard/build.py
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
-
-      # deploy-pages intermittently fails with "Fetching artifact metadata failed"; a retry succeeds.
-      - name: Wait before retrying deploy
-        if: ${{ steps.deployment.outcome == 'failure' }}
-        run: sleep 60
-
-      - name: Retry deploy to GitHub Pages
-        if: ${{ steps.deployment.outcome == 'failure' }}
-        uses: actions/deploy-pages@v4
