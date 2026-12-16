@@ -85,7 +85,8 @@ def connect(endpoint, **options):
         spark.conf.set("spark.sql.warehouse.dir", root)
         spark.sql("CREATE SCHEMA IF NOT EXISTS dbo")
         attached, skipped = 0, []
-        for (schema,) in spark.sql("SHOW DATABASES IN onelake").collect():
+        for row in spark.sql("SHOW DATABASES IN onelake").collect():
+            schema = row[0]
             spark.sql(f"CREATE SCHEMA IF NOT EXISTS `{schema}`")
             for t in spark.sql(f"SHOW TABLES IN onelake.`{schema}`").collect():
                 try:
