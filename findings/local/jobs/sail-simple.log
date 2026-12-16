@@ -1,6 +1,6 @@
-sail: storage token valid until 16:06:05Z (no refresh: OneLake calls fail after that)
-sail: attached 58 Delta table(s) from OneLake Tables/
-2026-12-16T15:06:56Z sail: sc://localhost:38411 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:17:24Z (no refresh: OneLake calls fail after that)
+sail: attached 61 Delta table(s) from OneLake Tables/
+2026-12-16T15:17:52Z sail: sc://localhost:33503 | client pyspark 4.3.0 | engine 0.8.0
 job simple: --table dbo.simple_demo
 clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
 pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
@@ -22,4 +22,4 @@ root
 
 
 job simple: FAILED AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dbo/simple_demo/
-  at simple.py:82: w.saveAsTable(TABLE) in 0.4s
+  at simple.py:82: w.saveAsTable(TABLE) in 0.3s

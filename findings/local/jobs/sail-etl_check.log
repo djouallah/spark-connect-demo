@@ -1,6 +1,6 @@
-sail: storage token valid until 16:10:49Z (no refresh: OneLake calls fail after that)
+sail: storage token valid until 16:17:23Z (no refresh: OneLake calls fail after that)
 sail: attached 61 Delta table(s) from OneLake Tables/
-2026-12-16T15:12:55Z sail: sc://localhost:43691 | client pyspark 4.3.0 | engine 0.8.0
+2026-12-16T15:18:44Z sail: sc://localhost:40641 | client pyspark 4.3.0 | engine 0.8.0
 job etl_check: --expected /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/etl/data/expected/expected.json --schema spark_demo
 INFO CHECK|PASS|fct_orders rows|got=2972 want=2972
 INFO CHECK|PASS|fct_orders distinct order_id|got=2972 want=2972
@@ -19,4 +19,4 @@ INFO CHECK|PASS|2026-09-03|NZ|got=(270, 152548.77, 80) want=(270, 152548.77, 80)
 INFO CHECK|PASS|2026-09-03|US|got=(254, 143208.97, 70) want=(254, 143208.97, 70)
 INFO DONE|ALL PASS
 
-job etl_check: DONE in 5.7s
+job etl_check: DONE in 3.0s

@@ -1,74 +1,75 @@
-sail: storage token valid until 14:02:47Z (no refresh: OneLake calls fail after that)
-2026-12-16T13:03:47Z sail: sc://localhost:41575 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:17:23Z (no refresh: OneLake calls fail after that)
+sail: attached 66 Delta table(s) from OneLake Tables/
+2026-12-16T15:21:31Z sail: sc://localhost:40085 | client pyspark 4.3.0 | engine 0.8.0
 job dml: --schema dml --tag sail
-INFO DML|insert_values|PASS|4.0s|
-INFO DML|insert_select|PASS|1.9s|
-INFO DML|insert_overwrite|PASS|2.2s|
-INFO DML|delete_where|PASS|2.4s|
-INFO DML|update_where|PASS|2.2s|
-INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|2.4s|
+INFO DML|insert_values|PASS|2.9s|
+INFO DML|insert_select|PASS|2.4s|
+INFO DML|insert_overwrite|PASS|2.4s|
+INFO DML|delete_where|PASS|2.5s|
+INFO DML|update_where|PASS|2.5s|
+INFO DML|merge_upsert (UPDATE SET * / INSERT *)|PASS|3.4s|
 INFO DML|merge_conditional_delete|PASS|2.5s|
-INFO DML|merge_not_matched_by_source_delete|PASS|2.3s|
-INFO DML|merge_not_matched_by_source_update|PASS|2.2s|
-INFO DML|truncate|PASS|1.9s|
-INFO DML|df.write append saveAsTable|PASS|1.9s|
-INFO DML|df.write.insertInto|PASS|2.0s|
-INFO DML|df.write.insertInto overwrite|PASS|2.2s|
-INFO DML|writeTo.append|PASS|2.0s|
-INFO DML|writeTo.overwrite(condition)|PASS|2.5s|
-INFO DML|writeTo.overwritePartitions|PASS|4.0s|
-INFO DML|INSERT OVERWRITE dynamic partition|PASS|4.1s|
-INFO DML|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS|2.1s|
-INFO DML|CTAS USING delta|PASS|1.1s|
-INFO DML|ALTER TABLE ADD COLUMNS|PASS|3.0s|
-INFO DML|ALTER TABLE RENAME COLUMN (columnMapping)|PASS|2.7s|
-INFO DML|ALTER TABLE DROP COLUMN (columnMapping)|PASS|2.8s|
-INFO DML|ALTER TABLE RENAME TO|PASS|1.2s|
+INFO DML|merge_not_matched_by_source_delete|PASS|2.6s|
+INFO DML|merge_not_matched_by_source_update|PASS|2.5s|
+INFO DML|truncate|PASS|2.3s|
+INFO DML|df.write append saveAsTable|PASS|2.3s|
+INFO DML|df.write.insertInto|PASS|2.3s|
+INFO DML|df.write.insertInto overwrite|PASS|2.5s|
+INFO DML|writeTo.append|PASS|2.3s|
+INFO DML|writeTo.overwrite(condition)|PASS|2.7s|
+INFO DML|writeTo.overwritePartitions|FAIL|1.4s|AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dml/T_SAIL_15/
+INFO DML|INSERT OVERWRITE dynamic partition|FAIL|1.2s|AnalysisException: error in DataFusion: Error during planning: Delta table already exists at abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dml/T_SAIL_16 with different partition columns: existing [], declared ["name"]
+INFO DML|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS|2.3s|
+INFO DML|CTAS USING delta|PASS|1.4s|
+INFO DML|ALTER TABLE ADD COLUMNS|PASS|2.9s|
+INFO DML|ALTER TABLE RENAME COLUMN (columnMapping)|PASS|2.6s|
+INFO DML|ALTER TABLE DROP COLUMN (columnMapping)|PASS|2.5s|
+INFO DML|ALTER TABLE RENAME TO|PASS|1.3s|
 INFO DML|append with mergeSchema|PASS|2.2s|
-INFO DML|CREATE VIEW (persistent)|PASS|1.5s|
-INFO DML|DROP TABLE|PASS|0.8s|
+INFO DML|CREATE VIEW (persistent)|PASS|1.6s|
+INFO DML|DROP TABLE|PASS|1.0s|
 INFO DML|DESCRIBE HISTORY|PASS|8.5s|
-INFO TT|sql literal 2026-12-16 13:05:00+00:00
-INFO DML|time travel TIMESTAMP AS OF (SQL)|PASS|8.9s|
-INFO DML|time travel VERSION AS OF 0 (SQL)|PASS|8.2s|
-INFO DML|time travel versionAsOf read option|PASS|8.1s|
-INFO DML|RESTORE TABLE TO VERSION AS OF 0|FAIL|8.1s|IllegalArgumentException: invalid argument: found RESTORE at 0:7 expected something else, ';', statement, or end of input
-INFO DONE|sail|31 checks, 30 pass, 0 wrong, 1 fail
+INFO TT|sql literal 2026-12-16 15:22:43+00:00
+INFO DML|time travel TIMESTAMP AS OF (SQL)|PASS|8.7s|
+INFO DML|time travel VERSION AS OF 0 (SQL)|PASS|8.5s|
+INFO DML|time travel versionAsOf read option|PASS|8.5s|
+INFO DML|RESTORE TABLE TO VERSION AS OF 0|FAIL|8.3s|IllegalArgumentException: invalid argument: found RESTORE at 0:7 expected something else, ';', statement, or end of input
+INFO DONE|sail|31 checks, 28 pass, 0 wrong, 3 fail
 
-job dml: DONE in 102.7s
-+--------------------------------------------+------+-------+-------------------------------------------------------------------------------------------------------------------------+
-|feature                                     |status|seconds|detail                                                                                                                   |
-+--------------------------------------------+------+-------+-------------------------------------------------------------------------------------------------------------------------+
-|insert_values                               |PASS  |4.0    |                                                                                                                         |
-|insert_select                               |PASS  |1.9    |                                                                                                                         |
-|insert_overwrite                            |PASS  |2.2    |                                                                                                                         |
-|delete_where                                |PASS  |2.4    |                                                                                                                         |
-|update_where                                |PASS  |2.2    |                                                                                                                         |
-|merge_upsert (UPDATE SET * / INSERT *)      |PASS  |2.4    |                                                                                                                         |
-|merge_conditional_delete                    |PASS  |2.5    |                                                                                                                         |
-|merge_not_matched_by_source_delete          |PASS  |2.3    |                                                                                                                         |
-|merge_not_matched_by_source_update          |PASS  |2.2    |                                                                                                                         |
-|truncate                                    |PASS  |1.9    |                                                                                                                         |
-|df.write append saveAsTable                 |PASS  |1.9    |                                                                                                                         |
-|df.write.insertInto                         |PASS  |2.0    |                                                                                                                         |
-|df.write.insertInto overwrite               |PASS  |2.2    |                                                                                                                         |
-|writeTo.append                              |PASS  |2.0    |                                                                                                                         |
-|writeTo.overwrite(condition)                |PASS  |2.5    |                                                                                                                         |
-|writeTo.overwritePartitions                 |PASS  |4.0    |                                                                                                                         |
-|INSERT OVERWRITE dynamic partition          |PASS  |4.1    |                                                                                                                         |
-|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS  |2.1    |                                                                                                                         |
-|CTAS USING delta                            |PASS  |1.1    |                                                                                                                         |
-|ALTER TABLE ADD COLUMNS                     |PASS  |3.0    |                                                                                                                         |
-|ALTER TABLE RENAME COLUMN (columnMapping)   |PASS  |2.7    |                                                                                                                         |
-|ALTER TABLE DROP COLUMN (columnMapping)     |PASS  |2.8    |                                                                                                                         |
-|ALTER TABLE RENAME TO                       |PASS  |1.2    |                                                                                                                         |
-|append with mergeSchema                     |PASS  |2.2    |                                                                                                                         |
-|CREATE VIEW (persistent)                    |PASS  |1.5    |                                                                                                                         |
-|DROP TABLE                                  |PASS  |0.8    |                                                                                                                         |
-|DESCRIBE HISTORY                            |PASS  |8.5    |                                                                                                                         |
-|time travel TIMESTAMP AS OF (SQL)           |PASS  |8.9    |                                                                                                                         |
-|time travel VERSION AS OF 0 (SQL)           |PASS  |8.2    |                                                                                                                         |
-|time travel versionAsOf read option         |PASS  |8.1    |                                                                                                                         |
-|RESTORE TABLE TO VERSION AS OF 0            |FAIL  |8.1    |IllegalArgumentException: invalid argument: found RESTORE at 0:7 expected something else, ';', statement, or end of input|
-+--------------------------------------------+------+-------+-------------------------------------------------------------------------------------------------------------------------+
+job dml: DONE in 102.4s
++--------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|feature                                     |status|seconds|detail                                                                                                                                                                                                                                                                                               |
++--------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|insert_values                               |PASS  |2.9    |                                                                                                                                                                                                                                                                                                     |
+|insert_select                               |PASS  |2.4    |                                                                                                                                                                                                                                                                                                     |
+|insert_overwrite                            |PASS  |2.4    |                                                                                                                                                                                                                                                                                                     |
+|delete_where                                |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|update_where                                |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|merge_upsert (UPDATE SET * / INSERT *)      |PASS  |3.4    |                                                                                                                                                                                                                                                                                                     |
+|merge_conditional_delete                    |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|merge_not_matched_by_source_delete          |PASS  |2.6    |                                                                                                                                                                                                                                                                                                     |
+|merge_not_matched_by_source_update          |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|truncate                                    |PASS  |2.3    |                                                                                                                                                                                                                                                                                                     |
+|df.write append saveAsTable                 |PASS  |2.3    |                                                                                                                                                                                                                                                                                                     |
+|df.write.insertInto                         |PASS  |2.3    |                                                                                                                                                                                                                                                                                                     |
+|df.write.insertInto overwrite               |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|writeTo.append                              |PASS  |2.3    |                                                                                                                                                                                                                                                                                                     |
+|writeTo.overwrite(condition)                |PASS  |2.7    |                                                                                                                                                                                                                                                                                                     |
+|writeTo.overwritePartitions                 |FAIL  |1.4    |AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dml/T_SAIL_15/                                                                                                      |
+|INSERT OVERWRITE dynamic partition          |FAIL  |1.2    |AnalysisException: error in DataFusion: Error during planning: Delta table already exists at abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/dml/T_SAIL_16 with different partition columns: existing [], declared ["name"]|
+|CREATE TABLE USING delta PARTITIONED BY (dt)|PASS  |2.3    |                                                                                                                                                                                                                                                                                                     |
+|CTAS USING delta                            |PASS  |1.4    |                                                                                                                                                                                                                                                                                                     |
+|ALTER TABLE ADD COLUMNS                     |PASS  |2.9    |                                                                                                                                                                                                                                                                                                     |
+|ALTER TABLE RENAME COLUMN (columnMapping)   |PASS  |2.6    |                                                                                                                                                                                                                                                                                                     |
+|ALTER TABLE DROP COLUMN (columnMapping)     |PASS  |2.5    |                                                                                                                                                                                                                                                                                                     |
+|ALTER TABLE RENAME TO                       |PASS  |1.3    |                                                                                                                                                                                                                                                                                                     |
+|append with mergeSchema                     |PASS  |2.2    |                                                                                                                                                                                                                                                                                                     |
+|CREATE VIEW (persistent)                    |PASS  |1.6    |                                                                                                                                                                                                                                                                                                     |
+|DROP TABLE                                  |PASS  |1.0    |                                                                                                                                                                                                                                                                                                     |
+|DESCRIBE HISTORY                            |PASS  |8.5    |                                                                                                                                                                                                                                                                                                     |
+|time travel TIMESTAMP AS OF (SQL)           |PASS  |8.7    |                                                                                                                                                                                                                                                                                                     |
+|time travel VERSION AS OF 0 (SQL)           |PASS  |8.5    |                                                                                                                                                                                                                                                                                                     |
+|time travel versionAsOf read option         |PASS  |8.5    |                                                                                                                                                                                                                                                                                                     |
+|RESTORE TABLE TO VERSION AS OF 0            |FAIL  |8.3    |IllegalArgumentException: invalid argument: found RESTORE at 0:7 expected something else, ';', statement, or end of input                                                                                                                                                                            |
++--------------------------------------------+------+-------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 

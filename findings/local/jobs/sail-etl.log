@@ -1,23 +1,9 @@
-sail: storage token valid until 16:10:50Z (no refresh: OneLake calls fail after that)
-sail: attached 58 Delta table(s) from OneLake Tables/
-2026-12-16T15:11:50Z sail: sc://localhost:39623 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:17:23Z (no refresh: OneLake calls fail after that)
+sail: attached 61 Delta table(s) from OneLake Tables/
+2026-12-16T15:18:19Z sail: sc://localhost:36807 | client pyspark 4.3.0 | engine 0.8.0
 job etl: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/etl/data --schema spark_demo
 INFO EXTRACT|orders_raw=3067 customers_raw=586 products=20 fx=3
 INFO CLEAN|orders=2972 rejects=28
-INFO LOAD|dim_customer=300 fct_orders=2972 agg_daily_country=9
 
-job etl: DONE in 9.0s
-+----------+-------+------+-----------+---------+
-|order_date|country|orders|revenue_usd|customers|
-+----------+-------+------+-----------+---------+
-|2026-09-01|AU     |483   |265787.87  |138      |
-|2026-09-01|NZ     |301   |165620.61  |83       |
-|2026-09-01|US     |210   |126631.85  |68       |
-|2026-09-02|AU     |471   |280042.91  |142      |
-|2026-09-02|NZ     |278   |171085.78  |82       |
-|2026-09-02|US     |235   |129637.42  |72       |
-|2026-09-03|AU     |470   |278126.85  |138      |
-|2026-09-03|NZ     |270   |152548.77  |80       |
-|2026-09-03|US     |254   |143208.97  |70       |
-+----------+-------+------+-----------+---------+
-
+job etl: FAILED AnalysisException: Delta table already exists at path: abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Tables/spark_demo/ETL_DIM_CUSTOMER/
+  at etl.py:125: dim_customer.write.format(FMT).saveAsTable("ETL_DIM_CUSTOMER") in 0.2s

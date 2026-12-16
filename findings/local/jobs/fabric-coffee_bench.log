@@ -1,47 +1,47 @@
 upload jobs/coffee/data -> Files/raw/coffee: 0 file(s) sent
-2026-12-16T13:16:55Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+2026-12-16T15:30:36Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
 job coffee_bench: --sql abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/coffee/coffee_sql/queries.sql --schema coffee --format delta
 INFO PARSED|18 queries: Q00,Q01,Q02,Q03,Q04,Q05,Q06,Q07,Q08,Q09,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q17
-INFO QUERY|Q00|OK|3.05s|rows=1|select|
-INFO QUERY|Q01|OK|26.48s|rows=2924|select|
-INFO QUERY|Q02|OK|13.74s|rows=312|select|
-INFO QUERY|Q03|OK|5.43s|rows=12|select|
-INFO QUERY|Q04|OK|13.11s|rows=9503|select|
-INFO QUERY|Q05|OK|10.43s|rows=2924|select|
-INFO QUERY|Q06|OK|27.99s|rows=96|spark.sql CTAS USING delta|
-INFO QUERY|Q07|OK|9.83s|rows=4|select|
-INFO QUERY|Q08|OK|10.30s|rows=96|select|
-INFO QUERY|Q09|OK|10.17s|rows=2924|select|
-INFO QUERY|Q10|OK|26.82s|rows=2924|spark.sql CTAS USING delta|
-INFO QUERY|Q11|OK|10.18s|rows=48|select|
-INFO QUERY|Q12|OK|7.80s|rows=24|select|
-INFO QUERY|Q13|OK|5.75s|rows=12|select|
-INFO QUERY|Q14|OK|9.86s|rows=48|select|
-INFO QUERY|Q15|OK|39.99s|rows=104000|spark.sql CTAS USING delta|
-INFO QUERY|Q16|OK|21.58s|rows=36|select|
-INFO QUERY|Q17|OK|9.89s|rows=4|select|
+INFO QUERY|Q00|OK|3.43s|rows=1|select|
+INFO QUERY|Q01|OK|29.77s|rows=2924|select|
+INFO QUERY|Q02|OK|8.93s|rows=312|select|
+INFO QUERY|Q03|OK|8.25s|rows=12|select|
+INFO QUERY|Q04|OK|10.79s|rows=9503|select|
+INFO QUERY|Q05|OK|10.69s|rows=2924|select|
+INFO QUERY|Q06|OK|29.79s|rows=96|spark.sql CTAS USING delta|
+INFO QUERY|Q07|OK|10.10s|rows=4|select|
+INFO QUERY|Q08|OK|10.22s|rows=96|select|
+INFO QUERY|Q09|OK|10.76s|rows=2924|select|
+INFO QUERY|Q10|OK|26.93s|rows=2924|spark.sql CTAS USING delta|
+INFO QUERY|Q11|OK|8.04s|rows=48|select|
+INFO QUERY|Q12|OK|6.24s|rows=24|select|
+INFO QUERY|Q13|OK|7.61s|rows=12|select|
+INFO QUERY|Q14|OK|12.38s|rows=48|select|
+INFO QUERY|Q15|OK|27.73s|rows=104000|spark.sql CTAS USING delta|
+INFO QUERY|Q16|OK|22.33s|rows=36|select|
+INFO QUERY|Q17|OK|10.23s|rows=4|select|
 
-job coffee_bench: DONE in 283.5s
+job coffee_bench: DONE in 278.9s
 +-----+------+-------+---------+--------------------------+-----+
 |query|status|seconds|row_count|how                       |error|
 +-----+------+-------+---------+--------------------------+-----+
-|Q14  |OK    |9.86   |48       |select                    |     |
-|Q15  |OK    |39.99  |104000   |spark.sql CTAS USING delta|     |
-|Q16  |OK    |21.58  |36       |select                    |     |
-|Q17  |OK    |9.89   |4        |select                    |     |
-|Q10  |OK    |26.82  |2924     |spark.sql CTAS USING delta|     |
-|Q11  |OK    |10.18  |48       |select                    |     |
-|Q06  |OK    |27.99  |96       |spark.sql CTAS USING delta|     |
-|Q07  |OK    |9.83   |4        |select                    |     |
-|Q04  |OK    |13.11  |9503     |select                    |     |
-|Q05  |OK    |10.43  |2924     |select                    |     |
-|Q08  |OK    |10.3   |96       |select                    |     |
-|Q09  |OK    |10.17  |2924     |select                    |     |
-|Q00  |OK    |3.05   |1        |select                    |     |
-|Q01  |OK    |26.48  |2924     |select                    |     |
-|Q02  |OK    |13.74  |312      |select                    |     |
-|Q03  |OK    |5.43   |12       |select                    |     |
-|Q12  |OK    |7.8    |24       |select                    |     |
-|Q13  |OK    |5.75   |12       |select                    |     |
+|Q14  |OK    |12.38  |48       |select                    |     |
+|Q15  |OK    |27.73  |104000   |spark.sql CTAS USING delta|     |
+|Q16  |OK    |22.33  |36       |select                    |     |
+|Q17  |OK    |10.23  |4        |select                    |     |
+|Q10  |OK    |26.93  |2924     |spark.sql CTAS USING delta|     |
+|Q11  |OK    |8.04   |48       |select                    |     |
+|Q06  |OK    |29.79  |96       |spark.sql CTAS USING delta|     |
+|Q07  |OK    |10.1   |4        |select                    |     |
+|Q04  |OK    |10.79  |9503     |select                    |     |
+|Q05  |OK    |10.69  |2924     |select                    |     |
+|Q08  |OK    |10.22  |96       |select                    |     |
+|Q09  |OK    |10.76  |2924     |select                    |     |
+|Q00  |OK    |3.43   |1        |select                    |     |
+|Q01  |OK    |29.77  |2924     |select                    |     |
+|Q02  |OK    |8.93   |312      |select                    |     |
+|Q03  |OK    |8.25   |12       |select                    |     |
+|Q12  |OK    |6.24   |24       |select                    |     |
+|Q13  |OK    |7.61   |12       |select                    |     |
 +-----+------+-------+---------+--------------------------+-----+
 

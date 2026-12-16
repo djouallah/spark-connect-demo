@@ -1,71 +1,64 @@
-sail: storage token valid until 15:06:39Z (no refresh: OneLake calls fail after that)
-2026-12-16T14:06:53Z sail: sc://localhost:34363 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 16:17:23Z (no refresh: OneLake calls fail after that)
+sail: attached 98 Delta table(s) from OneLake Tables/
+2026-12-16T15:24:28Z sail: sc://localhost:41769 | client pyspark 4.3.0 | engine 0.8.0
 job tpch: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/sf1 --schema tpch_sf1 --sql /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/tpch_sql/tpch.sql
-INFO CHECK|lineitem|missing -> load
-INFO CHECK|orders|missing -> load
-INFO CHECK|partsupp|missing -> load
-INFO CHECK|part|missing -> load
-INFO CHECK|customer|missing -> load
-INFO CHECK|nation|missing -> load
-INFO CHECK|region|missing -> load
-INFO CHECK|supplier|missing -> load
-INFO LOAD|lineitem|rows=6001215|load 4.84s
-INFO LOAD|orders|rows=1500000|load 1.60s
-INFO LOAD|partsupp|rows=800000|load 1.88s
-INFO LOAD|part|rows=200000|load 1.01s
-INFO LOAD|customer|rows=150000|load 1.06s
-INFO LOAD|nation|rows=25|load 0.47s
-INFO LOAD|region|rows=5|load 1.29s
-INFO LOAD|supplier|rows=10000|load 0.65s
-INFO QUERY|Q01|OK|0.62s|rows=4|
-INFO QUERY|Q02|OK|1.67s|rows=10|
-INFO QUERY|Q03|OK|0.91s|rows=10|
-INFO QUERY|Q04|OK|0.49s|rows=5|
-INFO QUERY|Q05|OK|1.93s|rows=5|
-INFO QUERY|Q06|OK|0.64s|rows=1|
-INFO QUERY|Q07|OK|1.70s|rows=9|
-INFO QUERY|Q08|OK|1.48s|rows=2|
-INFO QUERY|Q09|OK|1.41s|rows=175|
-INFO QUERY|Q10|OK|0.97s|rows=20|
-INFO QUERY|Q11|OK|1.01s|rows=1048|
-INFO QUERY|Q12|OK|0.56s|rows=2|
-INFO QUERY|Q13|OK|0.47s|rows=42|
-INFO QUERY|Q14|OK|0.52s|rows=1|
-INFO QUERY|Q15|OK|0.57s|rows=1|
-INFO QUERY|Q16|OK|0.53s|rows=18314|
-INFO QUERY|Q17|OK|0.77s|rows=1|
-INFO QUERY|Q18|OK|1.12s|rows=57|
-INFO QUERY|Q19|OK|0.62s|rows=1|
-INFO QUERY|Q20|OK|0.99s|rows=186|
-INFO QUERY|Q21|OK|1.29s|rows=100|
-INFO QUERY|Q22|OK|0.46s|rows=7|
-INFO DONE|sf=1|loaded 8 tables, skipped 0|22/22 ok|total query s=20.7
+INFO CHECK|lineitem|already loaded, 6,001,215 rows -> skip
+INFO CHECK|orders|already loaded, 1,500,000 rows -> skip
+INFO CHECK|partsupp|already loaded, 800,000 rows -> skip
+INFO CHECK|part|already loaded, 200,000 rows -> skip
+INFO CHECK|customer|already loaded, 150,000 rows -> skip
+INFO CHECK|nation|already loaded, 25 rows -> skip
+INFO CHECK|region|already loaded, 5 rows -> skip
+INFO CHECK|supplier|already loaded, 10,000 rows -> skip
+INFO QUERY|Q01|OK|2.16s|rows=4|
+INFO QUERY|Q02|OK|3.20s|rows=10|
+INFO QUERY|Q03|OK|1.80s|rows=10|
+INFO QUERY|Q04|OK|0.91s|rows=5|
+INFO QUERY|Q05|OK|2.15s|rows=5|
+INFO QUERY|Q06|OK|0.52s|rows=1|
+INFO QUERY|Q07|OK|1.92s|rows=9|
+INFO QUERY|Q08|OK|3.37s|rows=2|
+INFO QUERY|Q09|OK|2.35s|rows=175|
+INFO QUERY|Q10|OK|1.64s|rows=20|
+INFO QUERY|Q11|OK|1.27s|rows=1048|
+INFO QUERY|Q12|OK|1.02s|rows=2|
+INFO QUERY|Q13|OK|0.82s|rows=42|
+INFO QUERY|Q14|OK|0.98s|rows=1|
+INFO QUERY|Q15|OK|0.93s|rows=1|
+INFO QUERY|Q16|OK|0.97s|rows=18314|
+INFO QUERY|Q17|OK|1.18s|rows=1|
+INFO QUERY|Q18|OK|1.41s|rows=57|
+INFO QUERY|Q19|OK|1.15s|rows=1|
+INFO QUERY|Q20|OK|1.98s|rows=186|
+INFO QUERY|Q21|OK|2.04s|rows=100|
+INFO QUERY|Q22|OK|0.95s|rows=7|
+INFO DONE|sf=1|loaded 0 tables, skipped 8|22/22 ok|total query s=34.7
 
-job tpch: DONE in 34.5s
+job tpch: DONE in 38.0s
 +-----+------+-------+---------+-----+
 |query|status|seconds|row_count|error|
 +-----+------+-------+---------+-----+
-|Q01  |OK    |0.62   |4        |     |
-|Q02  |OK    |1.67   |10       |     |
-|Q03  |OK    |0.91   |10       |     |
-|Q04  |OK    |0.49   |5        |     |
-|Q05  |OK    |1.93   |5        |     |
-|Q06  |OK    |0.64   |1        |     |
-|Q07  |OK    |1.7    |9        |     |
-|Q08  |OK    |1.48   |2        |     |
-|Q09  |OK    |1.41   |175      |     |
-|Q10  |OK    |0.97   |20       |     |
-|Q11  |OK    |1.01   |1048     |     |
-|Q12  |OK    |0.56   |2        |     |
-|Q13  |OK    |0.47   |42       |     |
-|Q14  |OK    |0.52   |1        |     |
-|Q15  |OK    |0.57   |1        |     |
-|Q16  |OK    |0.53   |18314    |     |
-|Q17  |OK    |0.77   |1        |     |
-|Q18  |OK    |1.12   |57       |     |
-|Q19  |OK    |0.62   |1        |     |
-|Q20  |OK    |0.99   |186      |     |
-|Q21  |OK    |1.29   |100      |     |
-|Q22  |OK    |0.46   |7        |     |
+|Q01  |OK    |2.16   |4        |     |
+|Q02  |OK    |3.2    |10       |     |
+|Q03  |OK    |1.8    |10       |     |
+|Q04  |OK    |0.91   |5        |     |
+|Q05  |OK    |2.15   |5        |     |
+|Q06  |OK    |0.52   |1        |     |
+|Q07  |OK    |1.92   |9        |     |
+|Q08  |OK    |3.37   |2        |     |
+|Q09  |OK    |2.35   |175      |     |
+|Q10  |OK    |1.64   |20       |     |
+|Q11  |OK    |1.27   |1048     |     |
+|Q12  |OK    |1.02   |2        |     |
+|Q13  |OK    |0.82   |42       |     |
+|Q14  |OK    |0.98   |1        |     |
+|Q15  |OK    |0.93   |1        |     |
+|Q16  |OK    |0.97   |18314    |     |
+|Q17  |OK    |1.18   |1        |     |
+|Q18  |OK    |1.41   |57       |     |
+|Q19  |OK    |1.15   |1        |     |
+|Q20  |OK    |1.98   |186      |     |
+|Q21  |OK    |2.04   |100      |     |
+|Q22  |OK    |0.95   |7        |     |
 +-----+------+-------+---------+-----+
 

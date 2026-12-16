@@ -1,5 +1,5 @@
-upload jobs/coffee/data -> Files/raw/coffee: 4 file(s) sent
-2026-12-16T13:10:54Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+upload jobs/coffee/data -> Files/raw/coffee: 0 file(s) sent
+2026-12-16T15:25:10Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
 job coffee_gen: --raw abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/coffee/coffee_dims --schema coffee --format delta
 INFO NAMING|spark.sql CREATE SCHEMA|OK|[]
 INFO NAMING|write coffee.DIM_LOCATIONS|OK|None
@@ -14,16 +14,16 @@ INFO NAMING|catalog.setCurrentDatabase('coffee')|OK|None
 INFO NAMING|currentDatabase after setCurrentDatabase|OK|mimtest.test.coffee
 INFO NAMING|read 1-part DIM_LOCATIONS|OK|1000
 INFO NAMING|spark.sql 1-part SELECT|OK|26
-INFO NAMING|catalog.listTables('coffee')|OK|['dim_locations', 'dim_products']
+INFO NAMING|catalog.listTables('coffee')|OK|['dim_locations', 'dim_products', 'fact_sales', 'factsbase', 'query06', 'query10', 'query15', 'timings_spark']
 INFO DIMS|locations=1000 products=26 orders_param=10000000
-INFO QUARTER|2023-01-01..2023-03-31|16.3s
-INFO QUARTER|2023-04-01..2023-06-30|58.3s
-INFO QUARTER|2023-07-01..2023-09-30|18.2s
-INFO QUARTER|2023-10-01..2023-12-31|20.1s
-INFO QUARTER|2024-01-01..2024-03-31|18.6s
-INFO QUARTER|2024-04-01..2024-06-30|21.3s
-INFO QUARTER|2024-07-01..2024-09-30|20.2s
-INFO QUARTER|2024-10-01..2024-12-31|19.8s
-INFO FACT|FACT_SALES rows=14420675|43.5s
+INFO QUARTER|2023-01-01..2023-03-31|18.5s
+INFO QUARTER|2023-04-01..2023-06-30|16.8s
+INFO QUARTER|2023-07-01..2023-09-30|23.4s
+INFO QUARTER|2023-10-01..2023-12-31|14.1s
+INFO QUARTER|2024-01-01..2024-03-31|18.0s
+INFO QUARTER|2024-04-01..2024-06-30|20.6s
+INFO QUARTER|2024-07-01..2024-09-30|19.4s
+INFO QUARTER|2024-10-01..2024-12-31|21.4s
+INFO FACT|FACT_SALES rows=14420675|43.3s
 
-job coffee_gen: DONE in 339.7s
+job coffee_gen: DONE in 302.4s
