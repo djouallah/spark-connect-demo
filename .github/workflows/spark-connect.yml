@@ -87,6 +87,11 @@ jobs:
             done
           else
             for j in $JOBS_INPUT; do
+              # tpch reads local parquet that tpch_gen writes; CI starts from a clean checkout.
+              if [ "$j" = "tpch" ] && [ ! -d jobs/tpch/data/sf1/lineitem ]; then
+                echo "=== SAIL: tpch_gen ==="
+                python run.py sail tpch_gen
+              fi
               echo "=== SAIL: $j ==="
               python run.py sail "$j"
             done
