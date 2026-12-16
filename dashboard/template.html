@@ -204,9 +204,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .sqlwrap pre { width: 100%; height: 100%; }
 
 /* how to */
-#howto.view.on { grid-template-columns: 1fr 1.1fr; }
-#howto pre { flex: 1; min-height: 0; border-left: 3px solid color-mix(in srgb, var(--k-fab) 70%, transparent); }
-.how { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+#howto.view.on { grid-template-columns: 1fr; }
+#howto pre { flex: 1; min-height: 0; font-size: 14px; border-left: 3px solid color-mix(in srgb, var(--k-fab) 70%, transparent); }
 
 /* dml */
 #dml.view.on { grid-template-columns: 1.55fr 0.85fr; }
@@ -640,19 +639,9 @@ showView(location.hash.slice(1) || "overview");
 (function renderHowto() {
   const h = DATA.howto;
   document.getElementById("howto").innerHTML = `
-    <div class="col">
-      <div class="card" style="flex:none">
-        <div class="bar"><h2>How Spark Connect to Fabric works</h2></div>
-        <ol class="how">${h.how.map(s => `<li>${s}</li>`).join("")}</ol>
-      </div>
-      <div class="card" style="flex:1">
-        <div class="bar"><h2>Install &amp; run</h2><span class="sub">Windows PowerShell</span></div>
-        <pre><code>${esc(h.install)}</code></pre>
-      </div>
-    </div>
     <div class="card">
       <div class="bar">
-        <h2>Example</h2>
+        <h2>Fabric Spark Connect quickstart</h2>
         <a class="sub mono" href="${esc(h.repo)}/${esc(h.example_file)}" target="_blank">${esc(h.example_file)} ↗ · run in CI</a>
       </div>
       <pre><code>${esc(h.example)}</code></pre>
