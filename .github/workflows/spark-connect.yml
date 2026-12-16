@@ -372,3 +372,73 @@ jobs:
             findings/local/jobs/fabric-*.log
             findings/local/fabric.csv
           if-no-files-found: ignore
+
+  dashboard:
+    needs: [sail, fabric]
+    if: ${{ always() && (needs.sail.result == 'success' || needs.sail.result == 'failure' || needs.fabric.result == 'success' || needs.fabric.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Download this run's Sail and Fabric logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-logs"
+          path: ${{ runner.temp }}/logs
+          merge-multiple: true
+
+      - name: Persist refreshed logs for the next partial run
+        env:
+          LOGS: ${{ runner.temp }}/logs
+        run: |
+          # Artifacts also hold unchanged files from this run's checkout; copy only what the run rewrote.
+          if [ -d "$LOGS" ]; then
+            (cd "$LOGS" && find . -type f) | while read -r f; do
+              rel="findings/local/${f#./}"
+              if ! git show "${GITHUB_SHA}:${rel}" 2>/dev/null | cmp -s - "$LOGS/$f"; then
+                mkdir -p "$(dirname "$rel")"
+                cp "$LOGS/$f" "$rel"
+                echo "updated $rel"
+              fi
+            done
+          fi
+          git add findings/local
+          if git diff --cached --quiet; then
+            echo "No result changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh dashboard results from Spark Connect run ${GITHUB_RUN_ID}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Build static dashboard
+        run: python dashboard/build.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
