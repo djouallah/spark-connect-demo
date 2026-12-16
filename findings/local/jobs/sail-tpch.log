@@ -1,5 +1,5 @@
-sail: storage token valid until 14:48:57Z (no refresh: OneLake calls fail after that)
-2026-12-16T13:48:59Z sail: sc://localhost:38031 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 15:06:39Z (no refresh: OneLake calls fail after that)
+2026-12-16T14:06:53Z sail: sc://localhost:34363 | client pyspark 4.3.0 | engine 0.8.0
 job tpch: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/sf1 --schema tpch_sf1 --sql /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/tpch_sql/tpch.sql
 INFO CHECK|lineitem|missing -> load
 INFO CHECK|orders|missing -> load
@@ -9,63 +9,63 @@ INFO CHECK|customer|missing -> load
 INFO CHECK|nation|missing -> load
 INFO CHECK|region|missing -> load
 INFO CHECK|supplier|missing -> load
-INFO LOAD|lineitem|rows=0|load 2.74s
-INFO LOAD|orders|rows=0|load 1.12s
-INFO LOAD|partsupp|rows=0|load 1.09s
-INFO LOAD|part|rows=0|load 1.15s
-INFO LOAD|customer|rows=0|load 1.08s
-INFO LOAD|nation|rows=0|load 1.09s
-INFO LOAD|region|rows=0|load 1.11s
-INFO LOAD|supplier|rows=0|load 1.12s
-INFO QUERY|Q01|FAIL|0.27s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q02|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("p"), Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q03|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("c"), Identifier("c_custkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q04|FAIL|0.28s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q05|FAIL|0.55s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q06|FAIL|0.27s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q07|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("s"), Identifier("s_suppkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q08|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q09|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("p_name")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q10|FAIL|0.56s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q11|FAIL|0.56s|rows=-1|AnalysisException: attribute ObjectName([Identifier("ps"), Identifier("ps_suppkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q12|FAIL|0.56s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_orderkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q13|FAIL|0.55s|rows=-1|AnalysisException: attribute ObjectName([Identifier("o_comment")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q14|FAIL|0.61s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l_partkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q15|FAIL|0.30s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q16|FAIL|0.56s|rows=-1|AnalysisException: attribute ObjectName([Identifier("p"), Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q17|FAIL|0.28s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l"), Identifier("l_partkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q18|FAIL|0.56s|rows=-1|AnalysisException: attribute ObjectName([Identifier("c"), Identifier("c_custkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q19|FAIL|0.57s|rows=-1|AnalysisException: attribute ObjectName([Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q20|FAIL|0.27s|rows=-1|AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q21|FAIL|0.54s|rows=-1|AnalysisException: attribute ObjectName([Identifier("s"), Identifier("s_suppkey")]) is missing from the schema: cannot resolve attribute
-INFO QUERY|Q22|FAIL|0.27s|rows=-1|AnalysisException: attribute ObjectName([Identifier("c_acctbal")]) is missing from the schema: cannot resolve attribute
-INFO DONE|sf=1|loaded 8 tables, skipped 0|0/22 ok|total query s=10.3
+INFO LOAD|lineitem|rows=6001215|load 4.84s
+INFO LOAD|orders|rows=1500000|load 1.60s
+INFO LOAD|partsupp|rows=800000|load 1.88s
+INFO LOAD|part|rows=200000|load 1.01s
+INFO LOAD|customer|rows=150000|load 1.06s
+INFO LOAD|nation|rows=25|load 0.47s
+INFO LOAD|region|rows=5|load 1.29s
+INFO LOAD|supplier|rows=10000|load 0.65s
+INFO QUERY|Q01|OK|0.62s|rows=4|
+INFO QUERY|Q02|OK|1.67s|rows=10|
+INFO QUERY|Q03|OK|0.91s|rows=10|
+INFO QUERY|Q04|OK|0.49s|rows=5|
+INFO QUERY|Q05|OK|1.93s|rows=5|
+INFO QUERY|Q06|OK|0.64s|rows=1|
+INFO QUERY|Q07|OK|1.70s|rows=9|
+INFO QUERY|Q08|OK|1.48s|rows=2|
+INFO QUERY|Q09|OK|1.41s|rows=175|
+INFO QUERY|Q10|OK|0.97s|rows=20|
+INFO QUERY|Q11|OK|1.01s|rows=1048|
+INFO QUERY|Q12|OK|0.56s|rows=2|
+INFO QUERY|Q13|OK|0.47s|rows=42|
+INFO QUERY|Q14|OK|0.52s|rows=1|
+INFO QUERY|Q15|OK|0.57s|rows=1|
+INFO QUERY|Q16|OK|0.53s|rows=18314|
+INFO QUERY|Q17|OK|0.77s|rows=1|
+INFO QUERY|Q18|OK|1.12s|rows=57|
+INFO QUERY|Q19|OK|0.62s|rows=1|
+INFO QUERY|Q20|OK|0.99s|rows=186|
+INFO QUERY|Q21|OK|1.29s|rows=100|
+INFO QUERY|Q22|OK|0.46s|rows=7|
+INFO DONE|sf=1|loaded 8 tables, skipped 0|22/22 ok|total query s=20.7
 
-job tpch: DONE in 22.5s
-+-----+------+-------+---------+------------------------------------------------------------------------------------------------------------------------------------------+
-|query|status|seconds|row_count|error                                                                                                                                     |
-+-----+------+-------+---------+------------------------------------------------------------------------------------------------------------------------------------------+
-|Q01  |FAIL  |0.27   |-1       |AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute                  |
-|Q02  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("p"), Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute  |
-|Q03  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("c"), Identifier("c_custkey")]) is missing from the schema: cannot resolve attribute  |
-|Q04  |FAIL  |0.28   |-1       |AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute                 |
-|Q05  |FAIL  |0.55   |-1       |AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute                 |
-|Q06  |FAIL  |0.27   |-1       |AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute                  |
-|Q07  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("s"), Identifier("s_suppkey")]) is missing from the schema: cannot resolve attribute  |
-|Q08  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute                 |
-|Q09  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("p_name")]) is missing from the schema: cannot resolve attribute                      |
-|Q10  |FAIL  |0.56   |-1       |AnalysisException: attribute ObjectName([Identifier("o_orderdate")]) is missing from the schema: cannot resolve attribute                 |
-|Q11  |FAIL  |0.56   |-1       |AnalysisException: attribute ObjectName([Identifier("ps"), Identifier("ps_suppkey")]) is missing from the schema: cannot resolve attribute|
-|Q12  |FAIL  |0.56   |-1       |AnalysisException: attribute ObjectName([Identifier("o_orderkey")]) is missing from the schema: cannot resolve attribute                  |
-|Q13  |FAIL  |0.55   |-1       |AnalysisException: attribute ObjectName([Identifier("o_comment")]) is missing from the schema: cannot resolve attribute                   |
-|Q14  |FAIL  |0.61   |-1       |AnalysisException: attribute ObjectName([Identifier("l_partkey")]) is missing from the schema: cannot resolve attribute                   |
-|Q15  |FAIL  |0.3    |-1       |AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute                  |
-|Q16  |FAIL  |0.56   |-1       |AnalysisException: attribute ObjectName([Identifier("p"), Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute  |
-|Q17  |FAIL  |0.28   |-1       |AnalysisException: attribute ObjectName([Identifier("l"), Identifier("l_partkey")]) is missing from the schema: cannot resolve attribute  |
-|Q18  |FAIL  |0.56   |-1       |AnalysisException: attribute ObjectName([Identifier("c"), Identifier("c_custkey")]) is missing from the schema: cannot resolve attribute  |
-|Q19  |FAIL  |0.57   |-1       |AnalysisException: attribute ObjectName([Identifier("p_partkey")]) is missing from the schema: cannot resolve attribute                   |
-|Q20  |FAIL  |0.27   |-1       |AnalysisException: attribute ObjectName([Identifier("l_shipdate")]) is missing from the schema: cannot resolve attribute                  |
-|Q21  |FAIL  |0.54   |-1       |AnalysisException: attribute ObjectName([Identifier("s"), Identifier("s_suppkey")]) is missing from the schema: cannot resolve attribute  |
-|Q22  |FAIL  |0.27   |-1       |AnalysisException: attribute ObjectName([Identifier("c_acctbal")]) is missing from the schema: cannot resolve attribute                   |
-+-----+------+-------+---------+------------------------------------------------------------------------------------------------------------------------------------------+
+job tpch: DONE in 34.5s
++-----+------+-------+---------+-----+
+|query|status|seconds|row_count|error|
++-----+------+-------+---------+-----+
+|Q01  |OK    |0.62   |4        |     |
+|Q02  |OK    |1.67   |10       |     |
+|Q03  |OK    |0.91   |10       |     |
+|Q04  |OK    |0.49   |5        |     |
+|Q05  |OK    |1.93   |5        |     |
+|Q06  |OK    |0.64   |1        |     |
+|Q07  |OK    |1.7    |9        |     |
+|Q08  |OK    |1.48   |2        |     |
+|Q09  |OK    |1.41   |175      |     |
+|Q10  |OK    |0.97   |20       |     |
+|Q11  |OK    |1.01   |1048     |     |
+|Q12  |OK    |0.56   |2        |     |
+|Q13  |OK    |0.47   |42       |     |
+|Q14  |OK    |0.52   |1        |     |
+|Q15  |OK    |0.57   |1        |     |
+|Q16  |OK    |0.53   |18314    |     |
+|Q17  |OK    |0.77   |1        |     |
+|Q18  |OK    |1.12   |57       |     |
+|Q19  |OK    |0.62   |1        |     |
+|Q20  |OK    |0.99   |186      |     |
+|Q21  |OK    |1.29   |100      |     |
+|Q22  |OK    |0.46   |7        |     |
++-----+------+-------+---------+-----+
 

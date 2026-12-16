@@ -1,16 +1,16 @@
-sail: storage token valid until 14:02:47Z (no refresh: OneLake calls fail after that)
-2026-12-16T13:05:31Z sail: sc://localhost:44991 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 15:06:40Z (no refresh: OneLake calls fail after that)
+2026-12-16T14:06:41Z sail: sc://localhost:40677 | client pyspark 4.3.0 | engine 0.8.0
 job tpch_gen: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/sf1
 INFO ENGINE|sail
 INFO CHECK|to generate: lineitem,orders,partsupp,part,customer,nation,region,supplier
-INFO GEN|lineitem|2 parts|gen 3.10s
-INFO GEN|orders|1 parts|gen 1.18s
-INFO GEN|partsupp|1 parts|gen 0.96s
-INFO GEN|part|1 parts|gen 0.92s
-INFO GEN|customer|1 parts|gen 0.87s
-INFO GEN|nation|1 parts|gen 0.80s
-INFO GEN|region|1 parts|gen 0.85s
-INFO GEN|supplier|1 parts|gen 0.80s
+INFO GEN|lineitem|2 parts|gen 3.50s
+INFO GEN|orders|1 parts|gen 1.39s
+INFO GEN|partsupp|1 parts|gen 1.12s
+INFO GEN|part|1 parts|gen 1.08s
+INFO GEN|customer|1 parts|gen 1.00s
+INFO GEN|nation|1 parts|gen 0.92s
+INFO GEN|region|1 parts|gen 0.92s
+INFO GEN|supplier|1 parts|gen 0.95s
 INFO DONE|sf=1|generated 8 tables into /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/tpch/data/sf1
 
-job tpch_gen: DONE in 9.5s
+job tpch_gen: DONE in 10.9s
