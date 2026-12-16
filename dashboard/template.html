@@ -151,18 +151,12 @@ th { font-weight: 650; color: var(--ink-2); font-size: 11px; background: var(--s
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* overview */
-#overview.view.on { grid-template-columns: 1.15fr 1fr; }
+#overview.view.on { grid-template-columns: 1fr; }
 .arch {
   background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 8px;
   flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
 }
-.arch img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-.istep-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.istep {
-  background: var(--sunken); border: 1px solid var(--line); border-radius: 10px;
-  padding: 8px 9px; display: flex; flex-direction: column; gap: 5px;
-}
-.istep p { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
+.arch img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .note {
   background: var(--note-bg); border: 1px solid color-mix(in srgb, var(--k-sail) 28%, transparent);
   border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--ink-2);
@@ -241,7 +235,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   html, body { height: auto; overflow: auto; }
   .kstrip { grid-template-columns: repeat(2, 1fr); }
   .view.on { grid-template-columns: 1fr !important; height: auto; }
-  .istep-grid, .dgrid { grid-template-columns: 1fr; }
+  .dgrid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -350,54 +344,13 @@ document.getElementById("kstrip").innerHTML = `
 showView(location.hash.slice(1) || "overview");
 
 (function renderOverview() {
-  const fails = (rows, key, ok) => rows.filter(r => r.status !== ok).map(r => `<code>${esc(r[key])}</code>`);
-  const summary = ep => {
-    const nb = DATA.notebook[ep].rows, etl = DATA.etl_check[ep], tp = DATA.tpch[ep], dm = DATA.dml[ep];
-    const parts = [
-      `${nb.filter(r => r.status === "PASS").length}/41 checks`,
-      `${etl.filter(r => r.status === "PASS").length}/15 ETL`,
-      ep === "fabric" ? `${coffeeFabOk}/18 Coffee queries` : null,
-      `${tp.filter(q => q.status === "OK").length}/22 TPC-H`,
-      `${dm.filter(r => r.status === "PASS").length}/31 Delta DML/DDL`,
-    ].filter(Boolean).join(", ");
-    const gaps = [...fails(tp, "query", "OK"), ...fails(dm, "feature", "PASS")];
-    return `${parts} PASS.` + (gaps.length ? ` Gaps: ${gaps.join(", ")}.` : " No gaps.");
-  };
-
-  const interop = DATA.shared_delta_interop.steps.map(st => `
-    <div class="istep">
-      <div class="bar">
-        <span class="chip ${st.engine.includes("Fabric") ? "match" : "info"}"><i>${st.step}</i>${esc(st.engine)}</span>
-      </div>
-      <p>${esc(st.action)}</p>
-    </div>
-  `).join("");
-
   document.getElementById("overview").innerHTML = `
-    <div class="col">
-      <div class="card" style="flex:1.25">
-        <div class="bar">
-          <h2>Spark Connect Architecture</h2>
-          <span class="sub">Same <code>pyspark-client 4.1.1</code> · Pure Python · No local JVM</span>
-        </div>
-        <div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>
+    <div class="card">
+      <div class="bar">
+        <h2>Spark Connect Architecture</h2>
+        <span class="sub">Same <code>pyspark-client 4.1.1</code> · Pure Python · No local JVM · Updated ${esc(DATA.generated_at)}</span>
       </div>
-      <div class="card" style="flex:0.75">
-        <div class="bar">
-          <h2>Shared Delta Table Interop (<code>${esc(DATA.shared_delta_interop.table)}</code>)</h2>
-          <a class="sub" href="${esc(DATA.shared_delta_interop.ci_run_url)}" target="_blank">CI Run #49466352039 ↗</a>
-        </div>
-        <div class="istep-grid">${interop}</div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card" style="flex:1">
-        <div class="bar"><h2>Key Findings</h2><span class="sub">Updated ${esc(DATA.generated_at)} · Click a box above to switch views</span></div>
-        <div class="note">
-          <b>Fabric Spark (Remote Server):</b> ${summary("fabric")}<br>
-          <b>LakeSail 0.8.0 (Local Server):</b> ${summary("sail")}
-        </div>
-      </div>
+      <div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>
     </div>
   `;
 })();
