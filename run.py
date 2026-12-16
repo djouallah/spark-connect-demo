@@ -9,7 +9,7 @@ Needs `az login` (sail, fabric) and the repo-root .env (see .env.example).
 """
 import argparse, logging, os, runpy, sys, time, traceback
 from pathlib import Path
-from connect import ROOT, connect              # also loads the repo-root .env
+from connect import ROOT, connect, sail_schema  # also loads the repo-root .env
 
 
 def local(p):
@@ -136,6 +136,9 @@ try:
           f"engine {info['engine']}\njob {name}: {' '.join(job_args)}")
 
     sys.argv = [str(job)] + job_args
+    if info.get("warehouse") and "--schema" in job_args:
+        # Tooling: place the job's schema at Tables/<schema> before the job's own CREATE SCHEMA (a no-op then).
+        sail_schema(spark, info["warehouse"], job_args[job_args.index("--schema") + 1])
     t0, status = time.time(), "DONE"
     try:
         runpy.run_path(str(job), init_globals={"spark": spark}, run_name="__main__")
