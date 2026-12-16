@@ -1,11 +1,11 @@
-sail: storage token valid until 12:42:58Z (no refresh: OneLake calls fail after that)
-2026-12-15T11:43:06Z sail: sc://localhost:46709 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 14:02:47Z (no refresh: OneLake calls fail after that)
+2026-12-16T13:02:54Z sail: sc://localhost:42761 | client pyspark 4.3.0 | engine 0.8.0
 job etl: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/etl/data --schema spark_demo
 INFO EXTRACT|orders_raw=3067 customers_raw=586 products=20 fx=3
 INFO CLEAN|orders=2972 rejects=28
 INFO LOAD|dim_customer=300 fct_orders=2972 agg_daily_country=9
 
-job etl: DONE in 9.4s
+job etl: DONE in 6.2s
 +----------+-------+------+-----------+---------+
 |order_date|country|orders|revenue_usd|customers|
 +----------+-------+------+-----------+---------+

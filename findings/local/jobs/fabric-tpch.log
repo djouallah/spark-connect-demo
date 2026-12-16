@@ -1,6 +1,6 @@
 upload jobs/tpch/data -> Files/raw/tpch: 0 file(s) sent
-2026-12-15T01:31:39Z fabric: lakehouse 6165a06e-90fb-4cc2-a6cf-dbec1f69626e | client fabric-spark-livy-connect 1.0.1.dev1 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
-job tpch: --raw abfss://450bf196-431f-463f-9316-2d1ce1da98db@onelake.dfs.fabric.microsoft.com/6165a06e-90fb-4cc2-a6cf-dbec1f69626e/Files/raw/tpch/sf1 --schema tpch_sf1 --sql abfss://450bf196-431f-463f-9316-2d1ce1da98db@onelake.dfs.fabric.microsoft.com/6165a06e-90fb-4cc2-a6cf-dbec1f69626e/Files/raw/tpch/tpch_sql/tpch.sql --format delta
+2026-12-16T13:37:30Z fabric: lakehouse b984b5b9-3541-40a9-ba6e-222310205917 | client fabric-spark-livy-connect 1.0.1.dev2 + microsoft-fabric-livy 0.1.0.dev2 + pyspark-client 4.1.1 | engine 4.1.1 c9df16047cb2570aec895cd4718f04025913e19f
+job tpch: --raw abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/tpch/sf1 --schema tpch_sf1 --sql abfss://cb9aee9a-e949-4a22-9738-a4630ab94177@onelake.dfs.fabric.microsoft.com/b984b5b9-3541-40a9-ba6e-222310205917/Files/raw/tpch/tpch_sql/tpch.sql --format delta
 INFO CHECK|lineitem|already loaded, 6,001,215 rows -> skip
 INFO CHECK|orders|already loaded, 1,500,000 rows -> skip
 INFO CHECK|partsupp|already loaded, 800,000 rows -> skip
@@ -9,28 +9,55 @@ INFO CHECK|customer|already loaded, 150,000 rows -> skip
 INFO CHECK|nation|already loaded, 25 rows -> skip
 INFO CHECK|region|already loaded, 5 rows -> skip
 INFO CHECK|supplier|already loaded, 10,000 rows -> skip
-INFO QUERY|Q01|OK|13.37s|rows=4|
-INFO QUERY|Q02|OK|16.01s|rows=10|
-INFO QUERY|Q03|OK|20.14s|rows=10|
-INFO QUERY|Q04|OK|8.21s|rows=5|
-INFO QUERY|Q05|OK|12.89s|rows=5|
-INFO QUERY|Q06|OK|7.48s|rows=1|
-INFO QUERY|Q07|OK|13.69s|rows=9|
-INFO QUERY|Q08|OK|8.28s|rows=2|
-INFO QUERY|Q09|OK|10.25s|rows=175|
-INFO QUERY|Q10|OK|12.11s|rows=20|
-INFO QUERY|Q11|OK|7.29s|rows=1048|
-INFO QUERY|Q12|OK|10.06s|rows=2|
-INFO QUERY|Q13|OK|10.26s|rows=42|
-INFO QUERY|Q14|OK|10.42s|rows=1|
-INFO QUERY|Q15|OK|10.95s|rows=1|
-INFO QUERY|Q16|FAIL|5.82s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.DATA_LOSS details = "The remote typed result exceeds max_result_rows; no rows were returned." debug_error_string = "DATA_LOSS:The remote typed result exceeds max_result_rows; no rows were returned." >
-INFO QUERY|Q17|FAIL|0.03s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-INFO QUERY|Q18|FAIL|0.03s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-INFO QUERY|Q19|FAIL|0.04s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-INFO QUERY|Q20|FAIL|0.04s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-INFO QUERY|Q21|FAIL|0.04s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-INFO QUERY|Q22|FAIL|0.04s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
+INFO QUERY|Q01|OK|9.67s|rows=4|
+INFO QUERY|Q02|OK|10.97s|rows=10|
+INFO QUERY|Q03|OK|9.53s|rows=10|
+INFO QUERY|Q04|OK|12.01s|rows=5|
+INFO QUERY|Q05|OK|10.53s|rows=5|
+INFO QUERY|Q06|OK|5.08s|rows=1|
+INFO QUERY|Q07|OK|5.41s|rows=9|
+INFO QUERY|Q08|OK|9.44s|rows=2|
+INFO QUERY|Q09|OK|11.10s|rows=175|
+INFO QUERY|Q10|OK|10.04s|rows=20|
+INFO QUERY|Q11|OK|9.85s|rows=1048|
+INFO QUERY|Q12|OK|11.32s|rows=2|
+INFO QUERY|Q13|OK|7.46s|rows=42|
+INFO QUERY|Q14|OK|4.88s|rows=1|
+INFO QUERY|Q15|OK|7.22s|rows=1|
+INFO QUERY|Q16|FAIL|5.12s|rows=-1|SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.DATA_LOSS details = "The remote typed result exceeds max_result_rows; no rows were returned." debug_error_string = "DATA_LOSS:The remote typed result exceeds max_result_rows; no rows were returned." >
+INFO QUERY|Q17|OK|4.93s|rows=1|
+INFO QUERY|Q18|OK|9.29s|rows=57|
+INFO QUERY|Q19|OK|9.42s|rows=1|
+INFO QUERY|Q20|OK|9.41s|rows=186|
+INFO QUERY|Q21|OK|10.57s|rows=100|
+INFO QUERY|Q22|OK|4.85s|rows=7|
+INFO DONE|sf=1|loaded 0 tables, skipped 8|21/22 ok|total query s=188.1
 
-job tpch: FAILED SparkConnectGrpcException: <_InactiveRpcError of RPC that terminated with: status = StatusCode.INTERNAL details = "A prior operation failed; close this client." debug_error_string = "INTERNAL:A prior operation failed; close this client." >
-  at tpch.py:108: timings = spark.createDataFrame(results, "query string, status string, seconds double, row_count long, error string") in 292.3s
+job tpch: DONE in 287.4s
++-----+------+-------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|query|status|seconds|row_count|error                                                                                                                                                                                                                                                                                                         |
++-----+------+-------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|Q13  |OK    |7.46   |42       |                                                                                                                                                                                                                                                                                                              |
+|Q14  |OK    |4.88   |1        |                                                                                                                                                                                                                                                                                                              |
+|Q15  |OK    |7.22   |1        |                                                                                                                                                                                                                                                                                                              |
+|Q16  |FAIL  |5.12   |-1       |SparkConnectGrpcException: <_MultiThreadedRendezvous of RPC that terminated with: status = StatusCode.DATA_LOSS details = "The remote typed result exceeds max_result_rows; no rows were returned." debug_error_string = "DATA_LOSS:The remote typed result exceeds max_result_rows; no rows were returned." >|
+|Q19  |OK    |9.42   |1        |                                                                                                                                                                                                                                                                                                              |
+|Q20  |OK    |9.41   |186      |                                                                                                                                                                                                                                                                                                              |
+|Q21  |OK    |10.57  |100      |                                                                                                                                                                                                                                                                                                              |
+|Q22  |OK    |4.85   |7        |                                                                                                                                                                                                                                                                                                              |
+|Q05  |OK    |10.53  |5        |                                                                                                                                                                                                                                                                                                              |
+|Q06  |OK    |5.08   |1        |                                                                                                                                                                                                                                                                                                              |
+|Q07  |OK    |5.41   |9        |                                                                                                                                                                                                                                                                                                              |
+|Q08  |OK    |9.44   |2        |                                                                                                                                                                                                                                                                                                              |
+|Q09  |OK    |11.1   |175      |                                                                                                                                                                                                                                                                                                              |
+|Q10  |OK    |10.04  |20       |                                                                                                                                                                                                                                                                                                              |
+|Q11  |OK    |9.85   |1048     |                                                                                                                                                                                                                                                                                                              |
+|Q12  |OK    |11.32  |2        |                                                                                                                                                                                                                                                                                                              |
+|Q01  |OK    |9.67   |4        |                                                                                                                                                                                                                                                                                                              |
+|Q02  |OK    |10.97  |10       |                                                                                                                                                                                                                                                                                                              |
+|Q03  |OK    |9.53   |10       |                                                                                                                                                                                                                                                                                                              |
+|Q04  |OK    |12.01  |5        |                                                                                                                                                                                                                                                                                                              |
+|Q17  |OK    |4.93   |1        |                                                                                                                                                                                                                                                                                                              |
+|Q18  |OK    |9.29   |57       |                                                                                                                                                                                                                                                                                                              |
++-----+------+-------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+

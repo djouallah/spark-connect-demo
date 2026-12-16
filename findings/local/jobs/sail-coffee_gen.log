@@ -1,5 +1,5 @@
-sail: storage token valid until 12:42:58Z (no refresh: OneLake calls fail after that)
-2026-12-15T11:43:19Z sail: sc://localhost:43279 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 14:02:47Z (no refresh: OneLake calls fail after that)
+2026-12-16T13:03:03Z sail: sc://localhost:41427 | client pyspark 4.3.0 | engine 0.8.0
 job coffee_gen: --raw /home/runner/work/spark-connect-demo/spark-connect-demo/jobs/coffee/data/coffee_dims --schema coffee
 INFO NAMING|spark.sql CREATE SCHEMA|OK|[Row(value=True)]
 INFO NAMING|write coffee.DIM_LOCATIONS|OK|None
@@ -14,16 +14,16 @@ INFO NAMING|catalog.setCurrentDatabase('coffee')|OK|None
 INFO NAMING|currentDatabase after setCurrentDatabase|OK|coffee
 INFO NAMING|read 1-part DIM_LOCATIONS|OK|1000
 INFO NAMING|spark.sql 1-part SELECT|OK|26
-INFO NAMING|catalog.listTables('coffee')|OK|['DIM_PRODUCTS', 'DIM_LOCATIONS']
+INFO NAMING|catalog.listTables('coffee')|OK|['DIM_LOCATIONS', 'DIM_PRODUCTS']
 INFO DIMS|locations=1000 products=26 orders_param=10000000
-INFO QUARTER|2023-01-01..2023-03-31|8.1s
-INFO QUARTER|2023-04-01..2023-06-30|7.2s
-INFO QUARTER|2023-07-01..2023-09-30|14.5s
-INFO QUARTER|2023-10-01..2023-12-31|5.5s
-INFO QUARTER|2024-01-01..2024-03-31|4.6s
-INFO QUARTER|2024-04-01..2024-06-30|5.1s
-INFO QUARTER|2024-07-01..2024-09-30|6.9s
-INFO QUARTER|2024-10-01..2024-12-31|5.3s
-INFO FACT|FACT_SALES rows=14419492|16.7s
+INFO QUARTER|2023-01-01..2023-03-31|3.4s
+INFO QUARTER|2023-04-01..2023-06-30|2.5s
+INFO QUARTER|2023-07-01..2023-09-30|3.6s
+INFO QUARTER|2023-10-01..2023-12-31|3.1s
+INFO QUARTER|2024-01-01..2024-03-31|3.1s
+INFO QUARTER|2024-04-01..2024-06-30|3.5s
+INFO QUARTER|2024-07-01..2024-09-30|3.5s
+INFO QUARTER|2024-10-01..2024-12-31|3.5s
+INFO FACT|FACT_SALES rows=14419492|12.0s
 
-job coffee_gen: DONE in 82.2s
+job coffee_gen: DONE in 42.0s

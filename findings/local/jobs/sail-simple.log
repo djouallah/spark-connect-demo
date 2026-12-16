@@ -1,5 +1,5 @@
-sail: storage token valid until 13:53:53Z (no refresh: OneLake calls fail after that)
-2026-12-16T12:53:54Z sail: sc://localhost:45879 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 14:02:48Z (no refresh: OneLake calls fail after that)
+2026-12-16T13:02:50Z sail: sc://localhost:46653 | client pyspark 4.3.0 | engine 0.8.0
 job simple: --table dbo.simple_demo
 clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
 pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
@@ -21,7 +21,7 @@ root
 
 rows written: 4
 
-job simple: DONE in 1.8s
+job simple: DONE in 2.2s
 +-------+-------+-------+-----------+--------------+
 |country|product|qty_sum|revenue_sum|order_id_count|
 +-------+-------+-------+-----------+--------------+
