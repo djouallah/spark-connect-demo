@@ -210,14 +210,6 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* how to */
 pre.qs { flex: 1; min-height: 0; font-size: 14px; border-left: 3px solid color-mix(in srgb, var(--k-fab) 70%, transparent); }
-.pkg {
-  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; flex: none; text-decoration: none;
-  padding: 14px 18px; border-radius: 12px; color: #fff;
-  background: linear-gradient(90deg, #117865, #1aa37a);
-}
-.pkg b { font-size: 19px; }
-.pkg span { font: 13px var(--mono); opacity: .85; }
-.pkg:hover { filter: brightness(1.1); }
 .pkg-btn {
   text-decoration: none; font-weight: 700; font-size: 13.5px; color: #fff;
   padding: 7px 14px; border-radius: 9px; background: linear-gradient(90deg, #117865, #1aa37a);
@@ -370,13 +362,20 @@ showView(location.hash.slice(1) || "overview");
   const h = DATA.howto;
   const pkg = "https://github.com/arshadali-dev/fabric-spark-livy-connect";
   const quickstart = `
-    <a class="pkg" href="${pkg}" target="_blank">
-      <b>Get the package: fabric-spark-livy-connect ↗</b>
-      <span>${pkg.replace("https://", "")}</span>
-    </a>
     <div class="bar"><span class="sub">Fabric Spark Connect quickstart</span>
       <a class="sub mono" href="${esc(h.repo)}/${esc(h.example_file)}" target="_blank">${esc(h.example_file)} ↗ · run in CI</a></div>
     <pre class="qs"><code>${esc(h.example)}</code></pre>`;
+  const spark = `
+    <div class="why">
+      <h2>What is Spark?</h2>
+      <p><b>"Spark" simply means a system that implements Spark SQL and the DataFrame API.</b> It can be anything.</p>
+      <ul>
+        <li><b>Apache Spark</b> on the JVM is the original implementation.</li>
+        <li><b>Fabric Spark</b> is Microsoft's managed Spark.</li>
+        <li><b>LakeSail</b> is a Spark written in Rust, with no JVM at all.</li>
+      </ul>
+      <p>Your code is written against the API, not against an engine. If the system speaks Spark SQL and the DataFrame API, your code runs on it.</p>
+    </div>`;
   const why = `
     <div class="why">
       <h2>Spark Connect decouples the client from the server.</h2>
@@ -394,12 +393,13 @@ showView(location.hash.slice(1) || "overview");
         <div class="bar">
           <div class="subtabs" role="tablist">
             <button role="tab" data-t="arch" aria-selected="${tab === "arch"}">Architecture</button>
+            <button role="tab" data-t="spark" aria-selected="${tab === "spark"}">What is Spark</button>
             <button role="tab" data-t="why" aria-selected="${tab === "why"}">Why Spark Connect</button>
             <button role="tab" data-t="qs" aria-selected="${tab === "qs"}">Quickstart</button>
           </div>
           <a class="pkg-btn" href="${pkg}" target="_blank">Fabric Spark Livy Connect package ↗</a>
         </div>
-        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "why" ? why : quickstart}
+        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "spark" ? spark : tab === "why" ? why : quickstart}
       </div>
     `;
     el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(b.dataset.t)));
