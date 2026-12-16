@@ -204,8 +204,9 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .sqlwrap pre { width: 100%; height: 100%; }
 
 /* how to */
-#howto.view.on { grid-template-columns: 1fr; }
-#howto pre { flex: 1; min-height: 0; border-left: 3px solid color-mix(in srgb, var(--k-sail) 70%, transparent); }
+#howto.view.on { grid-template-columns: 1fr 1.1fr; }
+#howto pre { flex: 1; min-height: 0; border-left: 3px solid color-mix(in srgb, var(--k-fab) 70%, transparent); }
+.how { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 
 /* dml */
 #dml.view.on { grid-template-columns: 1.55fr 0.85fr; }
@@ -346,8 +347,8 @@ document.getElementById("kstrip").innerHTML = `
     <div class="ks">Fabric · Sail · UDFs &amp; revenue checks</div>
   </a>
   <a class="kbox" href="#howto" data-v="howto">
-    <div class="kt"><h4>How to</h4><span class="kv">${DATA.howto.steps.length} steps</span></div>
-    <div class="ks">Install · connect · write · run</div>
+    <div class="kt"><h4>How to</h4><span class="kv" style="color:var(--k-fab)">Fabric</span></div>
+    <div class="ks">Spark Connect quickstart</div>
   </a>
 `;
 showView(location.hash.slice(1) || "overview");
@@ -637,25 +638,26 @@ showView(location.hash.slice(1) || "overview");
 })();
 
 (function renderHowto() {
-  const steps = DATA.howto.steps;
-  const el = document.getElementById("howto");
-  const draw = i => {
-    const s = steps[i];
-    el.innerHTML = `
-      <div class="card">
-        <div class="bar">
-          <div class="subtabs" role="tablist">
-            ${steps.map((t, j) => `<button role="tab" data-i="${j}" aria-selected="${j === i}">${esc(t.title)}</button>`).join("")}
-          </div>
-          <a class="sub mono" href="${esc(DATA.howto.repo)}/${esc(s.file)}" target="_blank">${esc(s.file)} ↗</a>
-        </div>
-        <p class="sub">${esc(s.desc)}</p>
-        <pre><code>${esc(s.code)}</code></pre>
+  const h = DATA.howto;
+  document.getElementById("howto").innerHTML = `
+    <div class="col">
+      <div class="card" style="flex:none">
+        <div class="bar"><h2>How Spark Connect to Fabric works</h2></div>
+        <ol class="how">${h.how.map(s => `<li>${s}</li>`).join("")}</ol>
       </div>
-    `;
-    el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(Number(b.dataset.i))));
-  };
-  draw(0);
+      <div class="card" style="flex:1">
+        <div class="bar"><h2>Install &amp; run</h2><span class="sub">Windows PowerShell</span></div>
+        <pre><code>${esc(h.install)}</code></pre>
+      </div>
+    </div>
+    <div class="card">
+      <div class="bar">
+        <h2>Example</h2>
+        <a class="sub mono" href="${esc(h.repo)}/${esc(h.example_file)}" target="_blank">${esc(h.example_file)} ↗ · run in CI</a>
+      </div>
+      <pre><code>${esc(h.example)}</code></pre>
+    </div>
+  `;
 })();
 </script>
 </body>

@@ -205,6 +205,10 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           allow-no-subscriptions: true
 
+      - name: Fabric quickstart example (examples/fabric_quickstart.py)
+        if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' && !startsWith(inputs.jobs, 'livy-') }}
+        run: python examples/fabric_quickstart.py
+
       - name: Shared Delta table test (LakeSail <-> Fabric Spark, same table & same client)
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
         run: |
