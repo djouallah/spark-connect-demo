@@ -207,7 +207,11 @@ jobs:
 
       - name: Fabric quickstart example (examples/fabric_quickstart.py)
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' && !startsWith(inputs.jobs, 'livy-') }}
-        run: python examples/fabric_quickstart.py
+        run: |
+          # The example has <workspace-id>/<lakehouse-id> placeholders; run a copy with the real IDs.
+          ws="${FABRIC_SPARK_LAKEHOUSE%%/*}"; lh="${FABRIC_SPARK_LAKEHOUSE##*/}"
+          sed -e "s|<workspace-id>|$ws|" -e "s|<lakehouse-id>|$lh|" examples/fabric_quickstart.py > "$RUNNER_TEMP/fabric_quickstart.py"
+          python "$RUNNER_TEMP/fabric_quickstart.py"
 
       - name: Shared Delta table test (LakeSail <-> Fabric Spark, same table & same client)
         if: ${{ env.FABRIC_SPARK_LAKEHOUSE != '' && env.AZURE_CLIENT_ID != '' }}
