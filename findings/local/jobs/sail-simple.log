@@ -1,6 +1,6 @@
-sail: storage token valid until 23:53:26Z (no refresh: OneLake calls fail after that)
-sail: attached 99 Delta table(s) from OneLake Tables/
-2026-12-16T22:54:16Z sail: sc://localhost:35331 | client pyspark 4.3.0 | engine 0.8.0
+sail: storage token valid until 00:04:16Z (no refresh: OneLake calls fail after that)
+sail: attached 100 Delta table(s) from OneLake Tables/
+2026-12-16T23:05:26Z sail: sc://localhost:45889 | client pyspark 4.3.0 | engine 0.8.0
 job simple: --table dbo.simple_demo
 clean columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return']
 pipeline columns: ['order_id', 'country', 'product', 'qty', 'price', 'is_return', 'revenue', 'discount']
@@ -22,7 +22,7 @@ root
 
 rows written: 4
 
-job simple: DONE in 4.7s
+job simple: DONE in 6.7s
 +-------+-------+-------+-----------+--------------+
 |country|product|qty_sum|revenue_sum|order_id_count|
 +-------+-------+-------+-----------+--------------+
