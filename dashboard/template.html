@@ -312,6 +312,7 @@ const nbSailPass = DATA.notebook.sail.rows.filter(r => r.status === "PASS").leng
 const coffeeFabOk = DATA.coffee.fabric.filter(q => q.status === "OK").length;
 const coffeeFabSec = DATA.coffee.fabric.reduce((a, q) => a + q.seconds, 0);
 const tpchFabOk = DATA.tpch.fabric.filter(q => q.status === "OK").length;
+const tpchFabFails = DATA.tpch.fabric.filter(q => q.status !== "OK").map(q => q.query);
 const tpchSailOk = DATA.tpch.sail.filter(q => q.status === "OK").length;
 const tpchSailSec = DATA.tpch.sail.reduce((a, q) => a + q.seconds, 0);
 const dmlFabPass = DATA.dml.fabric.filter(r => r.status === "PASS").length;
@@ -335,7 +336,7 @@ document.getElementById("kstrip").innerHTML = `
   </a>
   <a class="kbox" href="#tpch" data-v="tpch">
     <div class="kt"><h4>TPC-H SF1</h4><span class="kv" style="color:var(--k-sail)">${tpchSailOk}/22 · ${tpchFabOk}/22</span></div>
-    <div class="ks">Sail ${tpchSailSec.toFixed(0)}s · Fabric Q16 row limit</div>
+    <div class="ks">Sail ${tpchSailSec.toFixed(0)}s · Fabric ${tpchFabFails.length ? "fails " + tpchFabFails.join(", ") : "all pass"}</div>
   </a>
   <a class="kbox" href="#dml" data-v="dml">
     <div class="kt"><h4>DML / DDL</h4><span class="kv">${dmlSailPass}/31 · ${dmlFabPass}/31</span></div>
@@ -349,26 +350,19 @@ document.getElementById("kstrip").innerHTML = `
 showView(location.hash.slice(1) || "overview");
 
 (function renderOverview() {
-  const suites = [
-    ["simple", "Smoke pipeline (trim, dedupe, agg, write)"],
-    ["etl", "CSV + JSONL, Python & pandas UDFs, partitioned"],
-    ["etl_check", "15 independent numeric & UDF assertions"],
-    ["coffee_gen", "14.4M-row Coffee Shop generator (8 quarters)"],
-    ["coffee_bench", "18 analytical SQL queries (windows, 3 CTAS)"],
-    ["dml", "31-check pure Delta DML / DDL / time-travel matrix"],
-    ["tpch", "TPC-H SF1 (8 tables, 22 SQL queries)"],
-  ];
-  const sRows = suites.map(([k, desc]) => {
-    const f = DATA.jobs.fabric[k] || {}, s = DATA.jobs.sail[k] || {};
-    const fl = k === "dml" ? `${dmlFabPass}/31` : k === "tpch" ? `${tpchFabOk}/22` : k === "coffee_bench" ? `${coffeeFabOk}/18` : f.status;
-    const sl = k === "dml" ? `${dmlSailPass}/31` : k === "tpch" ? `${tpchSailOk}/22` : k === "coffee_bench" ? "no table" : s.status;
-    return `<tr>
-      <td class="mono"><b>${esc(k)}</b></td>
-      <td class="sub">${esc(desc)}</td>
-      <td>${chip(f.status, fl)} <span class="mono muted">${fmtSec(f.seconds)}</span></td>
-      <td>${chip(s.status, sl)} <span class="mono muted">${fmtSec(s.seconds)}</span></td>
-    </tr>`;
-  }).join("");
+  const fails = (rows, key, ok) => rows.filter(r => r.status !== ok).map(r => `<code>${esc(r[key])}</code>`);
+  const summary = ep => {
+    const nb = DATA.notebook[ep].rows, etl = DATA.etl_check[ep], tp = DATA.tpch[ep], dm = DATA.dml[ep];
+    const parts = [
+      `${nb.filter(r => r.status === "PASS").length}/41 checks`,
+      `${etl.filter(r => r.status === "PASS").length}/15 ETL`,
+      ep === "fabric" ? `${coffeeFabOk}/18 Coffee queries` : null,
+      `${tp.filter(q => q.status === "OK").length}/22 TPC-H`,
+      `${dm.filter(r => r.status === "PASS").length}/31 Delta DML/DDL`,
+    ].filter(Boolean).join(", ");
+    const gaps = [...fails(tp, "query", "OK"), ...fails(dm, "feature", "PASS")];
+    return `${parts} PASS.` + (gaps.length ? ` Gaps: ${gaps.join(", ")}.` : " No gaps.");
+  };
 
   const interop = DATA.shared_delta_interop.steps.map(st => `
     <div class="istep">
@@ -397,23 +391,11 @@ showView(location.hash.slice(1) || "overview");
       </div>
     </div>
     <div class="col">
-      <div class="card" style="flex:1.25">
-        <div class="bar">
-          <h2>Workload Suite Matrix</h2>
-          <span class="sub">Updated ${esc(DATA.generated_at)}</span>
-        </div>
-        <div class="tw">
-          <table>
-            <thead><tr><th>Suite</th><th>Scope</th><th>Fabric Spark 4.1</th><th>LakeSail 0.8.0</th></tr></thead>
-            <tbody>${sRows}</tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card" style="flex:0.75">
-        <div class="bar"><h2>Key Findings</h2><span class="sub">Click a box above to switch views</span></div>
+      <div class="card" style="flex:1">
+        <div class="bar"><h2>Key Findings</h2><span class="sub">Updated ${esc(DATA.generated_at)} · Click a box above to switch views</span></div>
         <div class="note">
-          <b>Fabric Spark (Remote Server):</b> 41/41 checks, 15/15 ETL, 18/18 Coffee queries, and 28/31 Delta DML/DDL PASS. Gaps: TPC-H Q16 <code>max_result_rows</code>, <code>partitionOverwriteMode</code> allowlist, <code>DESCRIBE HISTORY</code>, and <code>RESTORE TABLE</code>.<br>
-          <b>LakeSail 0.8.0 (Local Server):</b> 41/41 checks, 15/15 ETL, 14.4M Coffee Gen (82s), 22/22 TPC-H (55s), and 30/31 Delta DML/DDL (0 wrong) PASS. Only <code>RESTORE TABLE</code> is not parsed yet.
+          <b>Fabric Spark (Remote Server):</b> ${summary("fabric")}<br>
+          <b>LakeSail 0.8.0 (Local Server):</b> ${summary("sail")}
         </div>
       </div>
     </div>
