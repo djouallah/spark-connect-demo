@@ -161,6 +161,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .why h2 { font-size: 22px; }
 .why ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .why b { color: var(--ink); }
+.why a { color: var(--k-fab); }
 .why p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .note {
   background: var(--note-bg); border: 1px solid color-mix(in srgb, var(--k-sail) 28%, transparent);
@@ -371,7 +372,7 @@ showView(location.hash.slice(1) || "overview");
       <p><b>"Spark" simply means a system that implements Spark SQL and the DataFrame API.</b> It can be anything.</p>
       <ul>
         <li><b>Apache Spark</b> on the JVM is the original implementation.</li>
-        <li><b>Fabric Spark</b> is Microsoft's managed Spark.</li>
+        <li><b>Fabric Spark</b> is Microsoft's managed Spark, sped up by the <a href="https://learn.microsoft.com/fabric/data-engineering/native-execution-engine-overview" target="_blank">Native Execution Engine</a> (Velox and Apache Gluten under the hood).</li>
         <li><b>LakeSail</b> is a Spark written in Rust, with no JVM at all.</li>
       </ul>
       <p>Your code is written against the API, not against an engine. If the system speaks Spark SQL and the DataFrame API, your code runs on it.</p>
@@ -385,7 +386,20 @@ showView(location.hash.slice(1) || "overview");
         <li><b>You can switch servers at will.</b> The same code runs against Fabric Spark or LakeSail; only the connection changes.</li>
         <li><b>The server can be anything</b> that implements Spark Connect on the server side (Spark SQL and the DataFrame API). Fabric Spark is one; LakeSail (Rust, no JVM) is another.</li>
       </ul>
-      <p>It's the old client/server database idea from the 80s, but with a real programming language on the client instead of SQL strings over ODBC.</p>
+    </div>`;
+  const familiar = `
+    <div class="why">
+      <h2>Sounds familiar?</h2>
+      <p><b>It's the old client/server database idea from the 80s, but with a real programming language on the client instead of SQL strings over ODBC.</b></p>
+      <p>Every DataFrame engine starts life as "just a library on your laptop". Then the data gets bigger than the laptop, someone adds a server, and before you know it you have:</p>
+      <ul>
+        <li>a thin client on your desk,</li>
+        <li>a big server next to the data doing the work,</li>
+        <li>a wire protocol between the two,</li>
+        <li>and a meeting about connection pooling.</li>
+      </ul>
+      <p>Spark got there with Spark Connect. Others are on the same road with their own client/server or cloud editions. Give any DataFrame engine enough time and it reinvents Sybase, just with nicer syntax and fewer ashtrays.</p>
+      <p>The difference this time: the client speaks Python, not a SQL string glued together in a loop.</p>
     </div>`;
   const draw = tab => {
     el.innerHTML = `
@@ -395,11 +409,12 @@ showView(location.hash.slice(1) || "overview");
             <button role="tab" data-t="arch" aria-selected="${tab === "arch"}">Architecture</button>
             <button role="tab" data-t="spark" aria-selected="${tab === "spark"}">What is Spark</button>
             <button role="tab" data-t="why" aria-selected="${tab === "why"}">Why Spark Connect</button>
+            <button role="tab" data-t="fam" aria-selected="${tab === "fam"}">Sounds familiar?</button>
             <button role="tab" data-t="qs" aria-selected="${tab === "qs"}">Quickstart</button>
           </div>
           <a class="pkg-btn" href="${pkg}" target="_blank">Fabric Spark Livy Connect package ↗</a>
         </div>
-        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "spark" ? spark : tab === "why" ? why : quickstart}
+        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "spark" ? spark : tab === "why" ? why : tab === "fam" ? familiar : quickstart}
       </div>
     `;
     el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(b.dataset.t)));
