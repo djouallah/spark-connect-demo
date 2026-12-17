@@ -157,12 +157,13 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
 }
 .arch img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.why { flex: 1; min-height: 0; overflow: auto; max-width: 900px; padding: 8px 4px; display: flex; flex-direction: column; gap: 14px; }
-.why h2 { font-size: 22px; }
-.why ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.about { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: auto; }
+.why { min-height: 0; padding: 8px 4px; display: flex; flex-direction: column; gap: 12px; }
+.why h2 { font-size: 19px; }
+.why ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .why b { color: var(--ink); }
 .why a { color: var(--k-fab); }
-.why p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.why p { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .note {
   background: var(--note-bg); border: 1px solid color-mix(in srgb, var(--k-sail) 28%, transparent);
   border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--ink-2);
@@ -246,6 +247,7 @@ pre.qs { flex: 1; min-height: 0; font-size: 14px; border-left: 3px solid color-m
 #etl.view.on { grid-template-columns: 1fr 1fr; }
 
 @media (max-width: 980px) {
+  .about { grid-template-columns: 1fr; }
   html, body { height: auto; overflow: auto; }
   .kstrip { grid-template-columns: repeat(2, 1fr); }
   .view.on { grid-template-columns: 1fr !important; height: auto; }
@@ -369,52 +371,41 @@ showView(location.hash.slice(1) || "overview");
   const spark = `
     <div class="why">
       <h2>What is Spark?</h2>
-      <p><b>"Spark" simply means a system that implements Spark SQL and the DataFrame API.</b> It can be anything.</p>
+      <p>Any system that implements Spark SQL and the DataFrame API.</p>
       <ul>
-        <li><b>Apache Spark</b> on the JVM is the original implementation.</li>
-        <li><b>Fabric Spark</b> is Microsoft's managed Spark, sped up by the <a href="https://learn.microsoft.com/fabric/data-engineering/native-execution-engine-overview" target="_blank">Native Execution Engine</a> (Velox and Apache Gluten under the hood).</li>
-        <li><b>LakeSail</b> is a Spark written in Rust, with no JVM at all.</li>
+        <li><b>Apache Spark</b>: the original, on the JVM.</li>
+        <li><b>Fabric Spark</b>: Microsoft's managed Spark, with the <a href="https://learn.microsoft.com/fabric/data-engineering/native-execution-engine-overview" target="_blank">Native Execution Engine</a> (Velox, Apache Gluten).</li>
+        <li><b>LakeSail</b>: Spark in Rust, no JVM.</li>
       </ul>
-      <p>Your code is written against the API, not against an engine. If the system speaks Spark SQL and the DataFrame API, your code runs on it.</p>
     </div>`;
   const why = `
     <div class="why">
-      <h2>Spark Connect decouples the client from the server.</h2>
+      <h2>What Spark Connect does</h2>
+      <p>It separates the client from the server.</p>
       <ul>
-        <li><b>The client is thin.</b> Just <code>pyspark-client</code> in Python: no Java, no JVM, no local Spark.</li>
-        <li><b>The server upgrades on its own.</b> It can move to a new Spark version without you reinstalling anything, and the client can update without touching the server.</li>
-        <li><b>You can switch servers at will.</b> The same code runs against Fabric Spark or LakeSail; only the connection changes.</li>
-        <li><b>The server can be anything</b> that implements Spark Connect on the server side (Spark SQL and the DataFrame API). Fabric Spark is one; LakeSail (Rust, no JVM) is another.</li>
+        <li><b>Thin client:</b> <code>pyspark-client</code> only. No Java, no JVM, no local Spark.</li>
+        <li><b>Independent upgrades:</b> client and server update separately.</li>
+        <li><b>Switch servers:</b> the same code runs on Fabric Spark or LakeSail; only the connection changes.</li>
       </ul>
     </div>`;
   const familiar = `
     <div class="why">
-      <h2>Sounds familiar?</h2>
-      <p><b>It's the old client/server database idea from the 80s, but with a real programming language on the client instead of SQL strings over ODBC.</b></p>
-      <p>Every DataFrame engine starts life as "just a library on your laptop". Then the data gets bigger than the laptop, someone adds a server, and before you know it you have:</p>
-      <ul>
-        <li>a thin client on your desk,</li>
-        <li>a big server next to the data doing the work,</li>
-        <li>a wire protocol between the two,</li>
-        <li>and a meeting about connection pooling.</li>
-      </ul>
-      <p>Spark got there with Spark Connect. Others are on the same road with their own client/server or cloud editions. Give any DataFrame engine enough time and it reinvents Sybase, just with nicer syntax and fewer ashtrays.</p>
-      <p>The difference this time: the client speaks Python, not a SQL string glued together in a loop.</p>
-    </div>`;
+      <h2>Client/server, again</h2>
+      <p>The same split as 1980s client/server databases: a thin client, and a server next to the data doing the work.</p>
+      <p>The difference: the client sends DataFrame plans from Python, not SQL strings over ODBC.</p>
+    </div>`;  const about = `<div class="about">${spark}${why}${familiar}</div>`;
   const draw = tab => {
     el.innerHTML = `
       <div class="card">
         <div class="bar">
           <div class="subtabs" role="tablist">
             <button role="tab" data-t="arch" aria-selected="${tab === "arch"}">Architecture</button>
-            <button role="tab" data-t="spark" aria-selected="${tab === "spark"}">What is Spark</button>
             <button role="tab" data-t="why" aria-selected="${tab === "why"}">Why Spark Connect</button>
-            <button role="tab" data-t="fam" aria-selected="${tab === "fam"}">Sounds familiar?</button>
             <button role="tab" data-t="qs" aria-selected="${tab === "qs"}">Quickstart</button>
           </div>
           <a class="pkg-btn" href="${pkg}" target="_blank">Fabric Spark Livy Connect package ↗</a>
         </div>
-        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "spark" ? spark : tab === "why" ? why : tab === "fam" ? familiar : quickstart}
+        ${tab === "arch" ? `<div class="arch"><img src="architecture.svg" alt="Spark Connect Architecture"></div>` : tab === "why" ? about : quickstart}
       </div>
     `;
     el.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => draw(b.dataset.t)));
